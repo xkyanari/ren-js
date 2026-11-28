@@ -183,7 +183,7 @@ export const accountPayloadHandler: PayloadHandler<EVMAddressPayload> = {
         payload: EVMAddressPayload;
         evmParams: EVMParamValues;
         overrides: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };
@@ -333,9 +333,7 @@ const transferWithLogParams = [
     },
 ];
 
-/**
- * Generate an EVM Contract payload from the account payload details.
- */
+
 const getContractFromAccount = async (
     network: EVMNetworkConfig,
     payload: EVMAddressPayload,

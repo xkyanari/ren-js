@@ -103,9 +103,7 @@ export class Solana
         this._logger = config && config.logger ? config.logger : defaultLogger;
     }
 
-    /**
-     * A Solana address is a base58-encoded 32-byte ed25519 public key.
-     */
+    
     public validateAddress = (address: string): boolean => {
         try {
             return base58.decode(address).length === 32;
@@ -114,9 +112,7 @@ export class Solana
         }
     };
 
-    /**
-     * A Solana transaction's ID is a base58-encoded 64-byte signature.
-     */
+    
     public validateTransaction = (
         transaction: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),
@@ -167,8 +163,8 @@ export class Solana
             : undefined;
     };
 
-    // Wrapper to expose _getGatewayRegistryData as a class method instead of a
-    // property.
+    
+    
     public getGatewayRegistryData = utils.memoize(() =>
         getGatewayRegistryState(
             this.provider,
@@ -190,14 +186,7 @@ export class Solana
         return asset === this.network.symbol;
     };
 
-    /**
-     * `assetIsSupported` should return true if the the asset is native to the
-     * chain or if the asset can be minted onto the chain.
-     *
-     * ```ts
-     * ethereum.assetIsSupported = asset => asset === "ETH" || asset === "BTC" || ...;
-     * ```
-     */
+    
     public isMintAsset = async (asset: string): Promise<boolean> => {
         const gatewayRegistryData = await this.getGatewayRegistryData();
         const gateway = resolveTokenGatewayContract(gatewayRegistryData, asset);
@@ -221,7 +210,7 @@ export class Solana
             )
         )[0];
 
-        // Fetch gateway state.
+        
         const encodedGatewayState = await this.provider.getAccountInfo(
             mintGatewayStateAddress,
         );
@@ -305,7 +294,7 @@ export class Solana
         ) as ReturnPublicKey extends true ? PublicKey : string;
     }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
+    
     public async getLockAsset<ReturnPublicKey extends true | false = false>(
         _asset: string,
         { publicKey: _publicKey }: { publicKey?: ReturnPublicKey } = {},
@@ -313,7 +302,7 @@ export class Solana
         throw new Error(`Solana does not currently support lock assets.`);
     }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
+    
     public async getLockGateway<ReturnPublicKey extends true | false = false>(
         _asset: string,
         { publicKey: _publicKey }: { publicKey?: ReturnPublicKey } = {},
@@ -347,10 +336,7 @@ export class Solana
         };
     };
 
-    /**
-     * `submitMint` should take the completed mint transaction from RenVM and
-     * submit its signature to the mint chain to finalize the mint.
-     */
+    
     public getOutputTx = async (
         _inputType: InputType,
         _outputType: OutputType,
@@ -453,9 +439,9 @@ export class Solana
                     this.transactionExplorerLink({ txHash }) || "",
                 );
             } catch (error: unknown) {
-                // If getSignaturesForAddress threw an error, the network may be
-                // on a version before 1.7, so this second method should be tried.
-                // Once all relevant networks have been updated, this can be removed.
+                
+                
+                
                 try {
                     const mintSignatures =
                         await this.provider.getConfirmedSignaturesForAddress2(
@@ -470,8 +456,8 @@ export class Solana
                         this.transactionExplorerLink({ txHash }) || "",
                     );
                 } catch (errorInner) {
-                    // If both threw, throw the error returned from
-                    // `getSignaturesForAddress`.
+                    
+                    
                     throw error;
                 }
             }
@@ -581,7 +567,7 @@ export class Solana
             });
             this._logger.debug("mint instruction", JSON.stringify(instruction));
 
-            // To get the current gateway pubkey
+            
             const encodedGatewayState = await this.provider.getAccountInfo(
                 mintGatewayStateAddress,
             );
@@ -594,7 +580,7 @@ export class Solana
 
             const transaction = new Transaction();
 
-            // The instruction to check the signature
+            
             const secpParams: CreateSecp256k1InstructionWithEthAddressParams = {
                 ethAddress: gatewayState.renvm_authority,
                 message: renVMMessageSlice,
@@ -632,9 +618,7 @@ export class Solana
         });
     };
 
-    /**
-     * Fetch the addresses' balance of the asset's representation on the chain.
-     */
+    
     public getBalance = async (
         asset: string,
         address?: string,
@@ -675,15 +659,12 @@ export class Solana
             (await this.provider.getTokenAccountBalance(source)).value.amount,
         );
 
-        // First shift by -splDecimals to get readable amount, and then convert
-        // to the asset's native unit.
+        
+        
         return balance.shiftedBy(-splDecimals + assetDecimals);
     };
 
-    /**
-     * Read a burn reference from an Ethereum transaction - or submit a
-     * transaction first if the transaction details have been provided.
-     */
+    
     public getInputTx = async (
         _inputType: InputType,
         _outputType: OutputType,
@@ -815,8 +796,8 @@ export class Solana
 
             const amount = new BigNumber(amount_)
                 .shiftedBy(
-                    // If convertUnit is false, first shift by -assetDecimals to get
-                    // readable amount.
+                    
+                    
                     (convertUnit ? 0 : -assetDecimals) + splDecimals,
                 )
                 .decimalPlaces(0);
@@ -962,7 +943,7 @@ export class Solana
     ): Promise<{
         [key: string]: TxSubmitter | TxWaiter;
     }> => {
-        // Mint to address
+        
         if (
             contractCall.type === "mintToAddress" &&
             !(await this.associatedTokenAccountExists(
@@ -978,7 +959,7 @@ export class Solana
             };
         }
 
-        // Mint to token address
+        
         if (
             contractCall.type === "mintToTokenAddress" &&
             !(await this.accountExists(new PublicKey(contractCall.params.to)))
@@ -995,10 +976,7 @@ export class Solana
         return {};
     };
 
-    /*
-     * Solana specific utility for checking whether a token account has been
-     * instantiated for the selected asset
-     */
+    
     public getAssociatedTokenAccount = async (
         asset: string,
         address?: string,
@@ -1022,28 +1000,23 @@ export class Solana
             tokenMintId,
         );
 
-        // try {
-        //     const tokenAccount = await this.provider.getAccountInfo(
-        //         destination,
-        //         "processed",
-        //     );
+        
+        
+        
+        
+        
 
-        //     if (!tokenAccount || !tokenAccount.data) {
-        //         return undefined;
-        //     }
-        // } catch (e) {
-        //     console.error(e);
-        //     return undefined;
-        // }
+        
+        
+        
+        
+        
+        
+        
         return destination;
     };
 
-    /*
-     * Solana specific utility for creating a token account for a given user
-     * @param asset The symbol of the token you wish to create an account for
-     * @param address? If provided, will create the token account for the given solana address,
-     *                 otherwise, use the address of the wallet connected to the provider
-     */
+    
     public createAssociatedTokenAccount = (
         asset: string,
         address?: string,
@@ -1149,7 +1122,7 @@ export class Solana
         });
     };
 
-    /* ====================================================================== */
+    
 
     public Account = ({
         amount,
@@ -1208,15 +1181,7 @@ export class Solana
         };
     };
 
-    /**
-     * Import an existing Solana transaction instead of watching for deposits
-     * to a gateway address.
-     *
-     * @example
-     * solana.Transaction({
-     *   txHash: "3mabcf8...",
-     * })
-     */
+    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

@@ -35,8 +35,8 @@ const BitcoinMainnet: BitcoinNetworkConfig = {
         { api: new SoChain(), priority: 15 },
         { api: new Blockchain(BlockchainNetwork.Bitcoin), priority: 20 },
     ],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "BTC", "mainnet"),
+    
+    
 };
 
 const BitcoinTestnet: BitcoinNetworkConfig = {
@@ -59,16 +59,14 @@ const BitcoinTestnet: BitcoinNetworkConfig = {
     providers: [
         new Blockstream({ testnet: true }),
         { api: new Blockchain(BlockchainNetwork.BitcoinTestnet), priority: 20 },
-        // new Blockchair(BlockchairNetwork.BITCOIN_TESTNET),
-        // { api: new SoChain(SoChainNetwork.BTCTEST), priority: 15 },
+        
+        
     ],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "BTC", "testnet"),
+    
+    
 };
 
-/**
- * The Bitcoin class adds support for the asset BTC.
- */
+
 export class Bitcoin extends BitcoinBaseChain {
     public static chain = "Bitcoin" as const;
     public static configMap: BitcoinNetworkConfigMap = {

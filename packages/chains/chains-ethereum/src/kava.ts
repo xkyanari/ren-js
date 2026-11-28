@@ -56,7 +56,7 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class Kava extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Kava" as const;
     public static configMap = configMap;
     public static assets = {

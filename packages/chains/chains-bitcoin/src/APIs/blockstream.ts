@@ -100,7 +100,7 @@ interface BlockstreamUTXO<vout = number> {
           };
     txid: string;
     value: number;
-    vout: vout; // vout is a number for utxos, or an array of utxos for a tx
+    vout: vout; 
 }
 
 interface BlockstreamTX
@@ -110,7 +110,7 @@ interface BlockstreamTX
             scriptpubkey_asm: string;
             scriptpubkey_type: string;
             scriptpubkey_address: string;
-            value: number; // e.g. 1034439
+            value: number; 
         }>
     > {
     version: number;

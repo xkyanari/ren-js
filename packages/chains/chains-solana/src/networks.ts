@@ -19,7 +19,7 @@ export interface SolNetworkConfig {
     addresses: {
         GatewayRegistry: string;
     };
-    // used for identifying the network (similar to chainID in eth)
+    
     genesisHash: string;
 }
 
@@ -41,7 +41,7 @@ export const resolveNetwork = (
     if (isSolNetworkConfig(networkInput)) {
         return networkInput;
     }
-    // TODO: Throw better error and point out any missing fields.
+    
     throw new Error(
         `Unrecognized solana network configuration (${String(networkInput)}).`,
     );

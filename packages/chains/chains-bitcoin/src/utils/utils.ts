@@ -11,8 +11,8 @@ import {
 } from "./types";
 
 export const addressToBytes = (address: string): Uint8Array => {
-    // Attempt to decode address as a bech32 address, and if that fails
-    // fall back to base58.
+    
+    
     try {
         const [type, ...words] = bech32.decode(address).words;
         return utils.concat([
@@ -75,43 +75,26 @@ export const resolveBitcoinNetworkConfig = (
     return networkConfig;
 };
 
-/** Calculate the ripemd160 hash of the input. */
+
 export const ripemd160 = (...msg: Uint8Array[]): Uint8Array => {
     assertType<Uint8Array[]>("Uint8Array[]", { msg });
     return new Uint8Array(createRipemd160(utils.concat(msg)));
 };
 
-/**
- * hash160 is used to calculate the Bitcoin address from a private key, and is
- * equivalent to `ripemd160(sha256(publicKey))`
- */
+
 export const hash160 = (...msg: Uint8Array[]): Uint8Array => {
     assertType<Uint8Array[]>("Uint8Array[]", { msg });
     return ripemd160(utils.sha256(utils.concat(msg)));
 };
 
-/**
- * Convert a Bitcoin transaction hash from its standard format to the format
- * required by RenVM.
- *
- * @param txHash A Bitcoin transaction hash formatted as an unprefixed
- * hex string.
- * @returns The bytes representing the same txHash.
- */
+
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return utils.fromHex(txHash).reverse();
 };
 
-/**
- * Convert a Bitcoin transaction hash from the format required by RenVM to its
- * standard format.
- *
- * @param bytes Bytes representing a Bitcoin hash.
- * @returns The same Bitcoin transaction hash formatted as an unprefixed hex
- * string.
- */
+
 export const txHashFromBytes = (bytes: Uint8Array): string => {
-    // Create new Uint8Array before reversing to avoid modifying the input
-    // array.
+    
+    
     return utils.toHex(new Uint8Array(bytes).reverse());
 };

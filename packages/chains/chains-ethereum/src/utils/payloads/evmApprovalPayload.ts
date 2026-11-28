@@ -127,7 +127,7 @@ export const approvalPayloadHandler: PayloadHandler<EVMApprovalPayload> = {
         payload: EVMApprovalPayload;
         evmParams: EVMParamValues;
         overrides: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };

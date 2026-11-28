@@ -11,64 +11,60 @@ import {
     TypedPackValue,
 } from "./types";
 
-// === Pack Types ==============================================================
 
-/**
- * Convert a PackType string to its numeric ID, as defined in the Go reference
- * implementation.
- * (https://github.com/renproject/pack/blob/e0f417fbbd472eccd99e4bf304b19dc04a31a950/kind.go#L19)
- */
+
+
 export const encodePackType = (type: PackTypeDefinition): number => {
-    // Primitive types.
+    
     switch (type) {
         case "nil":
             return 0;
 
-        // KindBool is the kind of all Bool values.
+        
         case PackPrimitive.Bool:
             return 1;
-        // KindU8 is the kind of all U8 values.
+        
         case PackPrimitive.U8:
             return 2;
-        // KindU16 is the kind of all U16 values.
+        
         case PackPrimitive.U16:
             return 3;
-        // KindU32 is the kind of all U32 values.
+        
         case PackPrimitive.U32:
             return 4;
-        // KindU64 is the kind of all U64 values.
+        
         case PackPrimitive.U64:
             return 5;
-        // KindU128 is the kind of all U128 values.
+        
         case PackPrimitive.U128:
             return 6;
-        // KindU256 is the kind of all U256 values.
+        
         case PackPrimitive.U256:
             return 7;
 
-        // KindString is the kind of all utf8 strings.
+        
         case PackPrimitive.Str:
             return 10;
-        // KindBytes is the kind of all dynamic byte arrays.
+        
         case PackPrimitive.Bytes:
             return 11;
-        // KindBytes32 is the kind of all 32-byte arrays.
+        
         case PackPrimitive.Bytes32:
             return 12;
-        // KindBytes65 is the kind of all 65-byte arrays.
+        
         case PackPrimitive.Bytes65:
             return 13;
     }
 
-    // Complex types.
+    
     if (typeof type === "object" && Object.keys(type).length === 1) {
         switch (Object.keys(type)[0]) {
-            // KindStruct is the kind of all struct values. It is abstract, because it does
-            // not specify the fields in the struct.
+            
+            
             case "struct":
                 return 20;
-            // KindList is the kind of all list values. It is abstract, because it does
-            // not specify the type of the elements in the list.
+            
+            
             case "list":
                 return 21;
         }
@@ -77,9 +73,7 @@ export const encodePackType = (type: PackTypeDefinition): number => {
     throw new Error(`Unknown type ${String(type)}.`);
 };
 
-/**
- * Convert a JavaScript number to a big-endian Uint8Array of the provided length.
- */
+
 export const encodeUint = (
     value: BigNumber | string | number,
     bits: number,
@@ -116,17 +110,11 @@ export const encodeU256 = encodeU(256);
 export const withLength = (value: Uint8Array): Uint8Array =>
     utils.concat([encodeU32(value.length), value]);
 
-/**
- * Encode a string, prefixed by its length.
- */
+
 export const encodeString = (value: string): Uint8Array =>
     withLength(utils.fromUTF8String(value));
 
-/**
- * Encode a struct type by prefixing the `struct` pack type ID and the number
- * of struct entries, and then each field name followed by the field's
- * encoded type definition.
- */
+
 export const encodePackStructType = (type: PackStructType): Uint8Array => {
     const length = encodeU32(type.struct.length);
 
@@ -151,19 +139,14 @@ export const encodePackStructType = (type: PackStructType): Uint8Array => {
     ]);
 };
 
-/**
- * Encode a list type by concatenating the `list` pack type ID followed by the
- * encoded type definition of the list's sub-type.
- */
+
 export const encodePackListType = (type: PackListType): Uint8Array =>
     utils.concat([
         new Uint8Array([encodePackType(type)]),
         encodePackTypeDefinition(type.list),
     ]);
 
-/**
- * Encode a pack type, as defined above for each type.
- */
+
 export const encodePackTypeDefinition = (
     type: PackTypeDefinition,
 ): Uint8Array => {
@@ -177,21 +160,19 @@ export const encodePackTypeDefinition = (
     throw new Error(`Unable to encode type ${String(type)}.`);
 };
 
-// === Pack Values =============================================================
 
-/**
- * Encode a JavaScript value with an associated pack type into a Uint8Array.
- */
+
+
 export const encodePackPrimitive = (
     type: PackPrimitive,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     value: any,
 ): Uint8Array => {
     switch (type) {
-        // Booleans
+        
         case PackPrimitive.Bool:
             return encodeU8(value ? 1 : 0);
-        // Integers
+        
         case PackPrimitive.U8:
             return encodeU8(value);
         case PackPrimitive.U16:
@@ -204,16 +185,16 @@ export const encodePackPrimitive = (
             return encodeU128(value);
         case PackPrimitive.U256:
             return encodeU256(value);
-        // Strings
+        
         case PackPrimitive.Str: {
             return encodeString(value);
         }
-        // Bytes
+        
         case PackPrimitive.Bytes: {
             return withLength(
                 value instanceof Uint8Array
                     ? value
-                    : // Supports base64 url format
+                    : 
                       utils.fromBase64(value),
             );
         }
@@ -221,15 +202,12 @@ export const encodePackPrimitive = (
         case PackPrimitive.Bytes65:
             return value instanceof Uint8Array
                 ? value
-                : // Supports base64 url format
+                : 
                   utils.fromBase64(value);
     }
 };
 
-/**
- * Encode a pack struct by concatenating the encoded values of each of the
- * pack's fields.
- */
+
 export const encodePackStruct = (
     type: PackStructType,
     value: unknown,
@@ -265,10 +243,7 @@ export const encodePackStruct = (
         }),
     );
 
-/**
- * Encode a pack list by concatenating the encoded values of each of the
- * list's values.
- */
+
 export const encodeListStruct = (
     type: PackListType,
     value: unknown[],
@@ -290,13 +265,10 @@ export const encodeListStruct = (
     );
 };
 
-/**
- * Encode a pack value by using the encoding defined for the provided
- * pack type.
- */
+
 export const encodePackValue = (
     type: PackTypeDefinition,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     value: any,
 ): Uint8Array => {
     if (isPackStructType(type)) {
@@ -314,10 +286,7 @@ export const encodePackValue = (
     );
 };
 
-/**
- * Encode a `{ t, v }` pair by concatenating the pack type-encoding of `t`
- * followed by the pack value-encoding of `v`.
- */
+
 export const encodeTypedPackValue = ({ t, v }: TypedPackValue): Uint8Array => {
     try {
         const encodedType = encodePackTypeDefinition(t);

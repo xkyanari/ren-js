@@ -1,24 +1,24 @@
-// MIT License
 
-// Copyright (c) 2018-2020 Emilio Almansi
 
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the "Software"), to deal
-// in the Software without restriction, including without limitation the rights
-// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-// copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
 
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-// SOFTWARE.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { utils } from "@renproject/utils";
 import { InvalidAddressError } from "bchaddrjs";
@@ -120,7 +120,7 @@ const decodeBase58Address = (address: string) => {
                 };
         }
     } catch (error: unknown) {
-        // Ignore error.
+        
     }
     throw new InvalidAddressError();
 };
@@ -148,7 +148,7 @@ const decodeCashAddressWithPrefix = (address: string) => {
                 };
         }
     } catch (error: unknown) {
-        // Ignore error.
+        
     }
     throw new InvalidAddressError();
 };
@@ -158,7 +158,7 @@ const decodeCashAddress = (address: string) => {
         try {
             return decodeCashAddressWithPrefix(address);
         } catch (error: unknown) {
-            // Ignore error.
+            
         }
     } else {
         const prefixes = ["bitcoincash", "bchtest", "bchreg"];
@@ -167,7 +167,7 @@ const decodeCashAddress = (address: string) => {
                 const prefix = prefixes[i];
                 return decodeCashAddressWithPrefix(prefix + ":" + address);
             } catch (error: unknown) {
-                // Ignore error.
+                
             }
         }
     }
@@ -187,11 +187,11 @@ const getTypeBits = (type: string) => {
 
 export const decodeBitcoinCashAddress = (address: string): Uint8Array => {
     try {
-        // Validate checksum:
+        
         const _check = decodeBase58Address(address);
         return new Uint8Array(base58.decode(address));
     } catch (error: unknown) {
-        // Ignore error.
+        
     }
     try {
         const { hash, type } = decodeCashAddress(address);
@@ -200,7 +200,7 @@ export const decodeBitcoinCashAddress = (address: string): Uint8Array => {
             new Uint8Array(hash),
         ]);
     } catch (error: unknown) {
-        // Ignore error.
+        
     }
     throw new InvalidAddressError();
 };

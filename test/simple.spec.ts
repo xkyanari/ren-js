@@ -1,6 +1,6 @@
 import { Ethereum } from "@renproject/chains-ethereum/src";
 import { RenNetwork } from "@renproject/utils";
-/* eslint-disable no-console */
+
 import chalk from "chalk";
 import { BinanceSmartChain } from "packages/chains/chains/src";
 import RenJS from "packages/ren/src";
@@ -9,12 +9,7 @@ import { initializeChain } from "./utils/testUtils";
 
 const network = RenNetwork.Testnet;
 
-/**
- * Same as daiToBsc except:
- * - calls `gateway.inSetup.approval` directly instead of looping through `setup`
- * - no retrying on errors
- * - less logs
- */
+
 
 describe("DAI/toBinanceSmartChain - simpler", () => {
     it("DAI/toBinanceSmartChain - simpler", async () => {

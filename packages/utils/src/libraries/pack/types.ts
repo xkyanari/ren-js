@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+
 
 import BigNumber from "bignumber.js";
 
@@ -38,7 +38,7 @@ export type PackTypeDefinition =
     | PackListType
     | PackNilType;
 
-// export type PackType = PackPrimitive | PackNilType | "list" | "struct";
+
 
 export type MarshalledPackArray<T> = T[];
 export type MarshalledPackStruct<T extends object> = T;

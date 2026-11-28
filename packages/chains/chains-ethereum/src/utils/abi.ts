@@ -140,13 +140,13 @@ export type EthType =
     | EthUint
     | "byte"
     | EthByte
-    // Added to support tuples.
+    
     | string;
 
 export interface EthArg<
     name extends string = string,
     type extends EthType = EthType,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     valueType = any,
 > {
     name: name;
@@ -154,26 +154,10 @@ export interface EthArg<
     value: valueType;
     components?: AbiInput[];
 
-    /**
-     * `notInPayload` indicates that the parameter should be used when calling
-     * the smart contract but it should not be used when calculating the
-     * payload hash. This is useful for values can only be known at the time
-     * of calling the contract. Note that others may be able to submit the mint
-     * and set their own value, unless the contract caller is restricted somehow.
-     */
+    
     notInPayload?: boolean;
 
-    /**
-     * `onlyInPayload` indicates that the parameter should be used when
-     * calculating the payload hash but it should not be passed in to the
-     * contract call. This is useful for values that don't need to be explicitly
-     * passed in to the contract, such as the contract caller.
-     *
-     * `notInPayload` and `onlyInPayload` can be used together to allow users to
-     * update values such as exchange rate slippage, which may have updated
-     * while waiting for the lock-chain confirmations - while ensuring that
-     * others can't change it for them.
-     */
+    
     onlyInPayload?: boolean;
 
     renParam?: boolean;
@@ -205,22 +189,18 @@ const mintABITemplate: AbiItem = {
 
 const tupleRegex = /tuple\(([a-zA-Z0-9]+(,[a-zA-Z0-9]+)*)\)/;
 
-/**
- * If the type of an Ethereum arg matches `tuple(...)`, then it needs to include
- * a `components` array that provides the name and type of each of the tuple's
- * values. If it wasn't included, `fixTuple` will create the components array.
- */
+
 const fixTuple = (argument: {
     type: string;
     name: string;
     value: unknown;
     components?: AbiInput[];
 }) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    
     const { value, ...args } = argument;
     try {
-        // If type is `tuple(...)` but components haven't been
-        // been passed in, add them.
+        
+        
         const match = args && args.type && tupleRegex.exec(args.type);
         if (match && !argument.components) {
             const types = match[1].split(",");
@@ -246,7 +226,7 @@ export const payloadToABI = (
     methodName: string,
     payload: Array<{ type: string; name: string; value: unknown }> | undefined,
 ): AbiItem[] => {
-    // Type validation
+    
     assertType<string>("string", { methodName });
     (payload || []).map(({ type, name }) =>
         assertType<string>("string", { type, name }),
@@ -277,7 +257,7 @@ export const payloadToMintABI = (
     methodName: string,
     payload: Array<{ type: string; name: string; value: unknown }> | undefined,
 ): AbiItem => {
-    // Type validation
+    
     assertType<string>("string", { methodName });
     (payload || []).map(({ type, name }) =>
         assertType<string>("string", { type, name }),
@@ -306,7 +286,7 @@ interface ContractCall {
     abi: AbiItem[];
     method: string;
     values: {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         [name: string]: any;
     };
     txConfig?: unknown;
@@ -347,10 +327,10 @@ export const overrideContractCall = (
         ...contractCall,
         ...override,
 
-        // Clone txConfig
+        
         txConfig,
 
-        // Clone contractParams
+        
         values: {
             ...contractCall.values,
             ...overrideParams,
@@ -374,12 +354,12 @@ export const overrideContractCalls = (
 
     return contractCalls.map((contractCall, i) => {
         const contractCallOverride = Array.isArray(override)
-            ? // If override is an array, there should be an array for each call.
+            ? 
               override[i]
-            : // If there's only one override, apply it to the last contract call.
+            : 
             i === contractCalls.length - 1
             ? override
-            : // Default to empty object.
+            : 
               {};
         return overrideContractCall(contractCall, contractCallOverride);
     });

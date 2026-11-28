@@ -45,11 +45,9 @@ const configMap: EthereumBaseChain["configMap"] = {
     },
 };
 
-/**
- * Catalog configuration.
- */
+
 export class Catalog extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Catalog" as const;
     public static configMap = configMap;
     public static assets = {

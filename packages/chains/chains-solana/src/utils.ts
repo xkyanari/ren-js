@@ -42,11 +42,7 @@ import { Wallet } from "./wallet";
 const ETHEREUM_ADDRESS_BYTES = 20;
 const SIGNATURE_OFFSETS_SERIALIZED_SIZE = 11;
 
-/**
- * Create an secp256k1 instruction with an Ethereum address.
- *
- * We need to add an extra byte to the ethAddress to match our secp offset
- */
+
 export const createInstructionWithEthAddress2 = (
     params: CreateSecp256k1InstructionWithEthAddressParams,
 ): TransactionInstruction => {
@@ -101,16 +97,12 @@ export const createInstructionWithEthAddress2 = (
     });
 };
 
-/**
- * Wait for a transaction to be confirmed, and then wait up to 20 seconds for it
- * to be finalized. Some wallets don't seem to return if you wait for a
- * transaction to be finalized, so we return after 20 seconds.
- */
+
 export const finalizeTransaction = async (
     provider: Connection,
     signature: TransactionSignature,
 ): Promise<void> => {
-    // Wait up to 20 seconds for the transaction to be finalized.
+    
     await Promise.race([
         provider.confirmTransaction(signature, "finalized"),
         20 * utils.sleep.SECONDS,
@@ -151,14 +143,7 @@ export const constructRenVMMsg = (
     }
 };
 
-/**
- * Generate a Solana signer from a mnemonic.
- *
- * @param mnemonic A BIP-39 mnemonic.
- * @param derivationPath (optional) The BIP-39 derivation path (defaults to
- * m/44'/501'/0'/0').
- * @returns A wallet struct as expected by the Solana class.
- */
+
 export const signerFromMnemonic = (
     mnemonic: string,
     derivationPath = "m/44'/501'/0'/0'",
@@ -174,7 +159,7 @@ export const signerFromMnemonic = (
     return signerFromPrivateKey(keypair);
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 const isKeypair = (key: any): key is Keypair => {
     return key && (key as Keypair).publicKey && (key as Keypair).secretKey;
 };
@@ -194,7 +179,7 @@ export const signerFromPrivateKey = (
 
     return {
         publicKey: keypair.publicKey,
-        // eslint-disable-next-line @typescript-eslint/require-await
+        
         signTransaction: async (x: Transaction): Promise<Transaction> => {
             const sig = tweetnacl.sign.detached(
                 x.serializeMessage(),
@@ -210,7 +195,7 @@ export const getGatewayRegistryState = async (
     provider: Connection,
     gatewayRegistry: string,
 ): Promise<GatewayRegistryState> => {
-    // Load registry state to find programs
+    
     const gatewayRegistryPublicKey = new PublicKey(gatewayRegistry);
     const stateKey = await PublicKey.findProgramAddress(
         [utils.fromUTF8String(GatewayRegistryStateKey)],
@@ -223,7 +208,7 @@ export const getGatewayRegistryState = async (
         throw new Error("Failed to load program state");
     }
 
-    // Persist registry data
+    
     return GatewayRegistryLayout.decode(gatewayData.data);
 };
 
@@ -257,11 +242,7 @@ export const txHashToChainTransaction = (
     explorerLink,
 });
 
-/**
- * Fetch the burn ID from a transaction.
- * TODO: Improve detecting which account is the burn ID - on mainnet it is the
- * fourth and on devnet it's the third?
- */
+
 export const getBurnPublicKey = async (
     provider: Connection,
     txHash: string,
@@ -279,9 +260,7 @@ export const getBurnPublicKey = async (
     ];
 };
 
-/**
- * Fetch a burn's nonce from its burn ID / public key.
- */
+
 export const getNonceFromBurnId = async (
     provider: Connection,
     mintGateway: PublicKey,
@@ -295,7 +274,7 @@ export const getNonceFromBurnId = async (
         )
     )[0];
 
-    // Fetch gateway state.
+    
     const encodedGatewayState = await provider.getAccountInfo(
         mintGatewayStateAddress,
     );
@@ -304,7 +283,7 @@ export const getNonceFromBurnId = async (
     }
     const gatewayState = GatewayLayout.decode(encodedGatewayState.data);
 
-    // Calculate
+    
     const maximum = new BigNumber(gatewayState.burn_count.toString())
         .plus(1)
         .toNumber();
@@ -321,9 +300,7 @@ export const getNonceFromBurnId = async (
     throw new Error(`Burn with ID ${burnId.toBase58()} not found.`);
 };
 
-/**
- * Fetch a burn's details from the burn's nonce.
- */
+
 export const getBurnFromNonce = async (
     provider: Connection,
     chain: string,
@@ -369,10 +346,10 @@ export const getBurnFromNonce = async (
         txHash = transactions.length > 0 ? transactions[0].signature : "";
     }
 
-    // Concatenate four u64s into a u256 value.
+    
     const burnAmount = utils.fromBytes(burnData.amount_section, "be");
 
-    // Convert borsh `Number` to built-in number
+    
     const recipientLength = parseInt(burnData.recipient_len.toString());
 
     const truncatedRecipient = burnData.recipient.slice(0, recipientLength);
@@ -388,12 +365,12 @@ export const getBurnFromNonce = async (
         : "";
 
     return {
-        // Tx Details
+        
         chain: chain,
         txid,
         txindex: "0",
         txHash,
-        // Input details
+        
         asset,
         amount: burnAmount.toFixed(),
         nonce: utils.toURLBase64(
@@ -403,14 +380,11 @@ export const getBurnFromNonce = async (
 
         explorerLink:
             (transactionExplorerLink && transactionExplorerLink({ txHash })) ||
-            "", // TODO
+            "", 
     };
 };
 
-/**
- * Fetch a burn's details from the signature of the transaction in which the burn
- * was made.
- */
+
 export const getBurnFromTxid = async (
     provider: Connection,
     chain: string,
@@ -438,24 +412,12 @@ export const getBurnFromTxid = async (
     );
 };
 
-/**
- * Convert a Solana transaction hash from its standard format to the format
- * required by RenVM.
- *
- * @param txHash A Solana transaction hash formatted as a base58 string.
- * @returns The same Solana transaction hash formatted as a base64 string.
- */
+
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return base58.decode(txHash);
 };
 
-/**
- * Convert a Solana transaction hash from the format required by RenVM to its
- * standard format.
- *
- * @param bytes A Solana transaction hash formatted as a base64 string.
- * @returns The same Solana transaction hash formatted as a base58 string.
- */
+
 export const txHashFromBytes = (bytes: Uint8Array): string => {
     return base58.encode(bytes);
 };

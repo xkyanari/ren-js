@@ -68,7 +68,7 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class Polygon extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Polygon" as const;
     public static configMap = configMap;
     public static assets = {

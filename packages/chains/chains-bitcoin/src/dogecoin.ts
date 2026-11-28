@@ -27,8 +27,8 @@ const DogecoinMainnet: BitcoinNetworkConfig = {
         new Blockchair(BlockchairNetwork.DOGECOIN),
         { api: new SoChain(SoChainNetwork.DOGE), priority: 15 },
     ],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "DOGE", "mainnet"),
+    
+    
 };
 
 const DogecoinTestnet: BitcoinNetworkConfig = {
@@ -45,8 +45,8 @@ const DogecoinTestnet: BitcoinNetworkConfig = {
     explorer: SoChainExplorer("testnet/doge", "DOGETEST"),
     p2shPrefix: new Uint8Array([0xc4]),
     providers: [{ api: new SoChain(SoChainNetwork.DOGETEST), priority: 15 }],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "DOGE", "testnet"),
+    
+    
 };
 
 export class Dogecoin extends BitcoinBaseChain {

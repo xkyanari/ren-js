@@ -92,7 +92,7 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class BinanceSmartChain extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "BinanceSmartChain" as const;
     public static configMap = configMap;
     public static assets = {

@@ -60,10 +60,7 @@ export class SolanaTxWaiter
         return this.progress;
     };
 
-    /**
-     * Requires a submitted chainTransaction, a chain object and the target
-     * confirmation count.
-     */
+    
     public constructor({
         chain,
         target,
@@ -109,25 +106,7 @@ export class SolanaTxWaiter
         };
     }
 
-    /**
-     * Export the unsigned transaction details.
-     *
-     * @returns The Solana message that needs to be signed and submitted,
-     * serialized as a base58 string.
-     *
-     * @example
-     * // Export transaction
-     * const exportedTransaction = await tx.out.export();
-     *
-     * // Complete transaction
-     * const message = Message.from(exportedTransaction);
-     * const tx = Transaction.populate(message);
-     * const signed = await signer.signTransaction(tx);
-     * const confirmedSignature = await sendAndConfirmRawTransaction(
-     *     provider,
-     *     signed.serialize(),
-     * );
-     */
+    
     public export = async (): Promise<string> => {
         return base58.encode(
             (await this._getTransaction()).transaction.serializeMessage(),
@@ -176,7 +155,7 @@ export class SolanaTxWaiter
 
             const { transaction, nonce } = await this._getTransaction();
 
-            // sendAndConfirmRawTransaction already calls simulate.
+            
             const simulationResult = await utils.tryNTimes(
                 async () =>
                     this._provider.simulateTransaction(
@@ -201,7 +180,7 @@ export class SolanaTxWaiter
                 throw new Error("failed to sign");
             }
 
-            // Should be the same as `signature`.
+            
             const confirmedSignature = await sendAndConfirmRawTransaction(
                 this._provider,
                 signed.serialize(),
@@ -280,10 +259,10 @@ export class SolanaTxWaiter
 
                 const confidenceRatio = target === 0 ? 1 : confidence / target;
 
-                // The confidence has increased.
+                
                 if (confidenceRatio > currentConfidenceRatio) {
                     if (confidenceRatio >= 1) {
-                        // Done.
+                        
                         this.updateProgress({
                             ...this.progress,
                             confirmations: confidence,
@@ -291,7 +270,7 @@ export class SolanaTxWaiter
                         });
                         break;
                     } else {
-                        // Update progress.
+                        
                         currentConfidenceRatio = confidenceRatio;
                         this.updateProgress({
                             ...this.progress,

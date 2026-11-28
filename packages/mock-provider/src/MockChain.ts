@@ -58,7 +58,7 @@ export class MockChain
         };
     }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
+    
     public fetchUTXO = async (txid: string, txindex: string): Promise<UTXO> => {
         const utxo = this.mempool.find(
             (x) => x.txid === txid && x.txindex === txindex,
@@ -68,7 +68,7 @@ export class MockChain
         }
         throw new Error(`UTXO ${txid}, ${txindex} not found`);
     };
-    // eslint-disable-next-line @typescript-eslint/require-await
+    
     public fetchUTXOs = async (address: string): Promise<UTXO[]> =>
         this.mempool.filter((x) => x.to === address);
 

@@ -10,7 +10,7 @@ export const getHeight = async (client: FilecoinClient): Promise<number> => {
 export const fetchDeposits = async (
     client: FilecoinClient,
     address: string,
-    // params: string | undefined | null,
+    
     addressPrefix: string,
     fromHeight: number,
     latestHeight: number,
@@ -55,7 +55,7 @@ export const fetchMessage = async (
         height ? { Height: height } : client.request("ChainHead"),
     ]);
 
-    // Fix addresses.
+    
     details.To = details.To.replace(/^f/, addressPrefix);
     details.From = details.From.replace(/^f/, addressPrefix);
 
@@ -71,35 +71,35 @@ export const fetchMessage = async (
 };
 
 export interface ChainMessage {
-    Version: number; // 0;
-    To: string; // "t1gvyvits5chiahib7cz6uyh6kijgqgycnaiuj47i";
-    From: string; // "t14wczuvodunv3xzexobzywpbj6qpr6jwdrbkrmbq";
-    Nonce: number; // 20;
-    Value: string; // "1000000000000000000";
-    GasLimit: number; // 609960;
-    GasFeeCap: string; // "101409";
-    GasPremium: string; // "100355";
-    Method: number; // 0;
-    Params: string | null; // null;
+    Version: number; 
+    To: string; 
+    From: string; 
+    Nonce: number; 
+    Value: string; 
+    GasLimit: number; 
+    GasFeeCap: string; 
+    GasPremium: string; 
+    Method: number; 
+    Params: string | null; 
     CID: {
-        "/": string; // "bafy2bzacebhs4svm2bl5zq5geaxtywctwlo2sys7udbefpggsrouwfcepv5vu";
+        "/": string; 
     };
 }
 
 export interface StateMsg {
     Message: {
-        "/": string; // "bafy2bzaceaq23gg46ii4zowpnzpo33252t5lsdxxfpa5d7cyezsaczqdzefl2";
+        "/": string; 
     };
     Receipt: {
-        ExitCode: number; // 0;
-        Return: null; // null;
-        GasUsed: number; // 487968
+        ExitCode: number; 
+        Return: null; 
+        GasUsed: number; 
     };
-    ReturnDec: null; // null;
+    ReturnDec: null; 
     TipSet: [
         {
-            "/": string; // "bafy2bzaced6lrvssnkr27dd5akp4zxr2awjxjl73s5meaq42j7sacfwastfpi";
+            "/": string; 
         },
     ];
-    Height: number; // 174172;
+    Height: number; 
 }

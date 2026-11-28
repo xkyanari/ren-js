@@ -46,12 +46,7 @@ export interface RenVMProviderInterface
 
     submitTx: (tx: ParamsSubmitTx["tx"], retry?: number) => Promise<void>;
 
-    /**
-     * Queries the result of a RenVM transaction and unmarshals the result into
-     * a [[RenVMCrossChainTransaction]].
-     *
-     * @param txHash The transaction hash in URL-base64.
-     */
+    
     queryTx: <
         T extends RenVMTransactionWithStatus = RenVMTransactionWithStatus<RenVMCrossChainTransaction>,
     >(
@@ -66,20 +61,20 @@ export interface RenVMProviderInterface
             limit,
             latest,
         }: {
-            // TxStatus specifies the status of transactions that will be returned.
+            
             txStatus?: TxStatus;
 
-            // Offset specifies the number of transactions that should be skipped. A nil
-            // value can be used to request the default offset.
+            
+            
             offset?: number;
 
-            // Limit specifies the number of transactions that should be returned. A nil
-            // value can be used to request the default limit.
+            
+            
             limit?: number;
 
-            // Latest specifies the ordering of returned Txs in the Lightnode.
-            // If true, it will order by the creation time in descending order,
-            // if false (default) it will list the oldest txs first
+            
+            
+            
             latest?: boolean;
         },
         retries?: number,
@@ -102,20 +97,13 @@ export interface RenVMProviderInterface
         retries?: number,
     ) => Promise<string>;
 
-    /**
-     * selectShard fetches the key for the RenVM shard handling
-     * the provided contract.
-     */
+    
     selectShard: (asset: string) => Promise<RenVMShard>;
 
     getConfirmationTarget: (chainName: string) => Promise<number>;
 }
 
-/**
- * The RenVMProvider implements the Provider interface by inheriting from
- * JsonRpcProvider, and extends it with helper methods for calling sendMessage,
- * including marshalling and unmarshalling responses.
- */
+
 export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
     public logger: Logger;
 
@@ -128,7 +116,7 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         logger: Logger = defaultLogger,
     ) {
         super(
-            // Check if the first parameter is a provider to forward calls to.
+            
             typeof endpointOrProvider !== "string"
                 ? endpointOrProvider
                 : renRpcUrls[endpointOrProvider] || endpointOrProvider,
@@ -199,24 +187,24 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
             limit,
             latest,
         }: {
-            // TxStatus specifies the status of transactions that will be returned.
+            
             txStatus?: TxStatus;
 
-            // Offset specifies the number of transactions that should be skipped. A nil
-            // value can be used to request the default offset.
+            
+            
             offset?: number;
 
-            // Limit specifies the number of transactions that should be returned. A nil
-            // value can be used to request the default limit.
+            
+            
             limit?: number;
 
-            // Latest specifies the ordering of returned Txs in the Lightnode.
-            // If true, it will order by the creation time in descending order,
-            // if false (default) it will list the oldest txs first
+            
+            
+            
             latest?: boolean;
         },
-        // Retry specifies how many attempts should be made to fetch the
-        // result of the queryTxs.
+        
+        
         retry?: number,
     ): Promise<RenVMTransaction[]> =>
         (
@@ -301,7 +289,7 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         const tx = {
             selector: selector,
             version: "1",
-            // TODO: Fix types
+            
             in: txIn as unknown as SubmitGatewayInput["in"],
         };
 
@@ -314,12 +302,7 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         return gateway;
     };
 
-    /**
-     * Queries the result of a RenVM transaction and unmarshals the result into
-     * a [[LockAndMintTransaction]] or [[BurnAndReleaseTransaction]].
-     *
-     * @param txHash The transaction hash in URL-base64.
-     */
+    
     public readonly queryTx = async <
         T extends RenVMTransactionWithStatus = RenVMTransactionWithStatus<RenVMCrossChainTransaction>,
     >(
@@ -366,20 +349,17 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
                 (error as ErrorWithCode).code || RenJSError.INTERNAL_ERROR,
             );
         }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
     };
 
-    /**
-     * selectShard fetches the public key for the RenVM shard handling
-     * the provided contract.
-     */
+    
     public readonly selectShard = async (
         asset: string,
     ): Promise<RenVMShard> => {
         let blockState: BlockState;
 
         try {
-            // Call the ren_queryBlockState RPC.
+            
             blockState = await this.queryBlockState(asset, 5);
         } catch (error: unknown) {
             throw ErrorWithCode.updateError(

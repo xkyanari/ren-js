@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 import { RenNetwork } from "@renproject/utils";
 import { expect } from "chai";
 import { providers } from "ethers";

@@ -12,18 +12,18 @@ export enum BlockchainNetwork {
 }
 
 interface BlockchainTransaction {
-    txid: string; // "550b293355f5274e513c65f846311fd5817d13bcfcd492ab94ff2725ba94f21e"
-    size: number; // 124
-    version: number; // 1
-    locktime: number; // 0
-    fee: number; // 0
+    txid: string; 
+    size: number; 
+    version: number; 
+    locktime: number; 
+    fee: number; 
     inputs: [
         {
-            coinbase: boolean; // true
-            txid: string; // "0000000000000000000000000000000000000000000000000000000000000000"
-            output: number; // 4294967295
-            sigscript: string; // "03e3b9162f696d2f"
-            sequence: number; // 4294967295
+            coinbase: boolean; 
+            txid: string; 
+            output: number; 
+            sigscript: string; 
+            sequence: number; 
             pkscript: null;
             value: null;
             address: null;
@@ -32,29 +32,29 @@ interface BlockchainTransaction {
     ];
     outputs: [
         {
-            address: string; // "bchtest:qp7k5sm9dcmvse2rgmkj2ktylm9fgqcnv5kp2hrs0h"
-            pkscript: string; // "76a9147d6a43656e36c8654346ed255964feca9403136588ac"
-            value: number; // 39062500
-            spent: boolean; // false
+            address: string; 
+            pkscript: string; 
+            value: number; 
+            spent: boolean; 
             spender: null;
         },
         {
             address: null;
-            pkscript: string; // "6a14883805620000000000000000faee4177fe240000"
-            value: number; // 0
-            spent: boolean; // false
+            pkscript: string; 
+            value: number; 
+            spent: boolean; 
             spender: null;
         },
     ];
     block: {
-        height?: number; // 1489379
-        position?: number; // 0
+        height?: number; 
+        position?: number; 
         mempool?: number;
     };
-    deleted: boolean; // false
-    time: number; // 1646186011
-    rbf: boolean; // false
-    weight: number; // 496
+    deleted: boolean; 
+    time: number; 
+    rbf: boolean; 
+    weight: number; 
 }
 
 export class Blockchain implements BitcoinAPI {
@@ -116,7 +116,7 @@ export class Blockchain implements BitcoinAPI {
                 const output = tx.outputs[i];
                 if (
                     output.address === address &&
-                    // If the onlyUnspent flag is true, check that the tx is unspent.
+                    
                     (!onlyUnspent || output.spent === false)
                 ) {
                     received.push({
@@ -133,10 +133,10 @@ export class Blockchain implements BitcoinAPI {
 
         return (
             received
-                // .filter(
-                //     (utxo) =>
-                //         confirmations === 0 || utxo.confirmations >= confirmations,
-                // )
+                
+                
+                
+                
                 .sort(sortUTXOs)
         );
     };
@@ -152,7 +152,7 @@ export class Blockchain implements BitcoinAPI {
         const response = await utils.POST<string | { error: string }>(
             url,
             qs.stringify({ tx: txHex }),
-            // URL-encoded params
+            
             {
                 headers: {
                     "content-type": "application/x-www-form-urlencoded",
@@ -163,7 +163,7 @@ export class Blockchain implements BitcoinAPI {
             throw new Error(response.error);
         }
 
-        // Check response type.
+        
         return String(response);
     };
 }

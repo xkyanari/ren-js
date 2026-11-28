@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+
 
 import chai from "chai";
 
@@ -23,7 +23,7 @@ describe("RenVMProvider v2", () => {
                         return {};
                 }
             },
-        } as any); // eslint-disable-line @typescript-eslint/no-explicit-any
+        } as any); 
         utils
             .Ox((await renVMProvider.selectShard("BTC")).gPubKey)
             .should.equal("0xA6Auk8-MR7JQB1sK9h-W69EDdsCqp2NRSOiJyytRyWkn");

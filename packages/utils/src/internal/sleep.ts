@@ -1,8 +1,4 @@
-/**
- * Pauses the thread for the specified number of milliseconds.
- *
- * @param ms The number of milliseconds to pause for.
- */
+
 export const sleep = async (ms: number): Promise<void> => {
     return new Promise<void>((resolve) => {
         setTimeout(resolve, ms);

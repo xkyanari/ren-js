@@ -60,7 +60,7 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class Optimism extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Optimism" as const;
     public static configMap = configMap;
     public static assets = {

@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 
 import chai, { expect } from "chai";
 import { providers } from "ethers";
@@ -9,8 +9,8 @@ import { resolveRpcEndpoints } from "../src/utils/generic";
 
 chai.should();
 
-// const address = "0x" + "00".repeat(20);
-// const txHash = "0x" + "00".repeat(32);
+
+
 
 describe("Ethereum utils", () => {
     it("addressIsValid", () => {
@@ -34,10 +34,10 @@ describe("Ethereum utils", () => {
             ),
         ).to.equal(true);
 
-        // ENS domain
+        
         expect(ethereum.validateAddress("vitalik.eth")).to.equal(true);
 
-        // Bad casing
+        
 
         expect(
             ethereum.validateAddress(
@@ -45,10 +45,10 @@ describe("Ethereum utils", () => {
             ),
         ).to.equal(false);
 
-        // Too short.
+        
         expect(ethereum.validateAddress("0x05a56E2D52c81")).to.equal(false);
 
-        // Not an ENS domain
+        
         expect(ethereum.validateAddress("vitalik.ethos")).to.equal(false);
     });
 });
@@ -102,38 +102,38 @@ describe("Utils", () => {
     });
 });
 
-// describe("Explorer links", () => {
-//     it("Mainnet", () => {
-//         const bsc = new BinanceSmartChain(null, "mainnet");
 
-//         for (const obj of [BinanceSmartChain, bsc]) {
-//             obj.utils
-//                 .addressExplorerLink(address)
-//                 .should.equal("https://bscscan.com/address/" + address);
 
-//             obj.utils
-//                 .transactionExplorerLink(txHash)
-//                 .should.equal("https://bscscan.com/tx/" + txHash);
-//         }
-//     });
 
-//     it("Testnet", () => {
-//         const bsc = new BinanceSmartChain(null, "testnet");
 
-//         bsc.utils
-//             .addressExplorerLink(address)
-//             .should.equal("https://testnet.bscscan.com/address/" + address);
 
-//         bsc.utils
-//             .transactionExplorerLink(txHash)
-//             .should.equal("https://testnet.bscscan.com/tx/" + txHash);
 
-//         BinanceSmartChain.utils
-//             .addressExplorerLink(address, "testnet")
-//             .should.equal("https://testnet.bscscan.com/address/" + address);
 
-//         BinanceSmartChain.utils
-//             .transactionExplorerLink(txHash, "testnet")
-//             .should.equal("https://testnet.bscscan.com/tx/" + txHash);
-//     });
-// });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
