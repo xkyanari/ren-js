@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 
 import { Buffer } from "buffer";
 
@@ -46,11 +46,11 @@ export const initializeChain = <T extends ChainCommon>(
         new (...params): T;
     },
     network = RenNetwork.Testnet,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     config?: any,
 ): T => {
     switch (Chain.chain) {
-        // Bitcoin chains
+        
         case Bitcoin.chain:
         case BitcoinCash.chain:
         case Zcash.chain:
@@ -60,19 +60,19 @@ export const initializeChain = <T extends ChainCommon>(
                 network,
             }) as ChainCommon as T;
 
-        // Filecoin
+        
         case Filecoin.chain:
             return new (Chain as unknown as typeof Filecoin)({
                 network,
             }) as ChainCommon as T;
 
-        // Terra
+        
         case Terra.chain:
             return new (Chain as unknown as typeof Terra)({
                 network,
             }) as ChainCommon as T;
 
-        // EVM chains
+        
         case Ethereum.chain:
         case BinanceSmartChain.chain:
         case Fantom.chain:
@@ -105,7 +105,7 @@ export const initializeChain = <T extends ChainCommon>(
                 config,
             }) as ChainCommon as T;
 
-        // Solana
+        
         case Solana.chain:
             return new (Chain as unknown as typeof Solana)({
                 network,
@@ -140,9 +140,7 @@ const colors: { [chain in Chain]: string } = {
     [Chain.Zcash]: "#F3B63B",
 };
 
-/**
- * Print the name of a chain in a color associated with the chain (e.g. )
- */
+
 export const printChain = (chain: string, { pad } = { pad: true }): string => {
     const color = chalk.hex(colors[chain] || "#ffffff");
 

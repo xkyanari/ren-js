@@ -75,11 +75,9 @@ export enum EthereumTestnet {
     Görli = "goerli",
 }
 
-/**
- * The Ethereum RenJS implementation.
- */
+
 export class Ethereum extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Ethereum" as const;
     public static configMap = defaultConfigMap;
     public static assets = {
@@ -108,7 +106,7 @@ export class Ethereum extends EthereumBaseChain {
             USDC: "USDC_Goerli" as const,
             USDT: "USDT_Goerli" as const,
 
-            // Goerli only
+            
             gETH: "gETH" as const,
             REN_Goerli: "REN_Goerli" as const,
             DAI_Goerli: "DAI_Goerli" as const,
@@ -123,16 +121,7 @@ export class Ethereum extends EthereumBaseChain {
         | typeof Ethereum.assets[RenNetwork.Mainnet]
         | typeof Ethereum.assets[RenNetwork.Testnet];
 
-    /**
-     * Create a new Ethereum instance.
-     *
-     * @param params Ethereum constructor parameters
-     * @param params.network A RenVM network string or an EVM config object.
-     * @param params.defaultTestnet Optionally specify a default Ethereum testnet.
-     * @param params.provider A Web3 or Ethers.js provider.
-     * @param params.signer A Web3 or Ethers.js signer.
-     * @param params.config Pass optional configurations, e.g. a logger
-     */
+    
     public constructor({
         network,
         defaultTestnet,

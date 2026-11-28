@@ -31,34 +31,17 @@ import { RenVMCrossChainTxSubmitter } from "./renVMTxSubmitter";
 import { defaultRenJSConfig, RenJSConfig } from "./utils/config";
 import { getInputAndOutputTypes } from "./utils/inputAndOutputTypes";
 
-/**
- * A GatewayTransaction handles a specific bridging transaction through RenVM.
- * It includes an input chain transaction that should have already been
- * submitted, a RenVM transaction, and an output chain transaction.
- * Additionally, there may be some setup transactions required to be submitted
- * before the output transaction.
- */
+
 export class GatewayTransaction<
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     ToPayload extends { chain: string; txConfig?: any } = {
         chain: string;
     },
 > {
-    /** The parameters passed in when calling [[RenJS.lockAndMint]]. */
+    
     public params: TransactionParams<ToPayload>;
 
-    /**
-     * `txHash` returns the RenVM transaction hash, which is distinct from the
-     * chain transaction hashes. It can be used to query the transaction details
-     * from RenVM once they've been submitted.
-     *
-     * The RenVM txHash is a URL-base64 string.
-     *
-     * ```ts
-     * tx.hash;
-     * // > "QNM87rNDuxx54H7VK7D_NAU0u_mjk09-G25IJZL1QrI"
-     * ```
-     */
+    
     private _hash: string | undefined;
     public get hash(): string {
         return this._defaultGetter("_hash") || this._hash;
@@ -82,7 +65,7 @@ export class GatewayTransaction<
         | TxSubmitter<ChainTransactionProgress, ToPayload["txConfig"]>
         | TxWaiter;
 
-    // Private
+    
     private queryTxResult:
         | RenVMTransactionWithStatus<RenVMCrossChainTransaction>
         | undefined;
@@ -90,7 +73,7 @@ export class GatewayTransaction<
     public inputType: InputType | undefined;
     public outputType: OutputType | undefined;
 
-    /** @hidden */
+    
     public constructor(
         renVM: RenVMProvider,
         fromChain: Chain,
@@ -128,7 +111,7 @@ export class GatewayTransaction<
             this.in = undefined as never;
         }
 
-        // TODO: Throw error if this.out is accessed before this.signed().
+        
         this.selector = undefined as never;
         this.out = undefined as never;
         this.pHash = undefined as never;
@@ -136,7 +119,7 @@ export class GatewayTransaction<
         this.renVM = undefined as never;
     }
 
-    /** @hidden */
+    
     public initialize: () => Promise<this> = async () => {
         const { inputType, outputType, selector } =
             await getInputAndOutputTypes({
@@ -267,7 +250,7 @@ export class GatewayTransaction<
                 tx.out.txid.length > 0 &&
                 isEmptySignature(tx.out.sig)
             ) {
-                // The transaction has already been submitted.
+                
                 const txid = utils.toURLBase64(tx.out.txid);
                 const txindex = tx.out.txindex.toFixed();
 
@@ -322,7 +305,7 @@ export class GatewayTransaction<
         this._hash = this.renVM.tx.hash;
 
         this.renVM.eventEmitter.on("progress", (status) => {
-            // Check if status.response's txStatus is outdated.
+            
             if (
                 this.queryTxResult &&
                 this.queryTxResult.txStatus === TxStatus.TxStatusDone &&
@@ -342,8 +325,8 @@ export class GatewayTransaction<
         try {
             await this.renVM.query();
         } catch (error: unknown) {
-            // Ignore error, possible submitted too soon before RenVM's nodes
-            // have seen the transaction.
+            
+            
         }
 
         const getOutputParams = () => ({
@@ -401,7 +384,7 @@ export class GatewayTransaction<
         return this;
     };
 
-    /** PRIVATE METHODS */
+    
 
     private _defaultGetter = (name: string) => {
         if (this[name] === undefined) {

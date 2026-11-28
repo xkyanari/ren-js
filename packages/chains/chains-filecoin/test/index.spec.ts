@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 
 import { join } from "path";
 
@@ -72,31 +72,31 @@ describe("Filecoin", () => {
             ),
         ).to.equal("0x01e5859a55c3a36bbbe49770738b3c29f41f1f26c3");
 
-        // expect(
-        //     testnet.validateAddress(""),
-        // ).to.be.true;
+        
+        
+        
 
-        // expect(
-        //     testnet.validateAddress(""),
-        // ).to.be.false;
+        
+        
+        
 
-        // const mainnet = new Filecoin({ network: "mainnet" });
+        
 
-        // expect(
-        //     mainnet.validateAddress(""),
-        // ).to.be.true;
+        
+        
+        
 
-        // expect(
-        //     mainnet.validateAddress(""),
-        // ).to.be.true;
+        
+        
+        
 
-        // expect(
-        //     mainnet.validateAddress(""),
-        // ).to.be.false;
+        
+        
+        
     });
 });
 
-// Slow test.
+
 describe.skip("Filecoin", () => {
     it("lotus", async () => {
         const client = new FilecoinClient({

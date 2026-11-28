@@ -15,7 +15,7 @@ export const defaultGatewayHandler = async (
 
     const decimalsOnFromChain = await from.assetDecimals(asset);
     const decimalsOnToChain = await to.assetDecimals(asset);
-    // No other way of getting proper decimals for burn-and-mints.
+    
     const nativeDecimals = Math.max(decimalsOnFromChain, decimalsOnToChain);
 
     logger.info(
@@ -44,7 +44,7 @@ export const defaultGatewayHandler = async (
                 .toFixed(4)} ${asset} on ${from.chain}`,
         );
     } catch (error) {
-        // Ignore
+        
     }
 
     try {
@@ -58,7 +58,7 @@ export const defaultGatewayHandler = async (
                 .toFixed(4)} ${asset} on ${to.chain}`,
         );
     } catch (error) {
-        // Ignore
+        
     }
 
     for (const setupKey of Object.keys(gateway.inSetup)) {
@@ -110,7 +110,7 @@ export const defaultGatewayHandler = async (
             await utils.tryIndefinitely(async () => await gateway.in.submit());
         }
 
-        // Wait for just 1 transaction for now - tx.in.wait() is called below.
+        
         await utils.tryIndefinitely(async () => await gateway.in.wait(1));
     } else {
         logger.info(
@@ -127,8 +127,8 @@ export const defaultGatewayHandler = async (
                     minimumAmount.times(5),
                 );
             } catch (error: unknown) {
-                // logger.info(error.request);
-                // logger.info(error.response);
+                
+                
                 throw error;
             }
         } else {

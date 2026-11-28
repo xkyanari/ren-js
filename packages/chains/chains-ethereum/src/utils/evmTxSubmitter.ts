@@ -33,7 +33,7 @@ import {
 } from "./payloads/evmParams";
 import { EVMNetworkConfig } from "./types";
 
-/** Fix numeric values in the transaction config. */
+
 export const fixEVMTransactionConfig = (
     ...txConfigs: Array<PayableOverrides | undefined>
 ): PayableOverrides => {
@@ -53,16 +53,7 @@ export const fixEVMTransactionConfig = (
     return result;
 };
 
-/**
- * Call a method on an EVM contract from the provided signer.
- *
- * @param signer An Ethers signer to make the call from.
- * @param to The EVM contract's address.
- * @param abi The ABI of the method being called.
- * @param params The parameters for the method, as defined by the ABI.
- * @param txConfig Optional EVM transaction config.
- * @returns An unconfirmed transaction response.
- */
+
 export const callContract = async (
     signer: Signer,
     to: string,
@@ -82,9 +73,7 @@ export const callContract = async (
     );
 };
 
-/**
- * EVMTxSubmitter handles submitting and waiting for EVM transactions.
- */
+
 export class EVMTxSubmitter
     implements
         TxSubmitter<
@@ -177,7 +166,7 @@ export class EVMTxSubmitter
 
     public export = async (
         options: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         } = {},
@@ -197,7 +186,7 @@ export class EVMTxSubmitter
 
     public submit = (
         options: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         } = {},
@@ -265,8 +254,8 @@ export class EVMTxSubmitter
                     }
                 }
 
-                // TODO: Check if `signer.sendTransaction` will always work
-                // with `from` defined.
+                
+                
                 const { from, ...tx } = await payloadHandler.export({
                     network: this._network,
                     signer: signer,
@@ -288,7 +277,7 @@ export class EVMTxSubmitter
                     }
                 }
 
-                // Check the signer's network.
+                
                 const providerNetworkCheck = await checkProviderNetwork(
                     signer.provider || provider,
                     this._network,
@@ -300,10 +289,10 @@ export class EVMTxSubmitter
                     );
                 }
 
-                // `populateTransaction` fills in the missing details - e.g.
-                // gas details. It's commented out because it seems that it's
-                // better to calculate this in the `sendTransaction` step.
-                // const populatedTx = await signer.populateTransaction(tx);
+                
+                
+                
+                
                 this._tx = await signer.sendTransaction(tx);
             }
 
@@ -379,7 +368,7 @@ export class EVMTxSubmitter
 
             target = utils.isDefined(target) ? target : this.progress.target;
 
-            // Wait for each confirmation until the target is reached.
+            
             while (
                 this._tx &&
                 (this._tx.confirmations < target || this._onReceipt)
@@ -418,7 +407,7 @@ export class EVMTxSubmitter
                 } catch (error: unknown) {
                     if (ErrorWithCode.isErrorWithCode(error)) {
                         if (error.code === Logger.errors.TRANSACTION_REPLACED) {
-                            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion,@typescript-eslint/no-explicit-any
+                            
                             const replacement = (error as any)
                                 .replacement as TransactionResponse;
                             const previousTx = this._tx;
@@ -465,7 +454,7 @@ export class EVMTxSubmitter
                                         "",
                                 ),
                                 target: target,
-                                // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion,@typescript-eslint/no-explicit-any
+                                
                                 confirmations: (error as any).receipt
                                     .confirmations,
                                 revertReason: error.message,

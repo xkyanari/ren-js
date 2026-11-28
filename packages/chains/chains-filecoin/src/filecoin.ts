@@ -42,7 +42,7 @@ export interface FilecoinNetworkConfig {
     explorer: string;
     isTestnet?: boolean;
 
-    // RPC details
+    
     rpc: {
         apiAddress: string;
         token?: string;
@@ -244,9 +244,7 @@ export class Filecoin
         return `${explorer}/message/${hash}`;
     };
 
-    /**
-     * See [[LockChain.isLockAsset]].
-     */
+    
     public isLockAsset = (asset: string): boolean => {
         return asset === this.network.nativeAsset.symbol;
     };
@@ -257,9 +255,7 @@ export class Filecoin
         }
     };
 
-    /**
-     * See [[LockChain.assetDecimals]].
-     */
+    
     public assetDecimals = (asset: string): number => {
         this._assertAssetIsSupported(asset);
         return this.network.nativeAsset.decimals;
@@ -280,8 +276,8 @@ export class Filecoin
             );
         }
 
-        // If the payload is a transaction, submit it to onInput and then loop
-        // indefinitely.
+        
+        
         if (fromPayload.type === "transaction") {
             const inputTx = fromPayload.params.tx;
             if ((inputTx as InputChainTransaction).amount === undefined) {
@@ -324,8 +320,8 @@ export class Filecoin
             }
         }
 
-        // If there's too many logs to catch-up on, fetch the transactions from
-        // Filfox (mainnet only)
+        
+        
 
         let progress = 0;
 
@@ -398,7 +394,7 @@ export class Filecoin
                     }
                     fetched = true;
                 } catch (error: unknown) {
-                    // Ignore error.
+                    
                 }
             }
 
@@ -437,9 +433,7 @@ export class Filecoin
         }
     };
 
-    /**
-     * See [[LockChain.transactionConfidence]].
-     */
+    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -470,19 +464,17 @@ export class Filecoin
     public getBalance = (
         asset: string,
         address: string,
-        // eslint-disable-next-line @typescript-eslint/require-await
+        
     ): BigNumber => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        // TODO: Implement.
+        
         return new BigNumber(0);
     };
 
-    /**
-     * See [[LockChain.getGatewayAddress]].
-     */
+    
     public createGatewayAddress = (
         asset: string,
         fromPayload: FilecoinInputPayload,
@@ -498,14 +490,14 @@ export class Filecoin
 
         const ec = new elliptic.ec("secp256k1");
 
-        // Decode compressed RenVM public key.
+        
         const renVMPublicKey = ec.keyFromPublic(shardPublicKey);
 
-        // Interpret gHash as a private key.
+        
         const gHashKey = ec.keyFromPrivate(gHash);
 
-        // If `NO_PARAMS_FLAG` is set, set renVM public key and gHash public key,
-        // and recreate key pair from resulting curve point.
+        
+        
         const derivedPublicKey = ec.keyFromPublic(
             renVMPublicKey
                 .getPublic()
@@ -531,7 +523,7 @@ export class Filecoin
         if (bytes.length === 21) {
             bytes = new Uint8Array(bytes.slice(1, 21));
         }
-        // secp256k1 protocol prefix
+        
         const protocol = 1;
 
         const addressObject = {
@@ -569,7 +561,7 @@ export class Filecoin
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            // throw new Error(`No ${this.chain} address specified.`);
+            
             return undefined;
         }
         return {
@@ -593,16 +585,11 @@ export class Filecoin
         });
     };
 
-    // Methods for initializing mints and burns ////////////////////////////////
+    
 
-    /**
-     * When burning, you can call `Filecoin.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public Address = (address: string): FilecoinOutputPayload => {
-        // Type validation
+        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -621,27 +608,14 @@ export class Filecoin
         };
     };
 
-    /**
-     * When burning, you can call `Filecoin.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public GatewayAddress = (): FilecoinInputPayload => {
         return {
             chain: this.chain,
         };
     };
 
-    /**
-     * Import an existing Filecoin transaction instead of watching for deposits
-     * to a gateway address.
-     *
-     * @example
-     * filecoin.Transaction({
-     *   txHash: "bafy2bzaceaoo4msi45t3pbhfov3guu5l34ektpjhuftyddy2rvhf2o5ajijle",
-     * })
-     */
+    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

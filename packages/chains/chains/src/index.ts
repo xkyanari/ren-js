@@ -98,7 +98,7 @@ export const assets = Object.values(chains).reduce<string[]>(
     [],
 );
 
-/* eslint-disable @typescript-eslint/no-shadow */
+
 export enum Chain {
     Arbitrum = "Arbitrum",
     Avalanche = "Avalanche",

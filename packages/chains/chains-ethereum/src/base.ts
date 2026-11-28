@@ -131,7 +131,7 @@ export class EthereumBaseChain
         this._logger = (config && config.logger) || defaultLogger;
         this._config = config;
 
-        // Ignore not configured error.
+        
         this.provider = undefined as never;
         this.withProvider(
             provider || resolveRpcEndpoints(this.network.config.rpcUrls)[0],
@@ -205,21 +205,21 @@ export class EthereumBaseChain
             ? web3Provider
             : typeof web3Provider === "string"
             ? new ethers.providers.JsonRpcProvider(web3Provider)
-            : // TODO: Set chainId instead of "any"?
+            : 
               new ethers.providers.Web3Provider(web3Provider, "any");
         if (!this.signer) {
             try {
                 this.signer = (this.provider as Web3Provider).getSigner();
             } catch (error: unknown) {
-                // Ignore error.
+                
             }
         } else {
             try {
                 this.signer.connect(this.provider);
             } catch (error: unknown) {
-                // Ignore - doesnt' work on all signers.
-                // e.g. JsonRpc signer throws:
-                // `cannot alter JSON-RPC Signer connection`.
+                
+                
+                
             }
         }
         return this;
@@ -230,9 +230,9 @@ export class EthereumBaseChain
         try {
             this.signer.connect(this.provider);
         } catch (error: unknown) {
-            // Ignore - doesnt' work on all signers.
-            // e.g. JsonRpc signer throws:
-            // `cannot alter JSON-RPC Signer connection`.
+            
+            
+            
         }
         return this;
     };
@@ -266,7 +266,7 @@ export class EthereumBaseChain
             throw new Error(`Must connect ${this.chain} signer.`);
         }
         return this.checkProviderNetwork(
-            // If the signer as no provider, fall back to the provider field.
+            
             this.signer.provider || this.provider,
         );
     };
@@ -282,14 +282,14 @@ export class EthereumBaseChain
             throw new Error(`Signer doesn't support switching network.`);
         }
 
-        // Check if the network is an Ethereum network, to avoid MetaMask
-        // throwing `Must not specify default MetaMask chain`.
-        // TODO: Try addEthereumChain first and fallback to switchEthereumChain
-        // based on the returned error message.
+        
+        
+        
+        
         if (
-            // Ethereum chains
+            
             this.network.nativeAsset.symbol === "ETH" ||
-            // Goerli
+            
             this.network.nativeAsset.symbol === "gETH"
         ) {
             await (this.signer.provider as JsonRpcProvider).send(
@@ -367,14 +367,14 @@ export class EthereumBaseChain
         };
     };
 
-    // Supported assets
+    
 
-    /** Return true if the asset originates from the chain. */
+    
 
-    // Wrapper to expose _isLockAsset as a class method instead of a property
+    
     public isLockAsset = utils.memoize(
         async (assetSymbol: string): Promise<boolean> => {
-            // Check if it in the list of hard-coded assets.
+            
             if (
                 Object.keys(this.assets).includes(assetSymbol) ||
                 assetSymbol === this.network.nativeAsset.symbol
@@ -382,7 +382,7 @@ export class EthereumBaseChain
                 return true;
             }
 
-            // Check if the asset has an associated lock-gateway.
+            
             try {
                 if (await this.getLockAsset(assetSymbol)) {
                     return true;
@@ -399,21 +399,14 @@ export class EthereumBaseChain
         return assetSymbol === this.network.nativeAsset.symbol;
     };
 
-    /**
-     * `assetIsSupported` should return true if the asset is native to the
-     * MintChain.
-     *
-     * ```ts
-     * ethereum.assetIsSupported = asset => asset === "ETH";
-     * ```
-     */
+    
     public isMintAsset = utils.memoize(
         async (asset: string): Promise<boolean> => {
-            // Check that there's a gateway contract for the asset.
+            
             try {
                 return (await this.getMintAsset(asset)) !== undefined;
             } catch (error: unknown) {
-                // Check that the error isn't caused by being on the wrong network.
+                
                 const providerNetworkCheck =
                     await this.checkProviderNetworkCached();
                 if (!providerNetworkCheck.result) {
@@ -425,11 +418,11 @@ export class EthereumBaseChain
                 if (
                     error instanceof Error &&
                     /(Empty address returned)|(not supported)/.exec(
-                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+                        
                         String((error || {}).message),
                     )
                 ) {
-                    // Ignore
+                    
                 } else {
                     this._logger.warn(error);
                 }
@@ -438,15 +431,10 @@ export class EthereumBaseChain
         },
     );
 
-    /**
-     * `assetDecimals` should return the number of decimals of the asset.
-     *
-     * If the asset is not supported, an error should be thrown.
-     *
-     */
+    
     public assetDecimals = utils.memoize(
         async (asset: string): Promise<number> => {
-            // TODO: get lock asset decimals
+            
 
             if (asset === this.network.nativeAsset.symbol) {
                 return this.network.nativeAsset.decimals;
@@ -661,25 +649,25 @@ export class EthereumBaseChain
             });
         }
 
-        // const overrideArray = Object.keys(override || {}).map((key) => ({
-        //     name: key,
-        //     value: (override || {})[key],
-        // }));
+        
+        
+        
+        
 
-        // Override contract call parameters that have been passed in to
-        // "mint".
-        // contractCall = overrideContractCall(contractCall, {
-        //     contractParams: overrideArray,
-        // });
+        
+        
+        
+        
+        
 
-        // // Filter parameters that should be included in the payload hash but
-        // // not the contract call.
-        // contractCalls = contractCalls.map((call) => ({
-        //     ...call,
-        //     contractParams: call.contractParams
-        //         ? call.contractParams.filter((param) => !param.onlyInPayload)
-        //         : call.contractParams,
-        // }));
+        
+        
+        
+        
+        
+        
+        
+        
 
         if (contractCall.type === "transaction") {
             return new DefaultTxWaiter({
@@ -710,10 +698,7 @@ export class EthereumBaseChain
         });
     };
 
-    /**
-     * Read a burn reference from an Ethereum transaction - or submit a
-     * transaction first if the transaction details have been provided.
-     */
+    
     public getInputTx = async (
         inputType: InputType,
         outputType: OutputType,
@@ -740,38 +725,38 @@ export class EthereumBaseChain
             );
         }
 
-        // if (!transaction && burnNonce) {
-        //     const nonceBytes = burnNonce instanceof Uint8Array
-        //         ? burnNonce
-        //         : toNBytes(burnNonce, 32);
+        
+        
+        
+        
 
-        //     return [
-        //         await findBurnByNonce(
-        //             this.renNetworkDetails,
-        //             this.provider,
-        //             asset,
-        //             nonceBytes,
-        //         ),
-        //     ];
-        // }
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
-        // if (!transaction) {
-        //     return undefined;
-        // }
+        
+        
+        
 
-        // eventEmitter.emit("transaction", {
-        //     txid: transaction.txid,
-        //     txindex: "0",
-        // });
+        
+        
+        
+        
 
-        // const receipt = await waitForReceipt(
-        //     this.provider,
-        //     this.txidToTxidFormatted(transaction),
-        //     this.logger,
-        //     config.networkDelay,
-        // );
+        
+        
+        
+        
+        
+        
 
-        // return extractBurnDetails(receipt);
+        
 
         const onReceipt = (receipt: ethers.providers.TransactionReceipt) => {
             if (inputType === InputType.Burn) {
@@ -789,7 +774,7 @@ export class EthereumBaseChain
                     )
                     .map(onInput);
 
-                // Filter logs that are releases to other chains.
+                
                 const { toChain: receiptToChain } = getParams();
                 const filterByRecipientChain = (e: {
                     event: LogBurnToChainEvent;
@@ -908,12 +893,12 @@ export class EthereumBaseChain
             });
         }
 
-        // const { toChain, toPayload } = getParams();
-        // if (!toPayload) {
-        //     throw new Error(
-        //         `Unable to generate ${this.chain} transaction: No ${toChain} payload.`,
-        //     );
-        // }
+        
+        
+        
+        
+        
+        
 
         return new EVMTxSubmitter({
             getProvider: () => this.provider,
@@ -1078,7 +1063,7 @@ export class EthereumBaseChain
         return txSubmitted;
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     private getPayloadHandler = (payloadType: string): PayloadHandler<any> => {
         switch (payloadType) {
             case "approval":
@@ -1091,7 +1076,7 @@ export class EthereumBaseChain
                 return txPayloadHandler;
         }
 
-        // TODO: Allow adding custom payload handlers.
+        
 
         throw new Error(`Unknown payload type ${payloadType}`);
     };
@@ -1110,14 +1095,14 @@ export class EthereumBaseChain
 
         const ec = new elliptic.ec("secp256k1");
 
-        // Decode compressed RenVM public key.
+        
         const renVMPublicKey = ec.keyFromPublic(shardPublicKey);
 
-        // Interpret gHash as a private key.
+        
         const gHashKey = ec.keyFromPrivate(gHash);
 
-        // If `NO_PARAMS_FLAG` is set, set renVM public key and gHash public key,
-        // and recreate key pair from resulting curve point.
+        
+        
         const derivedPublicKey = ec.keyFromPublic(
             renVMPublicKey
                 .getPublic()
@@ -1135,7 +1120,7 @@ export class EthereumBaseChain
         outputType: OutputType,
         transactionType: InputType | OutputType | "setup",
         params: {
-            // Input
+            
             toChain?: string;
             toPayload?: {
                 to: string;
@@ -1143,7 +1128,7 @@ export class EthereumBaseChain
             };
             gatewayAddress?: string;
 
-            // Output
+            
             pHash?: Uint8Array;
             amount?: BigNumber;
             nHash?: Uint8Array;
@@ -1152,7 +1137,7 @@ export class EthereumBaseChain
         },
     ): EVMParamValues => {
         return {
-            // Always available
+            
             [EVMParam.EVM_INPUT_TYPE]: inputType,
             [EVMParam.EVM_OUTPUT_TYPE]: outputType,
             [EVMParam.EVM_TRANSACTION_TYPE]: transactionType,
@@ -1236,10 +1221,10 @@ export class EthereumBaseChain
             [EVMParam.EVM_ASSET]: asset,
             [EVMParam.EVM_CHAIN]: this.chain,
 
-            // Available when minting or releasing
+            
             [EVMParam.EVM_AMOUNT]: utils.isDefined(params.amount)
                 ? params.amount.toFixed()
-                : undefined, // in wei
+                : undefined, 
             [EVMParam.EVM_NHASH]: params.nHash,
             [EVMParam.EVM_PHASH]: params.pHash,
             [EVMParam.EVM_SIGNATURE]: params.signature,
@@ -1253,7 +1238,7 @@ export class EthereumBaseChain
                 ? params.signature.slice(64, 65)[0]
                 : undefined,
 
-            // Available when locking or burning
+            
             [EVMParam.EVM_TO_CHAIN]: params.toChain,
             [EVMParam.EVM_TO_ADDRESS_BYTES]: utils.isDefined(params.toPayload)
                 ? utils.fromUTF8String(params.toPayload.to)
@@ -1302,7 +1287,7 @@ export class EthereumBaseChain
             !fromPayload.payloadConfig.detectPreviousDeposits
         ) {
             while (!listenerCancelled()) {
-                // Nothing more to do.
+                
                 await utils.sleep(1 * utils.sleep.SECONDS);
             }
         }
@@ -1312,8 +1297,8 @@ export class EthereumBaseChain
             "LogTransferred",
         );
 
-        // If the payload is a transaction, submit it to onInput and then loop
-        // indefinitely.
+        
+        
         if (fromPayload.type === "transaction") {
             const receipt = await this.provider.getTransactionReceipt(
                 (fromPayload as EVMTxPayload).params.tx.txHash,
@@ -1334,7 +1319,7 @@ export class EthereumBaseChain
             transferEvents.map(onInput);
 
             while (!listenerCancelled()) {
-                // Nothing more to do.
+                
                 await utils.sleep(1 * utils.sleep.SECONDS);
             }
         } else {
@@ -1370,7 +1355,7 @@ export class EthereumBaseChain
         }
     };
 
-    /* ====================================================================== */
+    
 
     public Account = ({
         account,
@@ -1425,7 +1410,7 @@ export class EthereumBaseChain
                 );
             }
             if (!(payloadConfig && payloadConfig.preserveAddressFormat)) {
-                // Convert to checksum account.
+                
                 account = ethers.utils.getAddress(account);
             }
         }
@@ -1460,7 +1445,7 @@ export class EthereumBaseChain
                 );
             }
             if (!(payloadConfig && payloadConfig.preserveAddressFormat)) {
-                // Convert to checksum address.
+                
                 address = ethers.utils.getAddress(address);
             }
         }
@@ -1498,7 +1483,7 @@ export class EthereumBaseChain
                     params.payloadConfig.preserveAddressFormat
                 )
             ) {
-                // Convert to checksum address.
+                
                 to = ethers.utils.getAddress(to);
             }
         }
@@ -1543,14 +1528,7 @@ export class EthereumBaseChain
         };
     };
 
-    /**
-     * Import an existing Ethereum transaction.
-     *
-     * @example
-     * ethereum.Transaction({
-     *   txHash: "0xf7dbf98bcebd7b803917e00e7e3292843a4b7bf66016638811cea4705a32d73e",
-     * })
-     */
+    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

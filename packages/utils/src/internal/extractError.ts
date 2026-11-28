@@ -1,5 +1,5 @@
 export const hasOwnProperty = <T>(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     object: any,
     property: keyof T,
 ): object is T => Object.prototype.hasOwnProperty.call(object, property);
@@ -9,10 +9,7 @@ export const invalidError = (errorMessage: string): boolean =>
     errorMessage === "null" ||
     errorMessage === "undefined";
 
-/**
- * Attempt to extract a more meaningful error from a thrown error, such as
- * the body of a network response.
- */
+
 export const extractError = (error: unknown): string => {
     if (error && typeof error === "object") {
         if (hasOwnProperty(error, "response") && error.response) {
@@ -61,7 +58,7 @@ export const extractError = (error: unknown): string => {
         }
         return JSON.stringify(error);
     } catch (innerError) {
-        // Ignore JSON error
+        
     }
     return String(error);
 };

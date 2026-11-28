@@ -1,13 +1,13 @@
 import { Marshalled, PackPrimitive } from "@renproject/utils";
 
-// ParamsQueryConfig defines the parameters of the MethodQueryConfig.
+
 export interface ParamsQueryConfig {
-    // No parameters.
+    
 }
 
-// Responses ///////////////////////////////////////////////////////////////////
 
-// ResponseQueryConfig defines the response of the MethodQueryConfig.
+
+
 export interface ResponseQueryConfig {
     confirmations: {
         [chain: string]: Marshalled<PackPrimitive.U64>;

@@ -10,8 +10,8 @@ module.exports = {
         "prettier",
         "plugin:jsdoc/recommended",
 
-        // Ignored for now.
-        // "plugin:security/recommended",
+        
+        
     ],
     parser: "@typescript-eslint/parser",
     parserOptions: {
@@ -150,11 +150,11 @@ module.exports = {
                 },
             },
         ],
-        // Disabled until require-jsdoc warnings are fixed.
+        
         "jsdoc/require-param": 0,
         "jsdoc/require-returns": 0,
 
-        // Ignored for now:
+        
         "import/no-extraneous-dependencies": "off",
         "@typescript-eslint/explicit-module-boundary-types": [
             "warn",
@@ -173,7 +173,7 @@ module.exports = {
         "@typescript-eslint/no-inferrable-types": "off",
         "@typescript-eslint/no-empty-interface": "off",
 
-        // Implementation seems to be buggy:
+        
         "@typescript-eslint/no-unnecessary-condition": [
             "off",
             {
@@ -186,79 +186,79 @@ module.exports = {
         "@typescript-eslint/promise-function-async": "off",
         "@typescript-elint/no-explicit-any": "off",
 
-        // Often causing issues in CI.
+        
         "@typescript-eslint/no-unnecessary-type-assertion": "warn",
 
-        // TSLint rules
-        // "@typescript-eslint/tslint/config": [
-        //     "warn",
-        //     {
-        //         rules: {
-        //             "chai-prefer-contains-to-index-of": true,
-        //             "chai-vague-errors": true,
-        //             "detect-child-process": true,
-        //             "informative-docs": true,
-        //             "insecure-random": true,
-        //             "jquery-deferred-must-complete": true,
-        //             "mocha-avoid-only": true,
-        //             "mocha-no-side-effect-code": true,
-        //             "mocha-unneeded-done": true,
-        //             "no-cookies": true,
-        //             "no-delete-expression": true,
-        //             "no-disable-auto-sanitization": true,
-        //             "no-document-domain": true,
-        //             "no-document-write": true,
-        //             "no-exec-script": true,
-        //             "no-function-expression": true,
-        //             "no-http-string": [
-        //                 true,
-        //                 "http://www.example.com/?.*",
-        //                 "http://localhost:?.*",
-        //             ],
-        //             "no-inner-html": true,
-        //             "no-jquery-raw-elements": true,
-        //             "no-string-based-set-immediate": true,
-        //             "no-string-based-set-interval": true,
-        //             "no-string-based-set-timeout": true,
-        //             "no-typeof-undefined": true,
-        //             "no-unnecessary-field-initialization": true,
-        //             "no-unnecessary-override": true,
-        //             "no-unsupported-browser-code": true,
-        //             "no-useless-files": true,
-        //             "no-with-statement": true,
-        //             "non-literal-fs-path": true,
-        //             "non-literal-require": true,
-        //             "promise-must-complete": true,
-        //             "react-a11y-accessible-headings": true,
-        //             "react-a11y-anchors": true,
-        //             "react-a11y-aria-unsupported-elements": true,
-        //             "react-a11y-event-has-role": true,
-        //             "react-a11y-iframes": true,
-        //             "react-a11y-image-button-has-alt": true,
-        //             "react-a11y-img-has-alt": true,
-        //             "react-a11y-lang": true,
-        //             "react-a11y-meta": true,
-        //             "react-a11y-mouse-event-has-key-event": true,
-        //             "react-a11y-no-onchange": true,
-        //             "react-a11y-props": true,
-        //             "react-a11y-proptypes": true,
-        //             "react-a11y-required": true,
-        //             "react-a11y-role": true,
-        //             "react-a11y-role-supports-aria-props": true,
-        //             "react-a11y-tabindex-no-positive": true,
-        //             "react-a11y-titles": true,
-        //             "react-anchor-blank-noopener": true,
-        //             "react-iframe-missing-sandbox": true,
-        //             "react-no-dangerous-html": true,
-        //             "react-this-binding-issue": true,
-        //             "react-unused-props-and-state": true,
-        //             "strict-type-predicates": true,
-        //             typedef: true,
-        //             "underscore-consistent-invocation": true,
-        //             "use-named-parameter": true,
-        //             "void-zero": true,
-        //         },
-        //     },
-        // ],
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     },
 };

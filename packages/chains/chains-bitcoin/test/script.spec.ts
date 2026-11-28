@@ -1,6 +1,6 @@
 import { describe, it } from "mocha";
 
-/* eslint-disable no-console */
+
 import { RenNetwork, utils } from "@renproject/utils";
 
 import { Bitcoin, BitcoinCash, Dogecoin, Zcash } from "../src";

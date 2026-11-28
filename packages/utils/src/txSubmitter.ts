@@ -9,17 +9,17 @@ import {
 } from "./types/eventEmitter";
 
 export enum ChainTransactionStatus {
-    // The transaction hasn't been submitted - note that the transaction may
-    // have incomplete dependencies which aren't reflected in this status.
+    
+    
     Ready = "ready",
-    // The transaction has been submitted but has not reached the required
-    // confirmation threshold to be considered done. Note that it may still
-    // have one or more confirmations on the chain.
+    
+    
+    
     Confirming = "confirming",
-    // The transaction was executed successfully and has reached the required
-    // number of confirmations.
+    
+    
     Done = "done",
-    // The transaction was submitted on-chain but its execution failed.
+    
     Reverted = "reverted",
 }
 
@@ -30,30 +30,24 @@ export interface ChainTransactionProgress {
     confirmations?: number;
     transaction?: ChainTransaction;
 
-    /**
-     * If the status is Reverted, `revertReason` should be set to accompanying
-     * error message if there is one.
-     */
+    
     revertReason?: string;
 
-    /**
-     * If the transaction is replaced/sped-up, `replaced` should be set to the
-     * old transaction details.
-     */
+    
     replaced?: ChainTransaction;
 }
 
 export interface TxWaiter<
     Progress extends ChainTransactionProgress = ChainTransactionProgress,
 > {
-    // The name of the transaction's chain.
+    
     chain: string;
 
-    // The transaction's current progress. This will only get updated while
-    // `submit` or `wait` are being called.
+    
+    
     progress: Progress;
 
-    // The event emitter is also returned by `submit` and `wait`.
+    
     eventEmitter: EventEmitterTyped<{
         progress: [Progress];
     }>;
@@ -62,12 +56,10 @@ export interface TxWaiter<
         chainTransaction: ChainTransaction,
     ): SyncOrPromise<ChainTransactionProgress>;
 
-    /**
-     * Submit the transaction to the chain.
-     */
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
+    
     submit?(
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         params?: { overrides?: { [key: string]: any }; txConfig?: any },
     ): PromiEvent<
         Progress,
@@ -77,17 +69,14 @@ export interface TxWaiter<
     >;
 
     export?(params?: {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         overrides?: { [key: string]: any };
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         txConfig?: any;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
     }): SyncOrPromise<any>;
 
-    /**
-     * Wait for the required finality / number of confirmations.
-     * The target can optionally be overridden.
-     */
+    
     wait(targetOverride?: number): PromiEvent<
         Progress,
         {
@@ -96,21 +85,15 @@ export interface TxWaiter<
     >;
 }
 
-/**
- * TxSubmitter is a standard interface across chains to allow for submitting
- * transactions and waiting for finality. The `wait` and `submit` methods
- * emit a "progress" event which is standard across chains.
- */
+
 export interface TxSubmitter<
     Progress extends ChainTransactionProgress = ChainTransactionProgress,
     TxConfig = {},
     TxExport = {},
 > extends TxWaiter<Progress> {
-    /**
-     * Submit the transaction to the chain.
-     */
+    
     submit(params?: {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         overrides?: { [key: string]: any };
         txConfig?: TxConfig;
     }): PromiEvent<
@@ -120,23 +103,15 @@ export interface TxSubmitter<
         }
     >;
 
-    /**
-     * Export the raw unsigned transaction that would be signed/submitted by
-     * `submit`.
-     */
+    
     export(params?: {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         overrides?: { [key: string]: any };
         txConfig?: TxConfig;
     }): SyncOrPromise<TxExport>;
 }
 
-/**
- * Allow overwriting the `transaction` field of a TxWaiter instance.
- * This is used so the same TxWaiter instance can paired with different
- * InputChainTransaction objects that are all extensions of the TxWaiter's
- * original ChainTransaction object.
- */
+
 export class TxWaiterProxy {
     private _txWaiter: TxWaiter;
     private _transaction: ChainTransaction;
@@ -157,7 +132,7 @@ export class TxWaiterProxy {
         });
 
         return new Proxy(this, {
-            // eslint-disable-next-line @typescript-eslint/unbound-method
+            
             get: this.proxyHandler,
         });
     }
@@ -186,9 +161,7 @@ export class TxWaiterProxy {
         return promiEvent;
     };
 
-    /**
-     * Proxy handler to call the promise or eventEmitter methods
-     */
+    
     public proxyHandler = (target: TxWaiterProxy, name: string): unknown => {
         if (name === "transaction") {
             return target._transaction;
@@ -213,10 +186,7 @@ export class TxWaiterProxy {
     };
 }
 
-/**
- * The DefaultTxWaiter is a helper for when a chain transaction has already
- * been submitted.
- */
+
 export class DefaultTxWaiter implements TxWaiter {
     private _chain: Chain;
 
@@ -238,10 +208,7 @@ export class DefaultTxWaiter implements TxWaiter {
         return this.progress;
     };
 
-    /**
-     * Requires a submitted chainTransaction, a chain object and the target
-     * confirmation count.
-     */
+    
     public constructor({
         chainTransaction,
         chain,
@@ -270,12 +237,7 @@ export class DefaultTxWaiter implements TxWaiter {
         };
     }
 
-    /**
-     * The transaction can be set at a later point. This is for situations where
-     * its known that a transaction will already have been submitted, but its
-     * hash isn't available yet. For example, a release transaction submitted
-     * by RenVM.
-     */
+    
     public setTransaction = (
         chainTransaction: ChainTransaction,
     ): ChainTransactionProgress => {
@@ -311,11 +273,11 @@ export class DefaultTxWaiter implements TxWaiter {
 
             target = isDefined(target) ? target : this.progress.target;
 
-            // If the txid is missing, then assume that the transaction
-            // is confirmed. In some situations its known that a transaction
-            // has taken place (e.g. by looking at the current state of the
-            // chain) but there's no way of finding the transaction's details.
-            // In this case, the txid will be set to "".
+            
+            
+            
+            
+            
             if (tx.txid === "") {
                 this.updateProgress({
                     ...this.progress,
@@ -335,14 +297,14 @@ export class DefaultTxWaiter implements TxWaiter {
                     const confidenceRatio =
                         target === 0 ? 1 : confidence / target;
 
-                    // The confidence has increased.
+                    
                     if (confidenceRatio > currentConfidenceRatio) {
                         if (this._onFirstProgress) {
                             await this._onFirstProgress(tx);
                             this._onFirstProgress = undefined;
                         }
                         if (confidenceRatio >= 1) {
-                            // Done.
+                            
                             this.updateProgress({
                                 ...this.progress,
                                 confirmations: confidence,
@@ -350,7 +312,7 @@ export class DefaultTxWaiter implements TxWaiter {
                             });
                             break;
                         } else {
-                            // Update progress.
+                            
                             currentConfidenceRatio = confidenceRatio;
                             this.updateProgress({
                                 ...this.progress,

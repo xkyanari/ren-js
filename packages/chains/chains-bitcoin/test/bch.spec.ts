@@ -1,6 +1,6 @@
 import { utils } from "@renproject/utils";
 import { expect } from "chai";
-/* eslint-disable no-console */
+
 import { describe, it } from "mocha";
 
 import { BitcoinCash } from "../src";

@@ -7,10 +7,7 @@ import {
     RenJSError,
 } from "@renproject/utils";
 
-/**
- * Detect whether the transaction is a lock-and-mint, burn-and-release or
- * burn-and-mint, and return the selector.
- */
+
 export const getInputAndOutputTypes = async ({
     asset,
     fromChain,
@@ -37,7 +34,7 @@ export const getInputAndOutputTypes = async ({
     ]);
 
     if (isLockAssetOnToChain) {
-        // Burn and release
+        
 
         if (!isContractChain(fromChain)) {
             throw ErrorWithCode.updateError(
@@ -61,7 +58,7 @@ export const getInputAndOutputTypes = async ({
             selector: `${asset}/from${fromChain.chain}`,
         };
     } else if (isLockAssetOnFromChain) {
-        // Lock and mint
+        
 
         if (!isContractChain(toChain)) {
             throw ErrorWithCode.updateError(
@@ -85,7 +82,7 @@ export const getInputAndOutputTypes = async ({
             selector: `${asset}/to${toChain.chain}`,
         };
     } else {
-        // Burn and mint
+        
 
         if (!isContractChain(toChain)) {
             throw ErrorWithCode.updateError(

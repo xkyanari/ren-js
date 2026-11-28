@@ -79,10 +79,7 @@ export interface TerraOutputPayload {
     };
 }
 
-/**
- * Terra implements the LockChain interface for Terra (https://terra.money)
- * and it's asset LUNA.
- */
+
 export class Terra
     implements DepositChain<TerraInputPayload, TerraOutputPayload>
 {
@@ -96,7 +93,7 @@ export class Terra
 
     public api: TerraDev;
 
-    // The assets native to Terra.
+    
     public static assets = {
         [RenNetwork.Mainnet]: { LUNA: "LUNA" as const },
         [RenNetwork.Testnet]: { LUNA: "LUNA" as const },
@@ -139,7 +136,7 @@ export class Terra
     };
 
     public addressExplorerLink = (address: string): string => {
-        return new URL(`/account/${address}`, /* base */ this.network.explorer)
+        return new URL(`/account/${address}`,  this.network.explorer)
             .href;
     };
 
@@ -152,7 +149,7 @@ export class Terra
         const hash =
             txHash || (txid && this.txHashFromBytes(utils.fromBase64(txid)));
         return hash
-            ? new URL(`/tx/${String(hash)}`, /* base */ this.network.explorer)
+            ? new URL(`/tx/${String(hash)}`,  this.network.explorer)
                   .href
             : undefined;
     };
@@ -202,9 +199,7 @@ export class Terra
         return this.assets[asset] !== undefined;
     };
 
-    /**
-     * See [[LockChain.isLockAsset]].
-     */
+    
     public isDepositAsset = (asset: string): boolean => {
         return this.isLockAsset(asset);
     };
@@ -215,9 +210,7 @@ export class Terra
         }
     };
 
-    /**
-     * See [[LockChain.assetDecimals]].
-     */
+    
     public assetDecimals = (asset: string): number => {
         switch (asset) {
             case this.assets.LUNA:
@@ -229,19 +222,17 @@ export class Terra
     public getBalance = async (
         asset: string,
         address: string,
-        // eslint-disable-next-line @typescript-eslint/require-await
+        
     ): Promise<BigNumber> => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        // TODO: Implement.
+        
         return new BigNumber(0);
     };
 
-    /**
-     * See [[LockChain.getDeposits]].
-     */
+    
     public watchForDeposits = async (
         asset: string,
         fromPayload: TerraInputPayload,
@@ -272,7 +263,7 @@ export class Terra
                     explorerLink:
                         this.transactionExplorerLink({
                             txHash: tx.hash.toUpperCase(),
-                        }) || "", // TODO
+                        }) || "", 
 
                     asset,
                     amount: tx.amount,
@@ -283,9 +274,7 @@ export class Terra
         }
     };
 
-    /**
-     * See [[LockChain.transactionConfidence]].
-     */
+    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -295,9 +284,7 @@ export class Terra
         return await this.api.fetchConfirmations(transaction.txHash);
     };
 
-    /**
-     * See [[LockChain.getGatewayAddress]].
-     */
+    
     public createGatewayAddress = (
         asset: string,
         fromPayload: TerraInputPayload,
@@ -313,26 +300,26 @@ export class Terra
 
         const ec = new elliptic.ec("secp256k1");
 
-        // Decode compressed RenVM public key.
+        
         const renVMPublicKey = ec.keyFromPublic(shardPublicKey);
 
-        // Interpret gHash as a private key.
+        
         const gHashKey = ec.keyFromPrivate(gHash);
 
-        // If `NO_PARAMS_FLAG` is set, set renVM public key and gHash public key,
-        // and recreate key pair from resulting curve point.
+        
+        
         const derivedPublicKey = ec.keyFromPublic(
             renVMPublicKey
                 .getPublic()
                 .add(gHashKey.getPublic()) as unknown as elliptic.ec.KeyPair,
         );
 
-        // 33-byte compressed public key.
+        
         const newCompressedPublicKey: Uint8Array = new Uint8Array(
             derivedPublicKey.getPublic().encodeCompressed(),
         );
 
-        // Create Terra key from compressed public key, to calculate address.
+        
         const key = new SimplePublicKey(utils.toBase64(newCompressedPublicKey));
 
         return key.address();
@@ -353,7 +340,7 @@ export class Terra
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            // throw new Error(`No ${this.chain} address specified.`);
+            
             return undefined;
         }
         return {
@@ -378,16 +365,11 @@ export class Terra
         });
     };
 
-    // Methods for initializing mints and burns ////////////////////////////////
+    
 
-    /**
-     * When burning, you can call `Terra.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public Address = (address: string): TerraOutputPayload => {
-        // Type validation
+        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -406,12 +388,7 @@ export class Terra
         };
     };
 
-    /**
-     * When burning, you can call `Terra.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public GatewayAddress = (): TerraInputPayload => {
         return {
             chain: this.chain,
@@ -419,16 +396,7 @@ export class Terra
         };
     };
 
-    /**
-     * Import an existing Terra transaction instead of watching for deposits
-     * to a gateway address.
-     *
-     * @example
-     * terra.Transaction({
-     *   txHash: "A16B0B3E...",
-     *   txindex: "0",
-     * })
-     */
+    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

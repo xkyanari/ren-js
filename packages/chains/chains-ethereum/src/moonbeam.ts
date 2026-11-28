@@ -54,7 +54,7 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class Moonbeam extends EthereumBaseChain {
-    // Static members.
+    
     public static chain = "Moonbeam" as const;
     public static configMap = configMap;
     public static assets = {

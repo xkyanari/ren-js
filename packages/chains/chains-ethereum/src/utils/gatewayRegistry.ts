@@ -5,11 +5,9 @@ import { getGatewayRegistryInstance } from "../contracts";
 import { EVM_ERROR } from "./errors";
 import { EVMNetworkConfig } from "./types";
 
-/**
- * Utilities for fetching gateway contract addresses and token addresses.
- */
 
-/** The equivalent to `address(0x0)` in Solidity. */
+
+
 const EMPTY_ADDRESS = "0x" + "00".repeat(20);
 
 enum GatewayRegistryLookup {

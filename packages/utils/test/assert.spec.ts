@@ -36,7 +36,7 @@ describe("assert", () => {
         utils.assertType<number[]>("number[]", {
             a: [1, 2, 3],
         }).should.be.true;
-        // eslint-disable-next-line @typescript-eslint/array-type
+        
         utils.assertType<Array<number>>("Array<number>", {
             a: [1, 2, 3],
         }).should.be.true;
@@ -189,7 +189,7 @@ describe("assert", () => {
         ).to.throw("Invalid object type definition undefined");
 
         utils.assertObject(
-            // @ts-expect-error Should complain about missing field "first".
+            
             {},
             {
                 a: {

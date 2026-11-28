@@ -11,7 +11,7 @@ export class Filfox {
 
     public fetchDeposits = async (
         address: string,
-        // paramsFilterBase64: string | undefined = undefined,
+        
         page = 0,
         size = 100,
     ): Promise<{ deposits: FilTransaction[]; totalCount: number }> => {
@@ -54,19 +54,19 @@ export class Filfox {
                 .map(
                     (message): FilTransaction => ({
                         cid: message.cid,
-                        // to: message.to,
+                        
                         amount: message.value,
                         params: message.params,
                         confirmations: height - message.height,
                         nonce: message.nonce,
                     }),
                 ),
-            // .filter(
-            //     (message) =>
-            //         paramsFilterBase64 === undefined ||
-            //         paramsFilterBase64 === null ||
-            //         message.params === paramsFilterBase64,
-            // ),
+            
+            
+            
+            
+            
+            
             totalCount,
         };
     };
@@ -86,7 +86,7 @@ export class Filfox {
 
         return {
             cid: message.cid,
-            // to: message.to,
+            
             amount: message.value,
             params: message.params,
             confirmations: message.confirmations,
@@ -130,7 +130,7 @@ interface FilscanMessage {
     decodedParams: "6f5a35513344574163497644656a6333317a52545750636b764d59753839616f6d504a72515659394a5a67";
     decodedReturnValue: "";
     size: 121;
-    error: string; // "";
+    error: string; 
     baseFee: "4992497173";
     fee: {
         baseFeeBurn: "2741220437784764";
@@ -170,17 +170,17 @@ interface FilscanMessage {
 }
 
 interface FilscanAddressMessages extends FilscanSuccess {
-    totalCount: number; // 167;
+    totalCount: number; 
     messages: Array<{
-        cid: string; // "bafy2bzacebhc5rzrtquqjghkgpob6hxgsbz4iqzx73erjj3tu53zgsa62uoy6";
-        height: number; // 388742;
-        timestamp: number; // 1609968660;
-        from: string; // "f12e32a3szzf6zsl6d3s5lnal6heypkzlb5nizvrq";
-        to: string; // "f15wjyn36z6x5ypq7f73yaolqbxyiiwkg5mmuyo2q";
-        nonce: number; // 1;
-        value: string; // "795400000000000000000";
-        method: string; // "Send";
-        params: string; // "b1o1UTNEV0FjSXZEZWpjMzF6UlRXUGNrdk1ZdTg5YW9tUEpyUVZZOUpaZw==";
+        cid: string; 
+        height: number; 
+        timestamp: number; 
+        from: string; 
+        to: string; 
+        nonce: number; 
+        value: string; 
+        method: string; 
+        params: string; 
         receipt: {
             exitCode: 0;
             return: "";
@@ -190,27 +190,27 @@ interface FilscanAddressMessages extends FilscanSuccess {
 }
 
 interface FilscanError {
-    statusCode: number; // 400;
-    message: string; // "Bad Request";
-    error: string; // "Invalid pagination params";
+    statusCode: number; 
+    message: string; 
+    error: string; 
 }
 
 type FilscanHeight = Array<{
-    height: number; // 389254;
-    timestamp: number; // 1609984020;
-    messageCount: number; // 342;
+    height: number; 
+    timestamp: number; 
+    messageCount: number; 
     blocks: [
         {
-            cid: string; // "bafy2bzacea2cbjfzqmxa67bj7ijzp4xjsn3jgds7ernjn6q7oqc365sqya3mq";
-            miner: string; // "f014804";
+            cid: string; 
+            miner: string; 
             minerTag: {
-                name: string; // "蜂巢云矿池";
-                signed: boolean; // false;
+                name: string; 
+                signed: boolean; 
             };
-            messageCount: number; // 239;
-            winCount: number; // 1;
-            reward: string; // "17812580419321249004";
-            penalty: string; // "0";
+            messageCount: number; 
+            winCount: number; 
+            reward: string; 
+            penalty: string; 
         },
     ];
 }>;

@@ -9,9 +9,9 @@ const generatePayload = (method: string, params?: unknown) => ({
 });
 
 export interface Provider<
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     Requests extends { [event: string]: any } = {},
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     Responses extends { [event: string]: any } = {},
 > {
     sendMessage<Method extends keyof Requests & string>(
@@ -22,27 +22,18 @@ export interface Provider<
     ): SyncOrPromise<Responses[Method]>;
 }
 
-/**
- * The JsonRpcProvider class implements the Provider interface by connecting to
- * a JSON-RPC endpoint over http/https.
- */
+
 export class JsonRpcProvider<
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     Requests extends { [event: string]: any } = {},
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     Responses extends { [event: string]: any } = {},
 > implements Provider<Requests, Responses>
 {
     public readonly endpointOrProvider: Provider<Requests, Responses> | string;
     public readonly logger: Logger;
 
-    /**
-     * Create a new JsonRpcProvider.
-     *
-     * @param endpointOrProvider A URI for a RenVM JSON-RPC endpoint, or another
-     * JsonRpcProvider to forward calls to.
-     * @param logger Optionally pass a logger object.
-     */
+    
     public constructor(
         endpointOrProvider: Provider<Requests, Responses> | string,
         logger: Logger = defaultLogger,
@@ -80,9 +71,9 @@ export class JsonRpcProvider<
                     axios.post<JSONRPCResponse<Responses[Method]>>(
                         endpoint,
                         payload,
-                        // Use a 120 second timeout. This could be reduced, but
-                        // should be done based on the method, since some requests
-                        // may take a long time, especially on a slow connection.
+                        
+                        
+                        
                         { timeout },
                     ),
                 retry,
@@ -109,14 +100,14 @@ export class JsonRpcProvider<
 
             return response.data.result;
         } catch (error: unknown) {
-            // Emit debug log of the endpoint and payload.
+            
             try {
                 this.logger.debug(endpoint, JSON.stringify(payload));
             } catch (_errorInner: unknown) {
-                // Ignore.
+                
             }
 
-            // Re-throw error to avoid internal axios stack-trace.
+            
             throw new Error(utils.extractError(error));
         }
     };
@@ -147,7 +138,7 @@ export type JSONRPCResponse<T> =
           jsonrpc: string;
           version: string;
           result: undefined;
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          
           error: any;
           id: number;
       };

@@ -1,9 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
-/**
- * Takes a pack primitive value (bool, uint, string or bytes) and convert it to
- * its corresponding JavaScript value (bool, BigNumber, string or Uint8Array).
- */
+
+
 
 import BigNumber from "bignumber.js";
 
@@ -24,10 +21,10 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
     value: any,
 ): Unmarshalled<T> => {
     switch (type) {
-        // Booleans
+        
         case PackPrimitive.Bool:
             return value;
-        // Integers
+        
         case PackPrimitive.U8:
         case PackPrimitive.U16:
         case PackPrimitive.U32:
@@ -35,10 +32,10 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
         case PackPrimitive.U128:
         case PackPrimitive.U256:
             return new BigNumber(value) as Unmarshalled<T>;
-        // Strings
+        
         case PackPrimitive.Str:
             return value;
-        // Bytes
+        
         case PackPrimitive.Bytes:
         case PackPrimitive.Bytes32:
         case PackPrimitive.Bytes65:
@@ -47,9 +44,7 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
     throw new Error(`Unknown pack type '${type}'.`);
 };
 
-/**
- * Takes a pack struct and converts it to a JavaScript object.
- */
+
 export const unmarshalPackStruct = <T extends PackStructType = PackStructType>(
     type: T,
     value: object,
@@ -77,16 +72,11 @@ export const unmarshalPackStruct = <T extends PackStructType = PackStructType>(
     return struct;
 };
 
-/**
- * Unmarshals a pack list.
- */
+
 export const unmarshalPackList = <T>(type: PackListType, value: T[]): any[] =>
     value.map((element) => unmarshalPackValue(type.list, element));
 
-/**
- * Converts the passed-in value to its corresponding JavaScript value based on
- * the passed-in type.
- */
+
 export const unmarshalPackValue = <
     T extends PackTypeDefinition = PackTypeDefinition,
 >(
@@ -117,10 +107,7 @@ export const unmarshalPackValue = <
     );
 };
 
-/**
- * Converts a { t, v } pack object, using `t` as a pack type and `v` as a pack
- * value.
- */
+
 export const unmarshalTypedPackValue = ({ t, v }: TypedPackValue): any => {
     try {
         return unmarshalPackValue(t, v);

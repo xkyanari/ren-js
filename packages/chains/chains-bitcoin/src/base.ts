@@ -31,9 +31,7 @@ import {
     txHashToBytes,
 } from "./utils/utils";
 
-/**
- * A base Bitcoin chain class that is extended by each Bitcoin chain/fork.
- */
+
 export abstract class BitcoinBaseChain
     implements DepositChain<BitcoinInputPayload, BitcoinOutputPayload>
 {
@@ -89,7 +87,7 @@ export abstract class BitcoinBaseChain
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            // throw new Error(`No ${this.chain} address specified.`);
+            
             return undefined;
         }
         return {
@@ -122,13 +120,13 @@ export abstract class BitcoinBaseChain
     public getBalance = async (
         asset: string,
         address: string,
-        // eslint-disable-next-line @typescript-eslint/require-await
+        
     ): Promise<BigNumber> => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        // TODO: Implement.
+        
         return new BigNumber(0);
     };
 
@@ -187,9 +185,7 @@ export abstract class BitcoinBaseChain
         );
     };
 
-    /**
-     * See [[LockChain.isLockAsset]].
-     */
+    
     public isLockAsset = (asset: string): boolean => {
         return asset === this.network.nativeAsset.symbol;
     };
@@ -205,9 +201,7 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    /**
-     * See [[LockChain.assetDecimals]].
-     */
+    
     public assetDecimals = (asset: string): number => {
         this._assertAssetIsSupported(asset);
         return 8;
@@ -228,8 +222,8 @@ export abstract class BitcoinBaseChain
             );
         }
 
-        // If the payload is a transaction, submit it to onInput and then loop
-        // indefinitely.
+        
+        
         if (fromPayload.type === "transaction") {
             const inputTx = fromPayload.params.tx;
             if ((inputTx as InputChainTransaction).amount === undefined) {
@@ -287,7 +281,7 @@ export abstract class BitcoinBaseChain
                 }),
             );
         } catch (error: unknown) {
-            // Ignore error and fallback to getUTXOs.
+            
         }
 
         while (!listenerCancelled()) {
@@ -317,9 +311,7 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    /**
-     * See [[LockChain.transactionConfidence]].
-     */
+    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -335,9 +327,7 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    /**
-     * See [[LockChain.getGatewayAddress]].
-     */
+    
     public createGatewayAddress = (
         asset: string,
         fromPayload: BitcoinInputPayload,
@@ -372,16 +362,11 @@ export abstract class BitcoinBaseChain
         });
     };
 
-    // Methods for initializing mints and burns ////////////////////////////////
+    
 
-    /**
-     * When burning, you can call `Bitcoin.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public Address = (address: string): BitcoinOutputPayload => {
-        // Type validation
+        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -400,12 +385,7 @@ export abstract class BitcoinBaseChain
         };
     };
 
-    /**
-     * When burning, you can call `Bitcoin.Address("...")` to make the address
-     * available to the burn params.
-     *
-     * @category Main
-     */
+    
     public GatewayAddress = (): BitcoinInputPayload => {
         return {
             chain: this.chain,
@@ -413,16 +393,7 @@ export abstract class BitcoinBaseChain
         };
     };
 
-    /**
-     * Import an existing Bitcoin transaction instead of watching for deposits
-     * to a gateway address.
-     *
-     * @example
-     * bitcoin.Transaction({
-     *   txHash: "a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d",
-     *   txindex: "0"
-     * })
-     */
+    
     public Transaction = (
         partialTx: Partial<ChainTransaction> & { txindex: string } & (
                 | { txid: string }

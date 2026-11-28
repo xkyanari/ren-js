@@ -6,7 +6,7 @@ import {
 } from "@renproject/utils";
 import BigNumber from "bignumber.js";
 
-// ParamsQueryBlockState defines the parameters of the MethodQueryBlockState.
+
 export interface ParamsQueryBlockState {
     contract: string;
 }

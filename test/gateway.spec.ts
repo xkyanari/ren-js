@@ -29,33 +29,33 @@ chai.should();
 loadDotEnv();
 
 describe("Gateway", () => {
-    // it("burn sentry", async () => {
-    //     const nonce = 1696;
+    
+    
 
-    //     const { provider } = initializeChain(Ethereum, network, RenNetwork.Mainnet);
-    //     const asset = "BTC";
+    
+    
 
-    //     const gatewayAddress = await getMintGateway(
-    //         Ethereum.configMap.mainnet,
-    //         provider,
-    //         asset,
-    //     );
+    
+    
+    
+    
+    
 
-    //     const burnLogs = await provider.getLogs({
-    //         address: gatewayAddress,
-    //         fromBlock: 0,
-    //         toBlock: "latest",
-    //         topics: [
-    //             utils.Ox(
-    //                 utils.keccak256(
-    //                     Buffer.from("LogBurn(bytes,uint256,uint256,bytes)"),
-    //                 ),
-    //             ),
-    //             utils.Ox(utils.toNBytes(nonce, 32)),
-    //         ],
-    //     });
-    //     console.info(burnLogs[0]);
-    // });
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     it("recover", async () => {
         const network = RenNetwork.Mainnet;
@@ -93,30 +93,30 @@ describe("Gateway", () => {
         await defaultGatewayHandler(await renJS.gateway(gatewayParams));
     }).timeout(100000000000);
 
-    // it("Get fees", async () => {
-    //     const network = RenNetwork.Testnet;
-    //     const renJS = new RenJS();
+    
+    
+    
 
-    //     const asset = "LUNA";
-    //     const from = initializeChain(Terra, network);
-    //     const to = initializeChain(Ethereum, network);
-    //     renJS.withChains(from, to);
-    //     const decimals = await from.assetDecimals(asset);
+    
+    
+    
+    
+    
 
-    //     const fees = await renJS.getFees({
-    //         asset,
-    //         from,
-    //         to,
-    //     });
+    
+    
+    
+    
+    
 
-    //     console.info(
-    //         fees
-    //             .estimateOutput(new BigNumber(100000).shiftedBy(decimals))
-    //             .shiftedBy(-decimals)
-    //             .toFixed(),
-    //         asset,
-    //     );
-    // }).timeout(100000000000);
+    
+    
+    
+    
+    
+    
+    
+    
 
     it("DAI: Ethereum to Avalache", async () => {
         const network = RenNetwork.Testnet;
@@ -213,7 +213,7 @@ describe("Gateway", () => {
             to: to.Account(),
         };
 
-        // await defaultGatewayHandler(await renJS.gateway(gatewayParams));
+        
     }).timeout(100000000000);
 
     it("FIL/toPolygon", async () => {
@@ -261,12 +261,12 @@ describe("Gateway", () => {
 
         const gatewayParams = {
             asset,
-            // from: from.Transaction({
-            //     // txHash:
-            //     // "0xef9d844602f21bae9cc38db39ce077f1bcff0517ae735f87c274b0d70e1fd6e5",
-            //     txHash:
-            //         "5CuhGcME4DhLhtQ6PksgyL9rKs8UYUGc9rCzUBJGHRZM5VGp7oiXtKPjEwWyaa1rGvGqJ1ta74Y2mDbpaLLK1Gtb",
-            // }),
+            
+            
+            
+            
+            
+            
             from: from.Account({ amount: 0.0001, convertUnit: true }),
             to: to.Address("t14wczuvodunv3xzexobzywpbj6qpr6jwdrbkrmbq"),
         };
@@ -286,64 +286,64 @@ describe("Gateway", () => {
         const gatewayParams = {
             asset,
             from: from.Transaction({
-                // txHash:
-                // "0xef9d844602f21bae9cc38db39ce077f1bcff0517ae735f87c274b0d70e1fd6e5",
+                
+                
                 txHash: "5CuhGcME4DhLhtQ6PksgyL9rKs8UYUGc9rCzUBJGHRZM5VGp7oiXtKPjEwWyaa1rGvGqJ1ta74Y2mDbpaLLK1Gtb",
             }),
-            // from: from.Account({ amount: 0.0001, convertUnit: true }),
+            
             to: to.Address("t14wczuvodunv3xzexobzywpbj6qpr6jwdrbkrmbq"),
         };
 
         await defaultGatewayHandler(await renJS.gateway(gatewayParams));
     }).timeout(100000000000);
 
-    // it("LUNA/toSolana", async () => {
-    //     const network = RenNetwork.Testnet;
-    //     const asset = Terra.assets[network].LUNA;
-    //     const from = initializeChain<Terra>(Terra);
-    //     const to = initializeChain(Solana, network);
-    //     const renJS = new RenJS(network).withChains(from, to);
+    
+    
+    
+    
+    
+    
 
-    //     const gatewayParams: GatewayParams = {
-    //         asset,
-    //         from: from.GatewayAddress(),
+    
+    
+    
     nonce: BigNumber.random()
         .times(2 ** 32)
         .decimalPlaces(0)
         .toNumber(),
-        //         to: to.Account(),
-        //         nonce: 9,
-        //     };
+        
+        
+        
 
-        //     await defaultGatewayHandler(await renJS.gateway(gatewayParams));
-        // }).timeout(100000000000);
+        
+        
 
-        // it("LUNA/fromSolana", async () => {
-        //     const network = RenNetwork.Testnet;
-        //     const renJS = new RenJS(network);
+        
+        
+        
 
-        //     const asset = Terra.assets[network].LUNA;
-        //     const solana = initializeChain(Solana, network);
-        //     const terra = initializeChain<Terra>(Terra);
-        //     renJS.withChains(terra, solana);
+        
+        
+        
+        
 
-        //     const fees = await renJS.getFees({
-        //         asset,
-        //         from: solana,
-        //         to: terra,
-        //     });
+        
+        
+        
+        
+        
 
-        //     const minimumAmount = fees.minimumAmount;
-        //     const amount = minimumAmount.times(2);
+        
+        
 
-        //     const gatewayParams: GatewayParams = {
-        //         asset: asset,
-        //         from: solana.Account({ amount }),
-        //         to: terra.Address("terra18wgytl2ktjulm00l2km4g3e3z8aqnmy7829tf6"),
-        //     };
+        
+        
+        
+        
+        
 
-        //     await defaultGatewayHandler(await renJS.gateway(gatewayParams));
-        // }).timeout(100000000000);
+        
+        
 
         it("AVAX/toSolana", async () => {
             const network = RenNetwork.Testnet;
@@ -354,30 +354,30 @@ describe("Gateway", () => {
 
             const amount = new BigNumber(2).shiftedBy(18);
 
-            // const dai = getERC20Instance(
-            //     from.signer,
-            //     await from.getLockAsset(asset),
-            // );
-            // const tx = await dai.approve(
-            //     "0x5076a1F237531fa4dC8ad99bb68024aB6e1Ff701",
-            //     amount.toFixed(),
-            // );
-            // console.info(tx.hash);
-            // await tx.wait();
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
 
-            // console.info(
-            //     new BigNumber(
-            //         (
-            //             await dai.allowance(
-            //                 await from.signer.getAddress(),
-            //                 "0x5076a1F237531fa4dC8ad99bb68024aB6e1Ff701",
-            //             )
-            //         ).toString(),
-            //     )
-            //         .shiftedBy(-18)
-            //         .toFixed(),
-            //     "DAI",
-            // );
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
 
             const gatewayParams: GatewayParams = {
                 asset,
@@ -414,14 +414,14 @@ describe("Gateway", () => {
             to: to.Account(),
         };
 
-        // console.info(
-        //     (await renJS.getFees(gatewayParams))
-        //         .estimateOutput({
-        //             amount: "1.1",
-        //             convertUnit: true,
-        //         })
-        //         .toFixed(),
-        // );
+        
+        
+        
+        
+        
+        
+        
+        
 
         await defaultGatewayHandler(await renJS.gateway(gatewayParams));
     }).timeout(100000000000);
@@ -439,11 +439,11 @@ describe("Gateway", () => {
 
         const amount = new BigNumber(0.001).shiftedBy(decimals);
 
-        // const fees = await renJS.getFees({
-        //     asset,
-        //     from: from,
-        //     to: to,
-        // });
+        
+        
+        
+        
+        
 
         console.log(await to.signer.getAddress());
 
@@ -473,43 +473,43 @@ describe("Gateway", () => {
             polygon,
         );
 
-        // console.log(await catalog.getRenAsset(from.assets.DAI));
+        
 
-        // console.log(await from.signer!.getAddress());
+        
 
-        // console.log(
-        //     Goerli.assets[network].USDT,
-        //     (await from.getBalance(Goerli.assets[network].USDT))
-        //         .shiftedBy(-(await from.assetDecimals(Goerli.assets[network].USDT)))
-        //         .toFixed(),
-        // );
-        // console.log(
-        //     Goerli.assets[network].DAI,
-        //     (await from.getBalance(Goerli.assets[network].DAI))
-        //         .shiftedBy(-(await from.assetDecimals(Goerli.assets[network].DAI)))
-        //         .toFixed(),
-        // );
-        // console.log(
-        //     Goerli.assets[network].USDC,
-        //     (await from.getBalance(Goerli.assets[network].USDC))
-        //         .shiftedBy(-(await from.assetDecimals(Goerli.assets[network].USDC)))
-        //         .toFixed(),
-        // );
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         const options: Array<[string, EthereumBaseChain]> = [
             [Goerli.assets[network].USDT, catalog],
             [Goerli.assets[network].USDC, catalog],
             [Goerli.assets[network].DAI, catalog],
-            // [Goerli.assets[network].USDT, bsc],
-            // [Goerli.assets[network].USDC, bsc],
-            // [Goerli.assets[network].DAI, bsc],
-            // [Goerli.assets[network].USDT, polygon],
-            // [Goerli.assets[network].USDC, polygon],
-            // [Goerli.assets[network].DAI, polygon],
+            
+            
+            
+            
+            
+            
         ];
 
         for (const [asset, to] of options) {
-            // const asset = Ethereum.assets[network].USDT;
+            
             const decimals = await from.assetDecimals(asset);
 
             const amount = 10.2;
@@ -561,7 +561,7 @@ describe("Gateway", () => {
         const options: EthereumBaseChain[] = [catalog, bsc, polygon, ethereum];
 
         for (const to of options) {
-            // const asset = Ethereum.assets[network].USDT;
+            
 
             const gatewayParams = {
                 asset,

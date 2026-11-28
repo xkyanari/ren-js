@@ -180,7 +180,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                 response?: RenVMTransactionWithStatus<Transaction>;
             }
         > => {
-            // Alternate trying to submit and trying to query.
+            
             const retries = 4;
             let errorInner;
             for (let i = 0; i < retries; i++) {
@@ -194,7 +194,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                     await this.provider.queryTx(this.tx.hash, 1);
                     break;
                 } catch (error: unknown) {
-                    // Ignore error.
+                    
                 }
                 if (i === retries - 1) {
                     throw errorInner;
@@ -210,12 +210,12 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                 return this.progress;
             }
 
-            // const response = {
-            //     version: parseInt(tx.version),
-            //     hash: tx.hash,
-            //     selector: tx.selector,
-            //     in: unmarshalTypedPackValue(tx.in),
-            // };
+            
+            
+            
+            
+            
+            
         })()
             .then(promiEvent.resolve)
             .catch(promiEvent.reject);
@@ -280,7 +280,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                                 confirmations: 0,
                             });
                         } catch (error: unknown) {
-                            // Ignore non-critical error.
+                            
                         }
                     }
                 } catch (error: unknown) {
@@ -290,10 +290,10 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                             String((error || {}).message),
                         )
                     ) {
-                        // ignore
+                        
                     } else {
                         console.error(error);
-                        // TODO: throw unexpected errors
+                        
                     }
                 }
                 await utils.sleep(
@@ -311,10 +311,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
         return promiEvent;
     };
 
-    /**
-     * Process a complete RenVM transaction, handling checking for a revert
-     * reason and calling the signatureCallback.
-     */
+    
     private _handleDoneTransaction = async (
         tx: RenVMTransactionWithStatus<Transaction>,
     ) => {

@@ -10,15 +10,11 @@ import { assert, assertType } from "./assert";
 import { extractError } from "./extractError";
 import { sleep } from "./sleep";
 
-/**
- * Attempt to call the provided function and retry if it errors. The function
- * is called up to a maximum `retries` times. If `retries` is `-1` then it
- * will be retried indefinitely.
- */
+
 export const tryNTimes = async <T>(
     fnCall: (attempt: number, retries: number) => Promise<T>,
     retries: number,
-    timeout: number = 1 * sleep.SECONDS, // in ms
+    timeout: number = 1 * sleep.SECONDS, 
     logger?: Logger,
 ): Promise<T> => {
     if (retries === 0 || typeof retries !== "number" || isNaN(retries)) {
@@ -34,8 +30,8 @@ export const tryNTimes = async <T>(
         try {
             return await fnCall(i, retries);
         } catch (error: unknown) {
-            // console.error(extractError(error));
-            // Fix error message.
+            
+            
             const errorMessage = extractError(error);
             errorMessages.add(errorMessage);
             returnError =
@@ -66,15 +62,11 @@ export const tryIndefinitely = async <T>(
     fnCall: (attempt: number, retries: number) => Promise<T>,
 ): Promise<T> => tryNTimes(fnCall, -1, 15 * sleep.SECONDS, console);
 
-/**
- * isDefined returns true if the parameter is defined and not null.
- */
+
 export const isDefined = <T>(x: T | null | undefined): x is T =>
     x !== null && x !== undefined;
 
-/**
- * Returns false if the method throws or returns false - returns true otherwise.
- */
+
 export const doesntError =
     <T extends unknown[]>(f: (...p: T) => boolean | void) =>
     (...p: T): boolean => {
@@ -86,10 +78,7 @@ export const doesntError =
         }
     };
 
-/**
- * Pad a Uint8Array to `n` bytes. If the Uint8Array is longer than `n` bytes, an error
- * is thrown.
- */
+
 export const padUint8Array = (array: Uint8Array, n: number): Uint8Array => {
     if (array.length > n) {
         throw new Error(
@@ -108,9 +97,7 @@ export const padUint8Array = (array: Uint8Array, n: number): Uint8Array => {
     return array;
 };
 
-/**
- * Convert a number to a Uint8Array of length `n`.
- */
+
 export const toNBytes = (
     input: BigNumber | Uint8Array | string | number,
     n: number,
@@ -127,7 +114,7 @@ export const toNBytes = (
 
     bytes = padUint8Array(bytes, n);
 
-    // Check if the bytes need to be flipped.
+    
     if (endian === "le") {
         bytes = new Uint8Array(bytes).reverse();
     }
@@ -145,10 +132,7 @@ export const fromBytes = (
     );
 };
 
-/**
- * Cache the result of an asynchronous function, with a default expiry of 5
- * minutes. Only one result is stored at a time.
- */
+
 export const memoize = <Params extends unknown[], Result>(
     fn: (...params: Params) => Promise<Result>,
     { expiry = (5 * sleep.MINUTES) as number | false, entryLimit = 100 } = {
@@ -184,7 +168,7 @@ export const memoize = <Params extends unknown[], Result>(
         } else {
             const result = await fn(...params);
 
-            // Update cache
+            
             cacheMap = cacheMap.set(
                 paramKey,
                 CacheRecord({
@@ -202,31 +186,19 @@ export const memoize = <Params extends unknown[], Result>(
     };
 };
 
-/**
- * Remove 0x prefix from a hex string. If the input doesn't have a 0x prefix,
- * it's returned unchanged.
- *
- * @param hex The hex value to be prefixed.
- */
+
 export const strip0x = (hex: string): string => {
-    // Type validation
+    
     assertType<string>("string", { hex });
 
     return hex.substring(0, 2) === "0x" ? hex.slice(2) : hex;
 };
 
-/**
- * Convert a Uint8Array to a hex string (with no "0x"-prefix).
- */
+
 export const toHex = (array: Uint8Array): string =>
     array.reduce((str, byte) => str + byte.toString(16).padStart(2, "0"), "");
 
-/**
- * Add a 0x prefix to a hex value, converting to a string first. If the input
- * is already prefixed, it's returned unchanged.
- *
- * @param hexInput The hex value to be prefixed.
- */
+
 export const Ox = (
     hexInput: Uint8Array | string | number,
     { prefix } = { prefix: "0x" },
@@ -246,27 +218,25 @@ export const Ox = (
         : `${prefix}${hexString}`;
 };
 
-/**
- * Convert a hex string to a Uint8Array.
- */
+
 export const fromHex = (hexString: string): Uint8Array => {
     assertType<string>("string", { hex: hexString });
 
-    // Strip "0x" prefix.
+    
     hexString = strip0x(hexString);
 
-    // Pad the hex string.
+    
     if (hexString.length % 2) {
         hexString = "0" + hexString;
     }
 
-    // Split the string into bytes.
+    
     const match = hexString.match(/.{1,2}/g);
     if (!match) {
         return new Uint8Array();
     }
 
-    // Parse each byte and create a Uint8Array.
+    
     return new Uint8Array(match.map((byte) => parseInt(byte, 16)));
 };
 
@@ -275,12 +245,12 @@ export const toUTF8String = (input: Uint8Array): string => {
     for (const characterCode of input) {
         let hexCode: string = characterCode.toString(16);
 
-        // Pad characterCode.
+        
         if (hexCode.length < 2) {
             hexCode = "0" + hexCode;
         }
 
-        // Add character to output.
+        
         output += "%" + hexCode;
     }
     return decodeURIComponent(output);
@@ -291,8 +261,8 @@ export const fromUTF8String = (input: string): Uint8Array => {
     const encodedInput = encodeURIComponent(input);
     for (let i = 0; i < encodedInput.length; i++) {
         if (encodedInput[i] === "%") {
-            // Load the next two characters of encodedInput and treat them
-            // as a UTF-8 code.
+            
+            
             a.push(parseInt(encodedInput.substr(i + 1, 2), 16));
             i += 2;
         } else {
@@ -302,14 +272,12 @@ export const fromUTF8String = (input: string): Uint8Array => {
     return new Uint8Array(a);
 };
 
-/**
- * Convert a base64 string to a Uint8Array.
- */
+
 export const fromBase64 = (base64String: string): Uint8Array => {
     assertType<string>("string", {
         base64: base64String,
     });
-    // Add padding at the end, as required by the base64-js library.
+    
     if (base64String.length % 4 !== 0) {
         base64String += "=".repeat(4 - (base64String.length % 4));
     }
@@ -324,10 +292,7 @@ export const toBase64 = (input: Uint8Array): string => {
     return base64.fromByteArray(input);
 };
 
-/**
- * Unpadded alternate base64 encoding defined in RFC 4648, commonly used in
- * URLs.
- */
+
 export const toURLBase64 = (input: Uint8Array): string => {
     assertType<Uint8Array>("Uint8Array", {
         input,
@@ -397,24 +362,16 @@ export const isHex = doesntError(
     },
 );
 
-/**
- * Helper function for creating new PromiEvents.
- */
+
 export const newPromiEvent = <
     T,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    
     EventTypes extends { [event: string]: any[] } = {},
 >(
     eventEmitter?: EventEmitterTyped<EventTypes>,
 ): PromiEvent<T, EventTypes> => new Web3PromiEvent<T, EventTypes>(eventEmitter);
 
-/**
- * Concatenate an array of Uint8Arrays into a single Uint8Array.
- *
- * @param uint8Arrays One or more Uint8Arrays.
- * @returns A single Uint8Array containing the values of each input array,
- * in the same order as the inputs.
- */
+
 export const concat = (uint8Arrays: Uint8Array[]): Uint8Array => {
     const concatenated = uint8Arrays.reduce((acc, curr) => {
         acc.push(...curr);

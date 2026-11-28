@@ -14,11 +14,11 @@ export interface RenVMBlock {
     extrinsicTxs: Uint8Array[];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 export interface RenVMTransaction<Input = any, Output = any> {
     hash: UrlBase64String;
     version: number;
-    selector: string; // "BTC/fromEthereum",
+    selector: string; 
     in: Input;
     out?: Output;
 }
@@ -31,7 +31,7 @@ export interface RenVMTransactionWithStatus<
 }
 
 export type RenVMCrossChainTransaction = RenVMTransaction<
-    // Input
+    
     {
         txid: Uint8Array;
         txindex: BigNumber;
@@ -44,7 +44,7 @@ export type RenVMCrossChainTransaction = RenVMTransaction<
         gpubkey: Uint8Array;
         ghash: Uint8Array;
     },
-    // Output
+    
     {
         amount: BigNumber;
         fees: BigNumber;

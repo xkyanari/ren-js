@@ -8,7 +8,7 @@ export {
     resolveEVMNetworkConfig,
 } from "./utils/generic";
 
-// Chains
+
 export { Arbitrum } from "./arbitrum";
 export { Avalanche } from "./avalanche";
 export { BinanceSmartChain } from "./bsc";

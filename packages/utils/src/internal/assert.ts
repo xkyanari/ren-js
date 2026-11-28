@@ -1,10 +1,8 @@
-/* eslint-disable security/detect-object-injection */
+
 
 import BigNumber from "bignumber.js";
 
-/**
- * Throw an error if the assertion is false.
- */
+
 export const assert = (
     assertion: boolean,
     sentence?: string,
@@ -15,42 +13,10 @@ export const assert = (
     return true;
 };
 
-/**
- * The following is a set of rudimentary type validation functions.
- *
- * The main function is `assertType`, which accepts a type and a dictionary of
- * values.
- *
- * The type must be a string that matches the following pattern:
- *
- * ```
- * TYPE:
- *   | TYPE '|' TYPE
- *   | Array<TYPE>
- *   | TYPE[]
- *   | PRIMITIVE_TYPE
- *
- * PRIMITIVE_TYPE:
- *   | "string"
- *   | "number"
- *   | "bigint"
- *   | "boolean"
- *   | "symbol"
- *   | "undefined"
- *   | "object"
- *   | "function"
- *   | "null"
- *   | "any"
- *   | "Uint8Array"
- *   | "BigNumber"
- * ```
- *
- * Types are matched by a regex so '|' can't be used at multiple levels, e.g.
- * `string | Array<string | number>`.
- */
+
 export const assertType = <
-    // Type extends string,
-    // T = Type extends "Uint8Array" ? Uint8Array : any
+    
+    
     T = unknown,
 >(
     type: string,
@@ -102,7 +68,7 @@ const assertTypeCheck = <T = unknown>(
     typeDescription: string,
 ): objects is { [value: string]: T } => {
     for (const key of Object.keys(objects)) {
-        // eslint-disable-next-line security/detect-object-injection
+        
         const value = objects[key];
         if (!type(value, key)) {
             const readableType = Array.isArray(value) ? "any[]" : typeOf(value);
@@ -123,8 +89,8 @@ const isUnionType = (unionType: string): string[] | false => {
 };
 
 const isArrayType = (arrayType: string): string | false => {
-    // Check with simple string operations to avoid running slow RegExs if there
-    // isn't a match.
+    
+    
 
     const isArray =
         arrayType.slice(0, 6) === "Array<" && arrayType.slice(-1) === ">";
@@ -164,7 +130,7 @@ const assertTypeUnion = <T = unknown>(
                 }
                 if (isArrayType(type)) {
                     try {
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+                        
                         assertArray(type, { [key]: v as unknown[] });
                         return true;
                     } catch (error: unknown) {
@@ -186,7 +152,7 @@ const assertArray = <T = unknown>(
 ): objects is { [value: string]: T[] } => {
     const type = isArrayType(arrayType);
     if (!type) {
-        /* istanbul ignore next */ /* also checked when assertArray is called */
+         
         throw new Error(`Invalid array type ${arrayType}`);
     }
 

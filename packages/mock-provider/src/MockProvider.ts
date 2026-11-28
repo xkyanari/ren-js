@@ -77,9 +77,9 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
 
     private transactions: Map<string, ResponseQueryTx>;
 
-    // Map from chain name to chain class
+    
     private supportedChains = OrderedMap<string, Chain>();
-    // Map from asset name to chain name
+    
     private supportedAssets = OrderedMap<string, string>();
 
     public constructor({
@@ -177,16 +177,16 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
         const asset = selector.split("/")[0];
 
         const assetChainName = this.supportedAssets.get(asset);
-        // if (!assetChainName) {
-        //     throw new Error(`Must call 'registerAsset' for '${asset}'.`);
-        // }
-        // const assetChain = this.supportedChains.get(assetChainName);
-        // if (!assetChain) {
-        //     throw new Error(
-        //         `Must call 'registerChain' for '${assetChainName}'.`,
-        //     );
-        // }
-        // return assetChain;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         const inputs = request.tx.in.v;
 
@@ -244,7 +244,7 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
 
         let completedTransaction: ResponseQueryTx;
         if (transferRequired) {
-            // BURN //
+            
 
             const amountIn = inputs.amount;
             const amountOut = new BigNumber(amountIn)
@@ -294,7 +294,7 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
                 },
             };
         } else {
-            // MINT //
+            
 
             if (!this.privateKey) {
                 throw new Error(
@@ -311,7 +311,7 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
                 .dividedBy(BIP_DENOMINATOR)
                 .decimalPlaces(0);
 
-            // Generate signature
+            
             const sigHash = generateSighash(pHash, amountOut, to, sHash, nHash);
             const sig = ecsign(
                 Buffer.from(sigHash),
@@ -349,7 +349,7 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
             completedTransaction,
         );
 
-        // TODO: Fix type.
+        
         return {} as ResponseSubmitTx;
     };
 
@@ -367,7 +367,7 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
     ): ResponseQueryConfig => {
         const whitelist: string[] = [];
         for (const asset of this.supportedAssets.keys()) {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+            
             const originChain = this.supportedAssets.get(asset) as string;
             for (const fromChain of this.supportedChains.keys()) {
                 for (const toChain of this.supportedChains.keys()) {

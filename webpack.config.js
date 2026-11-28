@@ -24,10 +24,10 @@ module.exports = [
         target: "web",
         entry: ["babel-polyfill", "./src/index.ts"],
         output: {
-            path: path.resolve(/* __dirname */ "./", "build/bundled"),
+            path: path.resolve( "./", "build/bundled"),
             filename: "browser.js",
             libraryTarget: "var",
-            library: "RenVM", // This is the var name in browser
+            library: "RenVM", 
             libraryExport: "default",
         },
         resolve: {
@@ -41,10 +41,10 @@ module.exports = [
     Object.assign({}, common, {
         target: "node",
         output: {
-            path: path.resolve(/* __dirname */ "./", "build/bundled"),
+            path: path.resolve( "./", "build/bundled"),
             filename: "index.js",
             libraryTarget: "commonjs2",
-            // libraryExport: 'default'
+            
         },
         externals: [nodeExternals()],
     }),

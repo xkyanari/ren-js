@@ -18,7 +18,7 @@ import {
     replaceRenParam,
 } from "./evmParams";
 
-// Replace contract address and parameter values with Ren parameters.
+
 const resolveEVMContractParams = async (
     payload: EVMContractPayload,
     evmParams: EVMParamValues,
@@ -133,7 +133,7 @@ export const contractPayloadHandler: PayloadHandler<EVMContractPayload> = {
         payload: EVMContractPayload;
         evmParams: EVMParamValues;
         overrides: {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };
@@ -148,8 +148,8 @@ export const contractPayloadHandler: PayloadHandler<EVMContractPayload> = {
             );
         }
 
-        // Get parameter values, checking first if each value has been
-        // overridden.
+        
+        
         const params = payload.params.params.map((x) =>
             overrides.overrides && utils.isDefined(overrides.overrides[x.name])
                 ? {

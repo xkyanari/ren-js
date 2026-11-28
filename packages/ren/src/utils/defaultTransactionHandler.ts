@@ -30,7 +30,7 @@ const chainTransactionHandler = async (
                     try {
                         tx.submit && (await tx.submit());
                     } catch (error: unknown) {
-                        // Log error every 10 attempts.
+                        
                         if ((i + 1) % 10 === 0) {
                             console.error(error);
                         }
@@ -53,7 +53,7 @@ const chainTransactionHandler = async (
                                     reject(error);
                                     throw error;
                                 }
-                                // Log error every 10 attempts.
+                                
                                 if ((i + 1) % 10 === 0) {
                                     console.error(error);
                                 }
@@ -80,9 +80,7 @@ const chainTransactionHandler = async (
     }
 };
 
-/**
- * See [[RenJS.defaultTransactionHandler]].
- */
+
 const createTransactionHandler = (retries = -1) => {
     const fn: ((tx: GatewayTransaction) => Promise<void>) & {
         withRetries: (newRetries: number) => void;
@@ -100,7 +98,5 @@ const createTransactionHandler = (retries = -1) => {
     return fn;
 };
 
-/**
- * See [[RenJS.defaultTransactionHandler]].
- */
+
 export const defaultTransactionHandler = createTransactionHandler();

@@ -10,42 +10,18 @@ import BigNumber from "bignumber.js";
 
 export const BIP_DENOMINATOR = 10000;
 
-/**
- * GatewayFees provides the details of the fees charged by RenVM for a
- * particular gateway.
- */
+
 export interface GatewayFees {
-    /**
-     * Locking or releasing on a deposit-based chain requires a fixed fee for
-     * transferring the deposited amount from the gateway address to RenVM's
-     * current MPC-shared key (for locks), or from this key to the recipient
-     * for releases.
-     * The fixed fee is zero when moving contract-based assets like ERC20s.
-     */
+    
     fixedFee: BigNumber;
 
-    /**
-     * The variable fee is based on the amount being transferred, represented
-     * in basis points (BPS) - which is 1/100 of a percentage point.
-     * e.g. 15 BPS represents 0.15%, or 15/10000.
-     */
+    
     variableFee: number;
 
-    /**
-     * The minimum amount to guarantee that RenVM will process the transaction.
-     * Currently, it's calculated so that the transferred amount after fees is
-     * greater than the dust amount for each chain, but in the future may
-     * increase to ensure that the transaction is profitable for RenVM to
-     * process.
-     */
+    
     minimumAmount: BigNumber;
 
-    /**
-     * Calculate the expected amount a user will receive if they send the
-     * provided input amount, after subtracting both the fixed fee and the
-     * variable fee.
-     * If the input is smaller than the minimum-amount, `0` is returned.
-     */
+    
     estimateOutput: (
         input:
             | BigNumber
@@ -55,7 +31,7 @@ export interface GatewayFees {
     ) => BigNumber;
 }
 
-// Some assets may have their gas price defined in a different unit.
+
 const assetGasDivisors = {
     LUNA: 5,
 };
@@ -66,8 +42,8 @@ export const estimateTransactionFee = async (
     fromChain: Chain,
     toChain: Chain,
 ): Promise<GatewayFees> => {
-    // Determine if the transaction is a lock-and-mint, burn-and-release or
-    // burn-and-mint.
+    
+    
     const [
         blockState,
 
@@ -108,7 +84,7 @@ export const estimateTransactionFee = async (
 
     const isLockAndMint = isLockAssetOnFromChain;
     const isBurnAndRelease = isLockAssetOnToChain;
-    // const isBurnAndMint = isMintAssetOnFromChain && isMintAssetOnToChain;
+    
 
     if (!blockState[asset]) {
         throw ErrorWithCode.updateError(
@@ -124,14 +100,14 @@ export const estimateTransactionFee = async (
         dustAmount,
     } = blockState[asset];
 
-    // For burning, use the fees for the origin chain. For other txs, use
-    // the fees for the target chain.
+    
+    
     const feesChain = isBurnAndRelease ? fromChain.chain : toChain.chain;
     const mintAndBurnFees = blockState[asset].fees.chains.filter(
         (chainFees) => chainFees.chain === feesChain,
     )[0];
 
-    // No other way of getting proper decimals for burn-and-mints.
+    
     const nativeDecimals = Math.max(decimalsOnFromChain, decimalsOnToChain);
 
     const requiresTransfer =
@@ -219,8 +195,8 @@ export const estimateTransactionFee = async (
                 0,
             ).shiftedBy(convertUnit ? -nativeDecimals : 0);
         } else {
-            // Burn-and-mint transaction. If a fixed-fee is ever added for all
-            // transactions, it will need to be added here.
+            
+            
             return BigNumber.max(
                 amountBN
                     .times(BIP_DENOMINATOR - variableFee)

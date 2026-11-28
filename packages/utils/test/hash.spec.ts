@@ -43,19 +43,4 @@ describe("keccak256", () => {
     });
 });
 
-/*
- * Generate new test cases:
- *
- * ```js
-const { hash160, keccak256, ripemd160, sha256 } = require("@renproject/utils");
-let msg = Buffer.from([0])
-let hashers = {keccak256, ripemd160, sha256, hash160 }
-let hash = (msg) => {
-    let obj = {};
-    for (const hash of Object.keys(hashers)) {
-        obj[hash] = hashers[hash](msg).toString("hex");
-    }
-    console.debug(JSON.stringify(obj, null, "    "))
-}
- * ```
- */
+

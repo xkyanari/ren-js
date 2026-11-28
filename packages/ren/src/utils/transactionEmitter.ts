@@ -4,10 +4,10 @@ import { EventEmitterTyped } from "@renproject/utils";
 
 import { GatewayTransaction } from "../gatewayTransaction";
 
-// The TransactionEmitter extends the built-in EventEmitter, adding the ability
-// to retrieve previous transactions that have been emitted.
+
+
 export class TransactionEmitter<
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        
         ToPayload extends { chain: string; txConfig?: any } = any,
     >
     extends EventEmitter
@@ -30,7 +30,7 @@ export class TransactionEmitter<
             ? (deposit: GatewayTransaction<ToPayload>) => void
             : never,
     ): this => {
-        // Emit previous deposit events.
+        
         if (event === "transaction") {
             this.getTransactions().map(callback);
         }
@@ -39,16 +39,7 @@ export class TransactionEmitter<
         return this;
     };
 
-    /**
-     * `on` creates a new listener to `"transaction"` events, returning
-     * [[GatewayTransaction]] instances.
-     *
-     * `on` extends `EventEmitter.on`, modifying it to immediately return all
-     * previous `"transaction"` events, in addition to new events, when a new
-     * listener is created.
-     *
-     * @category Main
-     */
+    
     public on = <Event extends "transaction">(
         event: Event,
         callback: (

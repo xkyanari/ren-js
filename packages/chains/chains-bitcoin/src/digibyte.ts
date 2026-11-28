@@ -27,10 +27,10 @@ const DigiByteMainnet: BitcoinNetworkConfig = {
     p2shPrefix: new Uint8Array([0x3f]),
     providers: [
         new Blockbook("https://digiexplorer.info/api"),
-        new Blockbook("https://insight.digibyte.host/api"), // TODO: test again, currently broken
+        new Blockbook("https://insight.digibyte.host/api"), 
     ],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "DGB", "mainnet"),
+    
+    
 };
 
 const DigiByteTestnet: BitcoinNetworkConfig = {
@@ -51,8 +51,8 @@ const DigiByteTestnet: BitcoinNetworkConfig = {
     providers: [
         new Blockbook("https://testnetexplorer.digibyteservers.io/api"),
     ],
-    // validateAddress: (address: string) =>
-    //     validateAddress(address, "DGB", "testnet"),
+    
+    
 };
 
 export class DigiByte extends BitcoinBaseChain {

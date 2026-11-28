@@ -36,35 +36,17 @@ import {
     EVMNetworkInput,
 } from "./types";
 
-/**
- * Convert an Ethereum transaction hash from its standard format to the format
- * required by RenVM.
- *
- * @param txHash An Ethereum transaction hash formatted as a 0x-prefixed
- * hex string.
- * @returns The same Ethereum transaction hash formatted as bytes.
- */
+
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return utils.fromHex(txHash);
 };
 
-/**
- * Convert an Ethereum transaction hash from the format required by RenVM to its
- * standard format.
- *
- * @param bytes An Ethereum transaction hash formatted as bytes.
- * @returns The same Ethereum transaction hash formatted as a 0x-prefixed hex
- * string.
- */
+
 export const txHashFromBytes = (bytes: Uint8Array): string => {
     return utils.Ox(bytes);
 };
 
-/**
- * Convert an EVM txHash to a RenVM ChainTransaction struct.
- * The txindex for Ethereum is currently set to 0, and the nonce is used instead
- * to differentiate locks/burns in the same EVM transaction.
- */
+
 export const txHashToChainTransaction = (
     chain: string,
     txHash: string,
@@ -162,7 +144,7 @@ export const mapTransferLogToInputChainTransaction = (
     };
 };
 
-/** Find an input transaction (i.e. a burn or a lock) by its nonce. */
+
 export const findInputByNonce = async (
     chain: string,
     inputType: InputType,
@@ -260,8 +242,8 @@ export const findMintBySigHash = async (
     const gatewayInstance = getMintGatewayInstance(provider, gatewayAddress);
     const logMintABI = findABIMethod(MintGatewayABI, "LogMint");
 
-    // Attempt to look up the mint's event log by its nHash, allowing for the
-    // mint's transaction hash to be returned.
+    
+    
     try {
         const mintEvents = await getPastLogs<LogMintEvent>(
             provider,
@@ -277,8 +259,8 @@ export const findMintBySigHash = async (
             return mintEvents[0].log.transactionHash;
         }
     } catch (error) {
-        // If there's no sigHash, the status function call can't be called as a
-        // fallback so the error is thrown.
+        
+        
         if (!sigHash) {
             throw error;
         } else {
@@ -287,9 +269,9 @@ export const findMintBySigHash = async (
     }
 
     if (sigHash) {
-        // Check the status in case the mint's event may be too old to be
-        // fetched. If the status is true, the mint succeeded, but no hash
-        // is available - `""` is returned instead.
+        
+        
+        
         const status = await gatewayInstance.status(utils.Ox(sigHash));
         if (status) {
             return "";
@@ -311,8 +293,8 @@ export const findReleaseBySigHash = async (
     const gatewayInstance = getLockGatewayInstance(provider, gatewayAddress);
     const logLockABI = findABIMethod(LockGatewayABI, "LogRelease");
 
-    // Attempt to look up the releases's event log by its nHash, allowing for
-    // the releases's transaction hash to be returned.
+    
+    
     try {
         const newReleaseEvents = await getPastLogs<LogBurnEvent>(
             provider,
@@ -329,8 +311,8 @@ export const findReleaseBySigHash = async (
             return newReleaseEvents[0].log.transactionHash;
         }
     } catch (error) {
-        // If there's no sigHash, the status function call can't be called as a
-        // fallback so the error is thrown.
+        
+        
         if (!sigHash) {
             throw error;
         } else {
@@ -339,9 +321,9 @@ export const findReleaseBySigHash = async (
     }
 
     if (sigHash) {
-        // Check the status in case the mint's event may be too old to be
-        // fetched. If the status is true, the mint succeeded, but no hash
-        // is available - `""` is returned instead.
+        
+        
+        
         const status = await gatewayInstance.status(utils.Ox(sigHash));
         if (status) {
             return "";
@@ -368,14 +350,14 @@ export const filterLogs = <T extends TypedEvent>(
         .map((log) => ({
             event: {
                 ...logDecoder.parseLog(log),
-                // address: event.address,
+                
                 transactionHash: log.transactionHash,
             } as unknown as T,
             log,
         }));
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 export const getPastLogs = async <T extends TypedEvent>(
     provider: Provider,
     contractAddress: string,
@@ -402,92 +384,92 @@ export const getPastLogs = async <T extends TypedEvent>(
     return filterLogs<T>(events, eventABI);
 };
 
-// /**
-//  * Waits for the receipt of a transaction to be available, retrying every 15
-//  * seconds until it is.
-//  *
-//  * @param web3 A web3 instance.
-//  * @param txHash The hash of the transaction being read.
-//  */
-// export const waitForReceipt = async (
-//     provider: Provider,
-//     txHash: string,
-//     logger?: Logger,
-//     timeout?: number,
-// ): Promise<TransactionReceipt> =>
-//     // eslint-disable-next-line @typescript-eslint/no-misused-promises
-//     new Promise<TransactionReceipt>(async (resolve, reject) => {
-//         assertType<string>("string", { txHash });
 
-//         // Wait for confirmation
-//         let receipt: TransactionReceipt | undefined;
-//         while (!receipt || !receipt.blockHash) {
-//             if (logger) {
-//                 logger.debug(`Fetching transaction receipt: ${txHash}`);
-//             }
-//             receipt = await provider.getTransactionReceipt(txHash);
-//             if (receipt && receipt.blockHash) {
-//                 break;
-//             }
-//             await sleep(isDefined(timeout) ? timeout : 15 * SECONDS);
-//         }
 
-//         // Status might be undefined - so check against `false` explicitly.
-//         if (receipt.status === 0) {
-//             reject(
-//                 new Error(
-//                     `Transaction was reverted. { "transactionHash": "${txHash}" }`,
-//                 ),
-//             );
-//             return;
-//         }
 
-//         resolve(receipt);
-//         return;
-//     });
 
-// export const submitToEthereum = async (
-//     chain: string,
-//     signer: Signer,
-//     to: string,
-//     abi: AbiItem,
-//     txConfig: PayableOverrides,
-//     params: unknown[],
 
-//     eventEmitter: EventEmitterTyped<{
-//         transaction: [ChainTransaction];
-//         confirmation: [number, { status: number }];
-//     }>,
-// ): Promise<ContractReceipt> => {
-//     if (!abi.name) {
-//         throw new Error(`ABI must include method name.`);
-//     }
 
-//     const contract = new Contract(to, [abi], signer);
 
-//     const config: PayableOverrides = {
-//         ...txConfig,
-//         ...{
-//             value:
-//                 txConfig && txConfig.value
-//                     ? txConfig.value.toString()
-//                     : undefined,
-//             gasPrice:
-//                 txConfig && txConfig.gasPrice
-//                     ? txConfig.gasPrice.toString()
-//                     : undefined,
-//         },
-//     };
 
-//     const tx: ContractTransaction = await contract[abi.name](...params, config);
 
-//     eventEmitter.emit("transaction", txHashToChainTransaction(chain, tx.hash));
-//     const receipt = await tx.wait();
 
-//     eventEmitter.emit("confirmation", 1, { status: 1 });
 
-//     return receipt;
-// };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export const validateAddress = (address: string): boolean => {
     if (/^.+\.eth$/.exec(address)) {
@@ -538,7 +520,7 @@ export const rawEncode = (
     return utils.fromHex(
         defaultAbiCoder.encode(
             types.map((type) => {
-                // If a tuple has no components, set them.
+                
                 if (typeof type === "object" && !type.components) {
                     const match = tupleRegEx.exec(type.type || "");
                     if (match) {
@@ -599,24 +581,7 @@ export const resolveEVMNetworkConfig = (
     return networkConfig;
 };
 
-/**
- * Resolve an EVM chain's JSON-RPC endpoints, replacing variable keys such as
- * `${INFURA_API_KEY}` with the value provided in `variables`. If a URL has a
- * variable key that isn't provided, it is removed from the final list.
- * If a variable's value is undefined, it is not replaced.
- *
- * @param urls An array of JSON-RPC urls.
- * @param variables An object mapping variable keys to their values.
- * @param protocol A RegExp matching the required url protocol. Defaults to "https"
- * @returns An array of JSON-RPC urls with variables resolved to their values.
- *
- * @example
- * resolveRpcEndpoints(
- *  ["https://test.com/${TEST}", "https://test2.com/${MISSING}", "wss://test3.com"],
- *  { TEST: "test"},
- * )
- * > ["https://test.com/test"]
- */
+
 export const resolveRpcEndpoints = (
     urls: string[],
     variables?: {
@@ -629,8 +594,8 @@ export const resolveRpcEndpoints = (
         ...urls.filter((url) => url.includes("${")),
         ...urls.filter((url) => !url.includes("${")),
     ]
-        // Replace variable keys surround by "${...}" with variable values.
-        // If a variable's value is undefined, it is not replaced.
+        
+        
         .map((url) =>
             Object.keys(variables || {}).reduce(
                 (urlAcc, variableKey) =>
@@ -643,8 +608,8 @@ export const resolveRpcEndpoints = (
                 url,
             ),
         )
-        // Match only endpoints that don't include any left-over "${"s,
-        // and that have the right protocol.
+        
+        
         .filter(
             (url) =>
                 url.match(/^[^(${)]*$/) &&
@@ -653,14 +618,7 @@ export const resolveRpcEndpoints = (
                 ),
         );
 
-/**
- *
- * @param provider An ethers.js provider.
- * @param network The config of the EVM network that the signer should be
- * connected to.
- * @returns The result of the comparison, including details of the expected and
- * actual networks. If `result` is true, then the signer's network is correct.
- */
+
 export const checkProviderNetwork = async (
     provider: Provider,
     network: EVMNetworkConfig,
@@ -685,10 +643,7 @@ export const checkProviderNetwork = async (
     };
 };
 
-/**
- * Build a provider and signer for an EVM class, using the provided key and
- * PRC url variables.
- */
+
 export const getEVMProvider = (
     networkConfig: EVMNetworkConfig,
     key:
