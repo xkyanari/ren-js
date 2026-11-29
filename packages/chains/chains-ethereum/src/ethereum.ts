@@ -75,9 +75,7 @@ export enum EthereumTestnet {
     Görli = "goerli",
 }
 
-
 export class Ethereum extends EthereumBaseChain {
-    
     public static chain = "Ethereum" as const;
     public static configMap = defaultConfigMap;
     public static assets = {
@@ -106,7 +104,6 @@ export class Ethereum extends EthereumBaseChain {
             USDC: "USDC_Goerli" as const,
             USDT: "USDT_Goerli" as const,
 
-            
             gETH: "gETH" as const,
             REN_Goerli: "REN_Goerli" as const,
             DAI_Goerli: "DAI_Goerli" as const,
@@ -121,7 +118,6 @@ export class Ethereum extends EthereumBaseChain {
         | typeof Ethereum.assets[RenNetwork.Mainnet]
         | typeof Ethereum.assets[RenNetwork.Testnet];
 
-    
     public constructor({
         network,
         defaultTestnet,

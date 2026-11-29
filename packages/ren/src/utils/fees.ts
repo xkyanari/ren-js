@@ -10,18 +10,13 @@ import BigNumber from "bignumber.js";
 
 export const BIP_DENOMINATOR = 10000;
 
-
 export interface GatewayFees {
-    
     fixedFee: BigNumber;
 
-    
     variableFee: number;
 
-    
     minimumAmount: BigNumber;
 
-    
     estimateOutput: (
         input:
             | BigNumber
@@ -30,7 +25,6 @@ export interface GatewayFees {
             | { amount: string; convertUnit?: boolean },
     ) => BigNumber;
 }
-
 
 const assetGasDivisors = {
     LUNA: 5,
@@ -42,8 +36,6 @@ export const estimateTransactionFee = async (
     fromChain: Chain,
     toChain: Chain,
 ): Promise<GatewayFees> => {
-    
-    
     const [
         blockState,
 
@@ -84,7 +76,6 @@ export const estimateTransactionFee = async (
 
     const isLockAndMint = isLockAssetOnFromChain;
     const isBurnAndRelease = isLockAssetOnToChain;
-    
 
     if (!blockState[asset]) {
         throw ErrorWithCode.updateError(
@@ -100,14 +91,11 @@ export const estimateTransactionFee = async (
         dustAmount,
     } = blockState[asset];
 
-    
-    
     const feesChain = isBurnAndRelease ? fromChain.chain : toChain.chain;
     const mintAndBurnFees = blockState[asset].fees.chains.filter(
         (chainFees) => chainFees.chain === feesChain,
     )[0];
 
-    
     const nativeDecimals = Math.max(decimalsOnFromChain, decimalsOnToChain);
 
     const requiresTransfer =
@@ -195,8 +183,6 @@ export const estimateTransactionFee = async (
                 0,
             ).shiftedBy(convertUnit ? -nativeDecimals : 0);
         } else {
-            
-            
             return BigNumber.max(
                 amountBN
                     .times(BIP_DENOMINATOR - variableFee)

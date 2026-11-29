@@ -140,13 +140,11 @@ export type EthType =
     | EthUint
     | "byte"
     | EthByte
-    
     | string;
 
 export interface EthArg<
     name extends string = string,
     type extends EthType = EthType,
-    
     valueType = any,
 > {
     name: name;
@@ -154,10 +152,8 @@ export interface EthArg<
     value: valueType;
     components?: AbiInput[];
 
-    
     notInPayload?: boolean;
 
-    
     onlyInPayload?: boolean;
 
     renParam?: boolean;
@@ -189,18 +185,14 @@ const mintABITemplate: AbiItem = {
 
 const tupleRegex = /tuple\(([a-zA-Z0-9]+(,[a-zA-Z0-9]+)*)\)/;
 
-
 const fixTuple = (argument: {
     type: string;
     name: string;
     value: unknown;
     components?: AbiInput[];
 }) => {
-    
     const { value, ...args } = argument;
     try {
-        
-        
         const match = args && args.type && tupleRegex.exec(args.type);
         if (match && !argument.components) {
             const types = match[1].split(",");
@@ -226,7 +218,6 @@ export const payloadToABI = (
     methodName: string,
     payload: Array<{ type: string; name: string; value: unknown }> | undefined,
 ): AbiItem[] => {
-    
     assertType<string>("string", { methodName });
     (payload || []).map(({ type, name }) =>
         assertType<string>("string", { type, name }),
@@ -257,7 +248,6 @@ export const payloadToMintABI = (
     methodName: string,
     payload: Array<{ type: string; name: string; value: unknown }> | undefined,
 ): AbiItem => {
-    
     assertType<string>("string", { methodName });
     (payload || []).map(({ type, name }) =>
         assertType<string>("string", { type, name }),
@@ -286,7 +276,6 @@ interface ContractCall {
     abi: AbiItem[];
     method: string;
     values: {
-        
         [name: string]: any;
     };
     txConfig?: unknown;
@@ -327,10 +316,8 @@ export const overrideContractCall = (
         ...contractCall,
         ...override,
 
-        
         txConfig,
 
-        
         values: {
             ...contractCall.values,
             ...overrideParams,
@@ -354,13 +341,10 @@ export const overrideContractCalls = (
 
     return contractCalls.map((contractCall, i) => {
         const contractCallOverride = Array.isArray(override)
-            ? 
-              override[i]
-            : 
-            i === contractCalls.length - 1
+            ? override[i]
+            : i === contractCalls.length - 1
             ? override
-            : 
-              {};
+            : {};
         return overrideContractCall(contractCall, contractCallOverride);
     });
 };

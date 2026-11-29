@@ -38,18 +38,16 @@ export const submitGatewayType: PackTypeDefinition = {
 };
 
 export type SubmitGateway = TypedPackValue<
-    
     typeof submitGatewayType,
-    
     {
         amount: Marshalled<PackPrimitive.U256>;
-        ghash: Marshalled<PackPrimitive.Bytes32>; 
-        gpubkey: Marshalled<PackPrimitive.Bytes>; 
-        nhash: Marshalled<PackPrimitive.Bytes32>; 
-        nonce: Marshalled<PackPrimitive.Bytes32>; 
-        payload: Marshalled<PackPrimitive.Bytes>; 
-        phash: Marshalled<PackPrimitive.Bytes32>; 
-        to: Marshalled<PackPrimitive.Str>; 
+        ghash: Marshalled<PackPrimitive.Bytes32>;
+        gpubkey: Marshalled<PackPrimitive.Bytes>;
+        nhash: Marshalled<PackPrimitive.Bytes32>;
+        nonce: Marshalled<PackPrimitive.Bytes32>;
+        payload: Marshalled<PackPrimitive.Bytes>;
+        phash: Marshalled<PackPrimitive.Bytes32>;
+        to: Marshalled<PackPrimitive.Str>;
         txid: Marshalled<PackPrimitive.Bytes>;
         txindex: Marshalled<PackPrimitive.U32>;
     }

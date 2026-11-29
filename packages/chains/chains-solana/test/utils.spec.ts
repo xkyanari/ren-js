@@ -27,7 +27,6 @@ describe("Utils", () => {
     });
 
     it("signerFromMnemonic", () => {
-        
         const mnemonic =
             "fiber quarter possible fluid fatal harvest layer harsh east neck jewel marine";
 
@@ -43,9 +42,6 @@ describe("Utils", () => {
     });
 
     it("signerFromPrivateKey", () => {
-        
-
-        
         const signer1 = signerFromPrivateKey(
             "1cd9ae6e2b1ba34523096765bae7f0f95563254469934e97c3c282171748f57ae1cb637c9b36af38f20615450a15d45278825cad9dc2c59e2a2e4e77fad57210",
         );
@@ -53,7 +49,6 @@ describe("Utils", () => {
             "GCQcNnHZ712nkkNeGFhHRj22qbps3tmvesSu2bhb3U4f",
         );
 
-        
         const signer2 = signerFromPrivateKey(
             "aTPc1419CrWBNz95E5YNpaR6Tq1D1Jnq2XiyoGy9TdyrFSmYJRmZ8DBcETrWWhJg6s5g9Q6Xss9GstKntEUdVGB",
         );

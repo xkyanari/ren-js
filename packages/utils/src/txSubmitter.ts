@@ -9,17 +9,12 @@ import {
 } from "./types/eventEmitter";
 
 export enum ChainTransactionStatus {
-    
-    
     Ready = "ready",
-    
-    
-    
+
     Confirming = "confirming",
-    
-    
+
     Done = "done",
-    
+
     Reverted = "reverted",
 }
 
@@ -30,24 +25,18 @@ export interface ChainTransactionProgress {
     confirmations?: number;
     transaction?: ChainTransaction;
 
-    
     revertReason?: string;
 
-    
     replaced?: ChainTransaction;
 }
 
 export interface TxWaiter<
     Progress extends ChainTransactionProgress = ChainTransactionProgress,
 > {
-    
     chain: string;
 
-    
-    
     progress: Progress;
 
-    
     eventEmitter: EventEmitterTyped<{
         progress: [Progress];
     }>;
@@ -56,12 +45,10 @@ export interface TxWaiter<
         chainTransaction: ChainTransaction,
     ): SyncOrPromise<ChainTransactionProgress>;
 
-    
-    
-    submit?(
-        
-        params?: { overrides?: { [key: string]: any }; txConfig?: any },
-    ): PromiEvent<
+    submit?(params?: {
+        overrides?: { [key: string]: any };
+        txConfig?: any;
+    }): PromiEvent<
         Progress,
         {
             progress: [Progress];
@@ -69,14 +56,11 @@ export interface TxWaiter<
     >;
 
     export?(params?: {
-        
         overrides?: { [key: string]: any };
-        
+
         txConfig?: any;
-        
     }): SyncOrPromise<any>;
 
-    
     wait(targetOverride?: number): PromiEvent<
         Progress,
         {
@@ -85,15 +69,12 @@ export interface TxWaiter<
     >;
 }
 
-
 export interface TxSubmitter<
     Progress extends ChainTransactionProgress = ChainTransactionProgress,
     TxConfig = {},
     TxExport = {},
 > extends TxWaiter<Progress> {
-    
     submit(params?: {
-        
         overrides?: { [key: string]: any };
         txConfig?: TxConfig;
     }): PromiEvent<
@@ -103,14 +84,11 @@ export interface TxSubmitter<
         }
     >;
 
-    
     export(params?: {
-        
         overrides?: { [key: string]: any };
         txConfig?: TxConfig;
     }): SyncOrPromise<TxExport>;
 }
-
 
 export class TxWaiterProxy {
     private _txWaiter: TxWaiter;
@@ -132,7 +110,6 @@ export class TxWaiterProxy {
         });
 
         return new Proxy(this, {
-            
             get: this.proxyHandler,
         });
     }
@@ -161,7 +138,6 @@ export class TxWaiterProxy {
         return promiEvent;
     };
 
-    
     public proxyHandler = (target: TxWaiterProxy, name: string): unknown => {
         if (name === "transaction") {
             return target._transaction;
@@ -186,7 +162,6 @@ export class TxWaiterProxy {
     };
 }
 
-
 export class DefaultTxWaiter implements TxWaiter {
     private _chain: Chain;
 
@@ -208,7 +183,6 @@ export class DefaultTxWaiter implements TxWaiter {
         return this.progress;
     };
 
-    
     public constructor({
         chainTransaction,
         chain,
@@ -237,7 +211,6 @@ export class DefaultTxWaiter implements TxWaiter {
         };
     }
 
-    
     public setTransaction = (
         chainTransaction: ChainTransaction,
     ): ChainTransactionProgress => {
@@ -273,11 +246,6 @@ export class DefaultTxWaiter implements TxWaiter {
 
             target = isDefined(target) ? target : this.progress.target;
 
-            
-            
-            
-            
-            
             if (tx.txid === "") {
                 this.updateProgress({
                     ...this.progress,
@@ -297,14 +265,12 @@ export class DefaultTxWaiter implements TxWaiter {
                     const confidenceRatio =
                         target === 0 ? 1 : confidence / target;
 
-                    
                     if (confidenceRatio > currentConfidenceRatio) {
                         if (this._onFirstProgress) {
                             await this._onFirstProgress(tx);
                             this._onFirstProgress = undefined;
                         }
                         if (confidenceRatio >= 1) {
-                            
                             this.updateProgress({
                                 ...this.progress,
                                 confirmations: confidence,
@@ -312,7 +278,6 @@ export class DefaultTxWaiter implements TxWaiter {
                             });
                             break;
                         } else {
-                            
                             currentConfidenceRatio = confidenceRatio;
                             this.updateProgress({
                                 ...this.progress,

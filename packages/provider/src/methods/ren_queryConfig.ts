@@ -1,12 +1,6 @@
 import { Marshalled, PackPrimitive } from "@renproject/utils";
 
-
-export interface ParamsQueryConfig {
-    
-}
-
-
-
+export interface ParamsQueryConfig {}
 
 export interface ResponseQueryConfig {
     confirmations: {

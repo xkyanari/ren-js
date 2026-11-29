@@ -77,9 +77,8 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
 
     private transactions: Map<string, ResponseQueryTx>;
 
-    
     private supportedChains = OrderedMap<string, Chain>();
-    
+
     private supportedAssets = OrderedMap<string, string>();
 
     public constructor({
@@ -177,16 +176,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
         const asset = selector.split("/")[0];
 
         const assetChainName = this.supportedAssets.get(asset);
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
 
         const inputs = request.tx.in.v;
 
@@ -244,8 +233,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
 
         let completedTransaction: ResponseQueryTx;
         if (transferRequired) {
-            
-
             const amountIn = inputs.amount;
             const amountOut = new BigNumber(amountIn)
                 .times(BIP_DENOMINATOR - burnFee)
@@ -294,8 +281,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
                 },
             };
         } else {
-            
-
             if (!this.privateKey) {
                 throw new Error(
                     `Can't generate signature when a gPubKey is provided.`,
@@ -311,7 +296,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
                 .dividedBy(BIP_DENOMINATOR)
                 .decimalPlaces(0);
 
-            
             const sigHash = generateSighash(pHash, amountOut, to, sHash, nHash);
             const sig = ecsign(
                 Buffer.from(sigHash),
@@ -349,7 +333,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
             completedTransaction,
         );
 
-        
         return {} as ResponseSubmitTx;
     };
 
@@ -367,7 +350,6 @@ export class MockProvider implements Provider<RPCParams, RPCResponses> {
     ): ResponseQueryConfig => {
         const whitelist: string[] = [];
         for (const asset of this.supportedAssets.keys()) {
-            
             const originChain = this.supportedAssets.get(asset) as string;
             for (const fromChain of this.supportedChains.keys()) {
                 for (const toChain of this.supportedChains.keys()) {

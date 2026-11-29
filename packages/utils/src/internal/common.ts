@@ -10,11 +10,10 @@ import { assert, assertType } from "./assert";
 import { extractError } from "./extractError";
 import { sleep } from "./sleep";
 
-
 export const tryNTimes = async <T>(
     fnCall: (attempt: number, retries: number) => Promise<T>,
     retries: number,
-    timeout: number = 1 * sleep.SECONDS, 
+    timeout: number = 1 * sleep.SECONDS,
     logger?: Logger,
 ): Promise<T> => {
     if (retries === 0 || typeof retries !== "number" || isNaN(retries)) {
@@ -30,8 +29,6 @@ export const tryNTimes = async <T>(
         try {
             return await fnCall(i, retries);
         } catch (error: unknown) {
-            
-            
             const errorMessage = extractError(error);
             errorMessages.add(errorMessage);
             returnError =
@@ -62,10 +59,8 @@ export const tryIndefinitely = async <T>(
     fnCall: (attempt: number, retries: number) => Promise<T>,
 ): Promise<T> => tryNTimes(fnCall, -1, 15 * sleep.SECONDS, console);
 
-
 export const isDefined = <T>(x: T | null | undefined): x is T =>
     x !== null && x !== undefined;
-
 
 export const doesntError =
     <T extends unknown[]>(f: (...p: T) => boolean | void) =>
@@ -77,7 +72,6 @@ export const doesntError =
             return false;
         }
     };
-
 
 export const padUint8Array = (array: Uint8Array, n: number): Uint8Array => {
     if (array.length > n) {
@@ -97,7 +91,6 @@ export const padUint8Array = (array: Uint8Array, n: number): Uint8Array => {
     return array;
 };
 
-
 export const toNBytes = (
     input: BigNumber | Uint8Array | string | number,
     n: number,
@@ -114,7 +107,6 @@ export const toNBytes = (
 
     bytes = padUint8Array(bytes, n);
 
-    
     if (endian === "le") {
         bytes = new Uint8Array(bytes).reverse();
     }
@@ -131,7 +123,6 @@ export const fromBytes = (
         16,
     );
 };
-
 
 export const memoize = <Params extends unknown[], Result>(
     fn: (...params: Params) => Promise<Result>,
@@ -168,7 +159,6 @@ export const memoize = <Params extends unknown[], Result>(
         } else {
             const result = await fn(...params);
 
-            
             cacheMap = cacheMap.set(
                 paramKey,
                 CacheRecord({
@@ -186,18 +176,14 @@ export const memoize = <Params extends unknown[], Result>(
     };
 };
 
-
 export const strip0x = (hex: string): string => {
-    
     assertType<string>("string", { hex });
 
     return hex.substring(0, 2) === "0x" ? hex.slice(2) : hex;
 };
 
-
 export const toHex = (array: Uint8Array): string =>
     array.reduce((str, byte) => str + byte.toString(16).padStart(2, "0"), "");
-
 
 export const Ox = (
     hexInput: Uint8Array | string | number,
@@ -218,25 +204,20 @@ export const Ox = (
         : `${prefix}${hexString}`;
 };
 
-
 export const fromHex = (hexString: string): Uint8Array => {
     assertType<string>("string", { hex: hexString });
 
-    
     hexString = strip0x(hexString);
 
-    
     if (hexString.length % 2) {
         hexString = "0" + hexString;
     }
 
-    
     const match = hexString.match(/.{1,2}/g);
     if (!match) {
         return new Uint8Array();
     }
 
-    
     return new Uint8Array(match.map((byte) => parseInt(byte, 16)));
 };
 
@@ -245,12 +226,10 @@ export const toUTF8String = (input: Uint8Array): string => {
     for (const characterCode of input) {
         let hexCode: string = characterCode.toString(16);
 
-        
         if (hexCode.length < 2) {
             hexCode = "0" + hexCode;
         }
 
-        
         output += "%" + hexCode;
     }
     return decodeURIComponent(output);
@@ -261,8 +240,6 @@ export const fromUTF8String = (input: string): Uint8Array => {
     const encodedInput = encodeURIComponent(input);
     for (let i = 0; i < encodedInput.length; i++) {
         if (encodedInput[i] === "%") {
-            
-            
             a.push(parseInt(encodedInput.substr(i + 1, 2), 16));
             i += 2;
         } else {
@@ -272,12 +249,11 @@ export const fromUTF8String = (input: string): Uint8Array => {
     return new Uint8Array(a);
 };
 
-
 export const fromBase64 = (base64String: string): Uint8Array => {
     assertType<string>("string", {
         base64: base64String,
     });
-    
+
     if (base64String.length % 4 !== 0) {
         base64String += "=".repeat(4 - (base64String.length % 4));
     }
@@ -291,7 +267,6 @@ export const toBase64 = (input: Uint8Array): string => {
 
     return base64.fromByteArray(input);
 };
-
 
 export const toURLBase64 = (input: Uint8Array): string => {
     assertType<Uint8Array>("Uint8Array", {
@@ -362,15 +337,12 @@ export const isHex = doesntError(
     },
 );
 
-
 export const newPromiEvent = <
     T,
-    
     EventTypes extends { [event: string]: any[] } = {},
 >(
     eventEmitter?: EventEmitterTyped<EventTypes>,
 ): PromiEvent<T, EventTypes> => new Web3PromiEvent<T, EventTypes>(eventEmitter);
-
 
 export const concat = (uint8Arrays: Uint8Array[]): Uint8Array => {
     const concatenated = uint8Arrays.reduce((acc, curr) => {

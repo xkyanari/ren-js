@@ -35,8 +35,6 @@ const BitcoinMainnet: BitcoinNetworkConfig = {
         { api: new SoChain(), priority: 15 },
         { api: new Blockchain(BlockchainNetwork.Bitcoin), priority: 20 },
     ],
-    
-    
 };
 
 const BitcoinTestnet: BitcoinNetworkConfig = {
@@ -59,13 +57,8 @@ const BitcoinTestnet: BitcoinNetworkConfig = {
     providers: [
         new Blockstream({ testnet: true }),
         { api: new Blockchain(BlockchainNetwork.BitcoinTestnet), priority: 20 },
-        
-        
     ],
-    
-    
 };
-
 
 export class Bitcoin extends BitcoinBaseChain {
     public static chain = "Bitcoin" as const;

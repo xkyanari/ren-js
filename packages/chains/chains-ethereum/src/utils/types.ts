@@ -12,7 +12,6 @@ export interface EVMExplorer {
     transaction: (txid: string) => string;
 }
 
-
 export const StandardEVMExplorer = (baseUrl: string): EVMExplorer => ({
     url: baseUrl,
 
@@ -23,28 +22,21 @@ export const StandardEVMExplorer = (baseUrl: string): EVMExplorer => ({
         `${baseUrl.replace(/\/$/, "")}/tx/${txHash || ""}`,
 });
 
-
 export interface EIP3085Config {
-    
     chainId: string;
 
-    
     blockExplorerUrls: string[] | null;
 
-    
     chainName: string;
 
-    
     iconUrls?: string[];
 
-    
     nativeCurrency: {
         name: string;
         symbol: string;
         decimals: number;
     };
 
-    
     rpcUrls: string[];
 }
 
@@ -58,7 +50,6 @@ export interface EVMNetworkConfig {
         BasicBridge: string;
     };
 
-    
     nativeAsset: {
         name: string;
         symbol: string;
@@ -75,15 +66,13 @@ export type EvmNetworkInput = EVMNetworkInput;
 export type EthProvider =
     | string
     | {
-          
           sendAsync?: (request: any, callback: any) => any;
-          
+
           send?: (request: any, callback: any) => any;
           request?: (request: {
               method: string;
-              
+
               params?: any[];
-              
           }) => Promise<any>;
       }
     | ExternalProvider

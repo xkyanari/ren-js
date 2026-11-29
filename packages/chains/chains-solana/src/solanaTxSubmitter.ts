@@ -60,7 +60,6 @@ export class SolanaTxWaiter
         return this.progress;
     };
 
-    
     public constructor({
         chain,
         target,
@@ -106,7 +105,6 @@ export class SolanaTxWaiter
         };
     }
 
-    
     public export = async (): Promise<string> => {
         return base58.encode(
             (await this._getTransaction()).transaction.serializeMessage(),
@@ -155,7 +153,6 @@ export class SolanaTxWaiter
 
             const { transaction, nonce } = await this._getTransaction();
 
-            
             const simulationResult = await utils.tryNTimes(
                 async () =>
                     this._provider.simulateTransaction(
@@ -180,7 +177,6 @@ export class SolanaTxWaiter
                 throw new Error("failed to sign");
             }
 
-            
             const confirmedSignature = await sendAndConfirmRawTransaction(
                 this._provider,
                 signed.serialize(),
@@ -259,10 +255,8 @@ export class SolanaTxWaiter
 
                 const confidenceRatio = target === 0 ? 1 : confidence / target;
 
-                
                 if (confidenceRatio > currentConfidenceRatio) {
                     if (confidenceRatio >= 1) {
-                        
                         this.updateProgress({
                             ...this.progress,
                             confirmations: confidence,
@@ -270,7 +264,6 @@ export class SolanaTxWaiter
                         });
                         break;
                     } else {
-                        
                         currentConfidenceRatio = confidenceRatio;
                         this.updateProgress({
                             ...this.progress,

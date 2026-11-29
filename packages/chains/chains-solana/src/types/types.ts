@@ -6,7 +6,6 @@ import { Wallet } from "../wallet";
 export type SolanaProvider = Connection;
 export type SolanaSigner = Wallet;
 
-
 export interface SolanaPayloadInterface<Name extends string = string, T = any> {
     chain: string;
     type: Name;

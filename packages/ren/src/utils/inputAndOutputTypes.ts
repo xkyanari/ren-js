@@ -7,7 +7,6 @@ import {
     RenJSError,
 } from "@renproject/utils";
 
-
 export const getInputAndOutputTypes = async ({
     asset,
     fromChain,
@@ -34,8 +33,6 @@ export const getInputAndOutputTypes = async ({
     ]);
 
     if (isLockAssetOnToChain) {
-        
-
         if (!isContractChain(fromChain)) {
             throw ErrorWithCode.updateError(
                 new Error(
@@ -58,8 +55,6 @@ export const getInputAndOutputTypes = async ({
             selector: `${asset}/from${fromChain.chain}`,
         };
     } else if (isLockAssetOnFromChain) {
-        
-
         if (!isContractChain(toChain)) {
             throw ErrorWithCode.updateError(
                 new Error(
@@ -82,8 +77,6 @@ export const getInputAndOutputTypes = async ({
             selector: `${asset}/to${toChain.chain}`,
         };
     } else {
-        
-
         if (!isContractChain(toChain)) {
             throw ErrorWithCode.updateError(
                 new Error(

@@ -1,5 +1,3 @@
-
-
 import chai from "chai";
 
 import { utils } from "@renproject/utils";
@@ -23,7 +21,7 @@ describe("RenVMProvider v2", () => {
                         return {};
                 }
             },
-        } as any); 
+        } as any);
         utils
             .Ox((await renVMProvider.selectShard("BTC")).gPubKey)
             .should.equal("0xA6Auk8-MR7JQB1sK9h-W69EDdsCqp2NRSOiJyytRyWkn");

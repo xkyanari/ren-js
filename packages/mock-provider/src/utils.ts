@@ -1,14 +1,13 @@
 import { utils } from "@renproject/utils";
 
-
 export const randomBytes = (bytes: number): Uint8Array => {
     try {
-        
-        
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
         if (window) {
-            const uints = new Uint32Array(bytes / 4); 
-            
-            
+            const uints = new Uint32Array(bytes / 4);
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
             window.crypto.getRandomValues(uints);
             let str = "";
             for (const uint of uints) {
@@ -18,39 +17,11 @@ export const randomBytes = (bytes: number): Uint8Array => {
             }
             return utils.fromHex(str);
         }
-    } catch (error: unknown) {
-        
-    }
-    
+    } catch (error: unknown) {}
+
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const crypto = require("crypto") as {
         randomBytes: (length: number) => Uint8Array;
     };
     return crypto.randomBytes(bytes);
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -18,7 +18,6 @@ const configMap: EthereumBaseChain["configMap"] = {
                 "https://arb1.arbitrum.io/rpc",
                 "https://rpc.ankr.com/arbitrum",
                 "https://arb-mainnet.g.alchemy.com/v2/${ALCHEMY_API_KEY}",
-                
             ],
             blockExplorerUrls: ["https://arbiscan.io"],
         },
@@ -64,9 +63,7 @@ const configMap: EthereumBaseChain["configMap"] = {
     },
 };
 
-
 export class Arbitrum extends EthereumBaseChain {
-    
     public static chain = "Arbitrum" as const;
     public static configMap = configMap;
     public static assets = {

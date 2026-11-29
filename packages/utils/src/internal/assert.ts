@@ -1,7 +1,4 @@
-
-
 import BigNumber from "bignumber.js";
-
 
 export const assert = (
     assertion: boolean,
@@ -13,12 +10,7 @@ export const assert = (
     return true;
 };
 
-
-export const assertType = <
-    
-    
-    T = unknown,
->(
+export const assertType = <T = unknown>(
     type: string,
     objects: {
         [value: string]: T;
@@ -68,7 +60,6 @@ const assertTypeCheck = <T = unknown>(
     typeDescription: string,
 ): objects is { [value: string]: T } => {
     for (const key of Object.keys(objects)) {
-        
         const value = objects[key];
         if (!type(value, key)) {
             const readableType = Array.isArray(value) ? "any[]" : typeOf(value);
@@ -89,9 +80,6 @@ const isUnionType = (unionType: string): string[] | false => {
 };
 
 const isArrayType = (arrayType: string): string | false => {
-    
-    
-
     const isArray =
         arrayType.slice(0, 6) === "Array<" && arrayType.slice(-1) === ">";
 
@@ -130,7 +118,6 @@ const assertTypeUnion = <T = unknown>(
                 }
                 if (isArrayType(type)) {
                     try {
-                        
                         assertArray(type, { [key]: v as unknown[] });
                         return true;
                     } catch (error: unknown) {
@@ -152,7 +139,6 @@ const assertArray = <T = unknown>(
 ): objects is { [value: string]: T[] } => {
     const type = isArrayType(arrayType);
     if (!type) {
-         
         throw new Error(`Invalid array type ${arrayType}`);
     }
 

@@ -55,7 +55,6 @@ const configMap: EthereumBaseChain["configMap"] = {
 };
 
 export class Fantom extends EthereumBaseChain {
-    
     public static chain = "Fantom" as const;
     public static configMap = configMap;
     public static assets = {

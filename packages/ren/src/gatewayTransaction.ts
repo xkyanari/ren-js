@@ -31,17 +31,13 @@ import { RenVMCrossChainTxSubmitter } from "./renVMTxSubmitter";
 import { defaultRenJSConfig, RenJSConfig } from "./utils/config";
 import { getInputAndOutputTypes } from "./utils/inputAndOutputTypes";
 
-
 export class GatewayTransaction<
-    
     ToPayload extends { chain: string; txConfig?: any } = {
         chain: string;
     },
 > {
-    
     public params: TransactionParams<ToPayload>;
 
-    
     private _hash: string | undefined;
     public get hash(): string {
         return this._defaultGetter("_hash") || this._hash;
@@ -65,7 +61,6 @@ export class GatewayTransaction<
         | TxSubmitter<ChainTransactionProgress, ToPayload["txConfig"]>
         | TxWaiter;
 
-    
     private queryTxResult:
         | RenVMTransactionWithStatus<RenVMCrossChainTransaction>
         | undefined;
@@ -73,7 +68,6 @@ export class GatewayTransaction<
     public inputType: InputType | undefined;
     public outputType: OutputType | undefined;
 
-    
     public constructor(
         renVM: RenVMProvider,
         fromChain: Chain,
@@ -111,7 +105,6 @@ export class GatewayTransaction<
             this.in = undefined as never;
         }
 
-        
         this.selector = undefined as never;
         this.out = undefined as never;
         this.pHash = undefined as never;
@@ -119,7 +112,6 @@ export class GatewayTransaction<
         this.renVM = undefined as never;
     }
 
-    
     public initialize: () => Promise<this> = async () => {
         const { inputType, outputType, selector } =
             await getInputAndOutputTypes({
@@ -250,7 +242,6 @@ export class GatewayTransaction<
                 tx.out.txid.length > 0 &&
                 isEmptySignature(tx.out.sig)
             ) {
-                
                 const txid = utils.toURLBase64(tx.out.txid);
                 const txindex = tx.out.txindex.toFixed();
 
@@ -305,7 +296,6 @@ export class GatewayTransaction<
         this._hash = this.renVM.tx.hash;
 
         this.renVM.eventEmitter.on("progress", (status) => {
-            
             if (
                 this.queryTxResult &&
                 this.queryTxResult.txStatus === TxStatus.TxStatusDone &&
@@ -324,10 +314,7 @@ export class GatewayTransaction<
 
         try {
             await this.renVM.query();
-        } catch (error: unknown) {
-            
-            
-        }
+        } catch (error: unknown) {}
 
         const getOutputParams = () => ({
             amount:
@@ -383,8 +370,6 @@ export class GatewayTransaction<
 
         return this;
     };
-
-    
 
     private _defaultGetter = (name: string) => {
         if (this[name] === undefined) {

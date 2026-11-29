@@ -31,7 +31,6 @@ import {
     txHashToBytes,
 } from "./utils/utils";
 
-
 export abstract class BitcoinBaseChain
     implements DepositChain<BitcoinInputPayload, BitcoinOutputPayload>
 {
@@ -87,7 +86,6 @@ export abstract class BitcoinBaseChain
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            
             return undefined;
         }
         return {
@@ -120,13 +118,12 @@ export abstract class BitcoinBaseChain
     public getBalance = async (
         asset: string,
         address: string,
-        
     ): Promise<BigNumber> => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        
+
         return new BigNumber(0);
     };
 
@@ -185,7 +182,6 @@ export abstract class BitcoinBaseChain
         );
     };
 
-    
     public isLockAsset = (asset: string): boolean => {
         return asset === this.network.nativeAsset.symbol;
     };
@@ -201,7 +197,6 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    
     public assetDecimals = (asset: string): number => {
         this._assertAssetIsSupported(asset);
         return 8;
@@ -222,8 +217,6 @@ export abstract class BitcoinBaseChain
             );
         }
 
-        
-        
         if (fromPayload.type === "transaction") {
             const inputTx = fromPayload.params.tx;
             if ((inputTx as InputChainTransaction).amount === undefined) {
@@ -280,9 +273,7 @@ export abstract class BitcoinBaseChain
                     amount: tx.amount,
                 }),
             );
-        } catch (error: unknown) {
-            
-        }
+        } catch (error: unknown) {}
 
         while (!listenerCancelled()) {
             try {
@@ -311,7 +302,6 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -327,7 +317,6 @@ export abstract class BitcoinBaseChain
         }
     };
 
-    
     public createGatewayAddress = (
         asset: string,
         fromPayload: BitcoinInputPayload,
@@ -362,11 +351,7 @@ export abstract class BitcoinBaseChain
         });
     };
 
-    
-
-    
     public Address = (address: string): BitcoinOutputPayload => {
-        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -385,7 +370,6 @@ export abstract class BitcoinBaseChain
         };
     };
 
-    
     public GatewayAddress = (): BitcoinInputPayload => {
         return {
             chain: this.chain,
@@ -393,7 +377,6 @@ export abstract class BitcoinBaseChain
         };
     };
 
-    
     public Transaction = (
         partialTx: Partial<ChainTransaction> & { txindex: string } & (
                 | { txid: string }

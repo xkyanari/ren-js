@@ -1,7 +1,3 @@
-
-
-
-
 import BigNumber from "bignumber.js";
 
 import { utils } from "../../internal";
@@ -21,10 +17,9 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
     value: any,
 ): Unmarshalled<T> => {
     switch (type) {
-        
         case PackPrimitive.Bool:
             return value;
-        
+
         case PackPrimitive.U8:
         case PackPrimitive.U16:
         case PackPrimitive.U32:
@@ -32,10 +27,10 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
         case PackPrimitive.U128:
         case PackPrimitive.U256:
             return new BigNumber(value) as Unmarshalled<T>;
-        
+
         case PackPrimitive.Str:
             return value;
-        
+
         case PackPrimitive.Bytes:
         case PackPrimitive.Bytes32:
         case PackPrimitive.Bytes65:
@@ -43,7 +38,6 @@ export const unmarshalPackPrimitive = <T extends PackPrimitive = PackPrimitive>(
     }
     throw new Error(`Unknown pack type '${type}'.`);
 };
-
 
 export const unmarshalPackStruct = <T extends PackStructType = PackStructType>(
     type: T,
@@ -72,10 +66,8 @@ export const unmarshalPackStruct = <T extends PackStructType = PackStructType>(
     return struct;
 };
 
-
 export const unmarshalPackList = <T>(type: PackListType, value: T[]): any[] =>
     value.map((element) => unmarshalPackValue(type.list, element));
-
 
 export const unmarshalPackValue = <
     T extends PackTypeDefinition = PackTypeDefinition,
@@ -106,7 +98,6 @@ export const unmarshalPackValue = <
         }.`,
     );
 };
-
 
 export const unmarshalTypedPackValue = ({ t, v }: TypedPackValue): any => {
     try {

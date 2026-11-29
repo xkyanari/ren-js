@@ -33,7 +33,6 @@ import {
 } from "./payloads/evmParams";
 import { EVMNetworkConfig } from "./types";
 
-
 export const fixEVMTransactionConfig = (
     ...txConfigs: Array<PayableOverrides | undefined>
 ): PayableOverrides => {
@@ -53,7 +52,6 @@ export const fixEVMTransactionConfig = (
     return result;
 };
 
-
 export const callContract = async (
     signer: Signer,
     to: string,
@@ -72,7 +70,6 @@ export const callContract = async (
         fixEVMTransactionConfig(txConfig),
     );
 };
-
 
 export class EVMTxSubmitter
     implements
@@ -166,7 +163,6 @@ export class EVMTxSubmitter
 
     public export = async (
         options: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         } = {},
@@ -186,7 +182,6 @@ export class EVMTxSubmitter
 
     public submit = (
         options: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         } = {},
@@ -254,8 +249,6 @@ export class EVMTxSubmitter
                     }
                 }
 
-                
-                
                 const { from, ...tx } = await payloadHandler.export({
                     network: this._network,
                     signer: signer,
@@ -277,7 +270,6 @@ export class EVMTxSubmitter
                     }
                 }
 
-                
                 const providerNetworkCheck = await checkProviderNetwork(
                     signer.provider || provider,
                     this._network,
@@ -289,10 +281,6 @@ export class EVMTxSubmitter
                     );
                 }
 
-                
-                
-                
-                
                 this._tx = await signer.sendTransaction(tx);
             }
 
@@ -368,7 +356,6 @@ export class EVMTxSubmitter
 
             target = utils.isDefined(target) ? target : this.progress.target;
 
-            
             while (
                 this._tx &&
                 (this._tx.confirmations < target || this._onReceipt)
@@ -407,7 +394,6 @@ export class EVMTxSubmitter
                 } catch (error: unknown) {
                     if (ErrorWithCode.isErrorWithCode(error)) {
                         if (error.code === Logger.errors.TRANSACTION_REPLACED) {
-                            
                             const replacement = (error as any)
                                 .replacement as TransactionResponse;
                             const previousTx = this._tx;
@@ -454,7 +440,7 @@ export class EVMTxSubmitter
                                         "",
                                 ),
                                 target: target,
-                                
+
                                 confirmations: (error as any).receipt
                                     .confirmations,
                                 revertReason: error.message,

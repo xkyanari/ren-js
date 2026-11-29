@@ -98,7 +98,6 @@ export const assets = Object.values(chains).reduce<string[]>(
     [],
 );
 
-
 export enum Chain {
     Arbitrum = "Arbitrum",
     Avalanche = "Avalanche",

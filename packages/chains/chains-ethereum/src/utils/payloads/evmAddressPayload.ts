@@ -183,7 +183,6 @@ export const accountPayloadHandler: PayloadHandler<EVMAddressPayload> = {
         payload: EVMAddressPayload;
         evmParams: EVMParamValues;
         overrides: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };
@@ -332,7 +331,6 @@ const transferWithLogParams = [
         value: EVMParam.EVM_GATEWAY_DEPOSIT_ADDRESS,
     },
 ];
-
 
 const getContractFromAccount = async (
     network: EVMNetworkConfig,

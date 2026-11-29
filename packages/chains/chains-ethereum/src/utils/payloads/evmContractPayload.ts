@@ -18,7 +18,6 @@ import {
     replaceRenParam,
 } from "./evmParams";
 
-
 const resolveEVMContractParams = async (
     payload: EVMContractPayload,
     evmParams: EVMParamValues,
@@ -133,7 +132,6 @@ export const contractPayloadHandler: PayloadHandler<EVMContractPayload> = {
         payload: EVMContractPayload;
         evmParams: EVMParamValues;
         overrides: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };
@@ -148,8 +146,6 @@ export const contractPayloadHandler: PayloadHandler<EVMContractPayload> = {
             );
         }
 
-        
-        
         const params = payload.params.params.map((x) =>
             overrides.overrides && utils.isDefined(overrides.overrides[x.name])
                 ? {

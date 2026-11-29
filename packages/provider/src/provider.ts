@@ -46,7 +46,6 @@ export interface RenVMProviderInterface
 
     submitTx: (tx: ParamsSubmitTx["tx"], retry?: number) => Promise<void>;
 
-    
     queryTx: <
         T extends RenVMTransactionWithStatus = RenVMTransactionWithStatus<RenVMCrossChainTransaction>,
     >(
@@ -61,20 +60,12 @@ export interface RenVMProviderInterface
             limit,
             latest,
         }: {
-            
             txStatus?: TxStatus;
 
-            
-            
             offset?: number;
 
-            
-            
             limit?: number;
 
-            
-            
-            
             latest?: boolean;
         },
         retries?: number,
@@ -97,12 +88,10 @@ export interface RenVMProviderInterface
         retries?: number,
     ) => Promise<string>;
 
-    
     selectShard: (asset: string) => Promise<RenVMShard>;
 
     getConfirmationTarget: (chainName: string) => Promise<number>;
 }
-
 
 export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
     public logger: Logger;
@@ -116,7 +105,6 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         logger: Logger = defaultLogger,
     ) {
         super(
-            
             typeof endpointOrProvider !== "string"
                 ? endpointOrProvider
                 : renRpcUrls[endpointOrProvider] || endpointOrProvider,
@@ -187,24 +175,15 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
             limit,
             latest,
         }: {
-            
             txStatus?: TxStatus;
 
-            
-            
             offset?: number;
 
-            
-            
             limit?: number;
 
-            
-            
-            
             latest?: boolean;
         },
-        
-        
+
         retry?: number,
     ): Promise<RenVMTransaction[]> =>
         (
@@ -289,7 +268,7 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         const tx = {
             selector: selector,
             version: "1",
-            
+
             in: txIn as unknown as SubmitGatewayInput["in"],
         };
 
@@ -302,7 +281,6 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
         return gateway;
     };
 
-    
     public readonly queryTx = async <
         T extends RenVMTransactionWithStatus = RenVMTransactionWithStatus<RenVMCrossChainTransaction>,
     >(
@@ -349,17 +327,14 @@ export class RenVMProvider extends JsonRpcProvider<RPCParams, RPCResponses> {
                 (error as ErrorWithCode).code || RenJSError.INTERNAL_ERROR,
             );
         }
-        
     };
 
-    
     public readonly selectShard = async (
         asset: string,
     ): Promise<RenVMShard> => {
         let blockState: BlockState;
 
         try {
-            
             blockState = await this.queryBlockState(asset, 5);
         } catch (error: unknown) {
             throw ErrorWithCode.updateError(

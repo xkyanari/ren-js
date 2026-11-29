@@ -1,5 +1,3 @@
-
-
 import chai, { expect } from "chai";
 import { providers } from "ethers";
 
@@ -8,9 +6,6 @@ import { Ethereum } from "../src/ethereum";
 import { resolveRpcEndpoints } from "../src/utils/generic";
 
 chai.should();
-
-
-
 
 describe("Ethereum utils", () => {
     it("addressIsValid", () => {
@@ -34,10 +29,7 @@ describe("Ethereum utils", () => {
             ),
         ).to.equal(true);
 
-        
         expect(ethereum.validateAddress("vitalik.eth")).to.equal(true);
-
-        
 
         expect(
             ethereum.validateAddress(
@@ -45,10 +37,8 @@ describe("Ethereum utils", () => {
             ),
         ).to.equal(false);
 
-        
         expect(ethereum.validateAddress("0x05a56E2D52c81")).to.equal(false);
 
-        
         expect(ethereum.validateAddress("vitalik.ethos")).to.equal(false);
     });
 });
@@ -101,39 +91,3 @@ describe("Utils", () => {
         ).to.deep.equal(["wss://test3.com/test"]);
     });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

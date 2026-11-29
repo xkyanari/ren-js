@@ -103,7 +103,6 @@ export class Solana
         this._logger = config && config.logger ? config.logger : defaultLogger;
     }
 
-    
     public validateAddress = (address: string): boolean => {
         try {
             return base58.decode(address).length === 32;
@@ -112,7 +111,6 @@ export class Solana
         }
     };
 
-    
     public validateTransaction = (
         transaction: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),
@@ -163,8 +161,6 @@ export class Solana
             : undefined;
     };
 
-    
-    
     public getGatewayRegistryData = utils.memoize(() =>
         getGatewayRegistryState(
             this.provider,
@@ -186,7 +182,6 @@ export class Solana
         return asset === this.network.symbol;
     };
 
-    
     public isMintAsset = async (asset: string): Promise<boolean> => {
         const gatewayRegistryData = await this.getGatewayRegistryData();
         const gateway = resolveTokenGatewayContract(gatewayRegistryData, asset);
@@ -210,7 +205,6 @@ export class Solana
             )
         )[0];
 
-        
         const encodedGatewayState = await this.provider.getAccountInfo(
             mintGatewayStateAddress,
         );
@@ -294,7 +288,6 @@ export class Solana
         ) as ReturnPublicKey extends true ? PublicKey : string;
     }
 
-    
     public async getLockAsset<ReturnPublicKey extends true | false = false>(
         _asset: string,
         { publicKey: _publicKey }: { publicKey?: ReturnPublicKey } = {},
@@ -302,7 +295,6 @@ export class Solana
         throw new Error(`Solana does not currently support lock assets.`);
     }
 
-    
     public async getLockGateway<ReturnPublicKey extends true | false = false>(
         _asset: string,
         { publicKey: _publicKey }: { publicKey?: ReturnPublicKey } = {},
@@ -336,7 +328,6 @@ export class Solana
         };
     };
 
-    
     public getOutputTx = async (
         _inputType: InputType,
         _outputType: OutputType,
@@ -439,9 +430,6 @@ export class Solana
                     this.transactionExplorerLink({ txHash }) || "",
                 );
             } catch (error: unknown) {
-                
-                
-                
                 try {
                     const mintSignatures =
                         await this.provider.getConfirmedSignaturesForAddress2(
@@ -456,8 +444,6 @@ export class Solana
                         this.transactionExplorerLink({ txHash }) || "",
                     );
                 } catch (errorInner) {
-                    
-                    
                     throw error;
                 }
             }
@@ -567,7 +553,6 @@ export class Solana
             });
             this._logger.debug("mint instruction", JSON.stringify(instruction));
 
-            
             const encodedGatewayState = await this.provider.getAccountInfo(
                 mintGatewayStateAddress,
             );
@@ -580,7 +565,6 @@ export class Solana
 
             const transaction = new Transaction();
 
-            
             const secpParams: CreateSecp256k1InstructionWithEthAddressParams = {
                 ethAddress: gatewayState.renvm_authority,
                 message: renVMMessageSlice,
@@ -618,7 +602,6 @@ export class Solana
         });
     };
 
-    
     public getBalance = async (
         asset: string,
         address?: string,
@@ -659,12 +642,9 @@ export class Solana
             (await this.provider.getTokenAccountBalance(source)).value.amount,
         );
 
-        
-        
         return balance.shiftedBy(-splDecimals + assetDecimals);
     };
 
-    
     public getInputTx = async (
         _inputType: InputType,
         _outputType: OutputType,
@@ -795,11 +775,7 @@ export class Solana
             ]);
 
             const amount = new BigNumber(amount_)
-                .shiftedBy(
-                    
-                    
-                    (convertUnit ? 0 : -assetDecimals) + splDecimals,
-                )
+                .shiftedBy((convertUnit ? 0 : -assetDecimals) + splDecimals)
                 .decimalPlaces(0);
 
             const { toPayload: txToPayload } = getParams();
@@ -943,7 +919,6 @@ export class Solana
     ): Promise<{
         [key: string]: TxSubmitter | TxWaiter;
     }> => {
-        
         if (
             contractCall.type === "mintToAddress" &&
             !(await this.associatedTokenAccountExists(
@@ -959,7 +934,6 @@ export class Solana
             };
         }
 
-        
         if (
             contractCall.type === "mintToTokenAddress" &&
             !(await this.accountExists(new PublicKey(contractCall.params.to)))
@@ -976,7 +950,6 @@ export class Solana
         return {};
     };
 
-    
     public getAssociatedTokenAccount = async (
         asset: string,
         address?: string,
@@ -1000,23 +973,9 @@ export class Solana
             tokenMintId,
         );
 
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
         return destination;
     };
 
-    
     public createAssociatedTokenAccount = (
         asset: string,
         address?: string,
@@ -1122,8 +1081,6 @@ export class Solana
         });
     };
 
-    
-
     public Account = ({
         amount,
         convertUnit,
@@ -1181,7 +1138,6 @@ export class Solana
         };
     };
 
-    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

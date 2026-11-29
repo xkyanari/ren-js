@@ -30,7 +30,6 @@ const chainTransactionHandler = async (
                     try {
                         tx.submit && (await tx.submit());
                     } catch (error: unknown) {
-                        
                         if ((i + 1) % 10 === 0) {
                             console.error(error);
                         }
@@ -53,7 +52,7 @@ const chainTransactionHandler = async (
                                     reject(error);
                                     throw error;
                                 }
-                                
+
                                 if ((i + 1) % 10 === 0) {
                                     console.error(error);
                                 }
@@ -80,7 +79,6 @@ const chainTransactionHandler = async (
     }
 };
 
-
 const createTransactionHandler = (retries = -1) => {
     const fn: ((tx: GatewayTransaction) => Promise<void>) & {
         withRetries: (newRetries: number) => void;
@@ -97,6 +95,5 @@ const createTransactionHandler = (retries = -1) => {
         createTransactionHandler(newRetries);
     return fn;
 };
-
 
 export const defaultTransactionHandler = createTransactionHandler();

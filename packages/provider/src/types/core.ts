@@ -14,11 +14,10 @@ export interface RenVMBlock {
     extrinsicTxs: Uint8Array[];
 }
 
-
 export interface RenVMTransaction<Input = any, Output = any> {
     hash: UrlBase64String;
     version: number;
-    selector: string; 
+    selector: string;
     in: Input;
     out?: Output;
 }
@@ -31,7 +30,6 @@ export interface RenVMTransactionWithStatus<
 }
 
 export type RenVMCrossChainTransaction = RenVMTransaction<
-    
     {
         txid: Uint8Array;
         txindex: BigNumber;
@@ -44,7 +42,6 @@ export type RenVMCrossChainTransaction = RenVMTransaction<
         gpubkey: Uint8Array;
         ghash: Uint8Array;
     },
-    
     {
         amount: BigNumber;
         fees: BigNumber;

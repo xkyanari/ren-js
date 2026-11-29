@@ -79,7 +79,6 @@ export interface TerraOutputPayload {
     };
 }
 
-
 export class Terra
     implements DepositChain<TerraInputPayload, TerraOutputPayload>
 {
@@ -93,7 +92,6 @@ export class Terra
 
     public api: TerraDev;
 
-    
     public static assets = {
         [RenNetwork.Mainnet]: { LUNA: "LUNA" as const },
         [RenNetwork.Testnet]: { LUNA: "LUNA" as const },
@@ -136,8 +134,7 @@ export class Terra
     };
 
     public addressExplorerLink = (address: string): string => {
-        return new URL(`/account/${address}`,  this.network.explorer)
-            .href;
+        return new URL(`/account/${address}`, this.network.explorer).href;
     };
 
     public transactionExplorerLink = ({
@@ -149,8 +146,7 @@ export class Terra
         const hash =
             txHash || (txid && this.txHashFromBytes(utils.fromBase64(txid)));
         return hash
-            ? new URL(`/tx/${String(hash)}`,  this.network.explorer)
-                  .href
+            ? new URL(`/tx/${String(hash)}`, this.network.explorer).href
             : undefined;
     };
 
@@ -199,7 +195,6 @@ export class Terra
         return this.assets[asset] !== undefined;
     };
 
-    
     public isDepositAsset = (asset: string): boolean => {
         return this.isLockAsset(asset);
     };
@@ -210,7 +205,6 @@ export class Terra
         }
     };
 
-    
     public assetDecimals = (asset: string): number => {
         switch (asset) {
             case this.assets.LUNA:
@@ -222,17 +216,15 @@ export class Terra
     public getBalance = async (
         asset: string,
         address: string,
-        
     ): Promise<BigNumber> => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        
+
         return new BigNumber(0);
     };
 
-    
     public watchForDeposits = async (
         asset: string,
         fromPayload: TerraInputPayload,
@@ -263,7 +255,7 @@ export class Terra
                     explorerLink:
                         this.transactionExplorerLink({
                             txHash: tx.hash.toUpperCase(),
-                        }) || "", 
+                        }) || "",
 
                     asset,
                     amount: tx.amount,
@@ -274,7 +266,6 @@ export class Terra
         }
     };
 
-    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -284,7 +275,6 @@ export class Terra
         return await this.api.fetchConfirmations(transaction.txHash);
     };
 
-    
     public createGatewayAddress = (
         asset: string,
         fromPayload: TerraInputPayload,
@@ -300,26 +290,20 @@ export class Terra
 
         const ec = new elliptic.ec("secp256k1");
 
-        
         const renVMPublicKey = ec.keyFromPublic(shardPublicKey);
 
-        
         const gHashKey = ec.keyFromPrivate(gHash);
 
-        
-        
         const derivedPublicKey = ec.keyFromPublic(
             renVMPublicKey
                 .getPublic()
                 .add(gHashKey.getPublic()) as unknown as elliptic.ec.KeyPair,
         );
 
-        
         const newCompressedPublicKey: Uint8Array = new Uint8Array(
             derivedPublicKey.getPublic().encodeCompressed(),
         );
 
-        
         const key = new SimplePublicKey(utils.toBase64(newCompressedPublicKey));
 
         return key.address();
@@ -340,7 +324,6 @@ export class Terra
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            
             return undefined;
         }
         return {
@@ -365,11 +348,7 @@ export class Terra
         });
     };
 
-    
-
-    
     public Address = (address: string): TerraOutputPayload => {
-        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -388,7 +367,6 @@ export class Terra
         };
     };
 
-    
     public GatewayAddress = (): TerraInputPayload => {
         return {
             chain: this.chain,
@@ -396,7 +374,6 @@ export class Terra
         };
     };
 
-    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),

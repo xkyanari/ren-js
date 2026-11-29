@@ -26,29 +26,20 @@ export interface MarshalledRenVMBlock {
     extrinsicTxs: Array<Marshalled<PackPrimitive.Bytes>>;
 }
 
-
 export interface ParamsQueryBlock {
-    
-    
     blockHeight?: Marshalled<PackPrimitive.U64>;
 }
 
-
 export interface ParamsQueryBlocks {
-    
-    
     blockHeight?: Marshalled<PackPrimitive.U64>;
-    
-    
+
     n?: Marshalled<PackPrimitive.U64>;
 }
 
-
 export interface ResponseQueryBlock {
-    block: MarshalledRenVMBlock; 
+    block: MarshalledRenVMBlock;
 }
 
-
 export interface ResponseQueryBlocks {
-    blocks: MarshalledRenVMBlock[]; 
+    blocks: MarshalledRenVMBlock[];
 }

@@ -11,8 +11,6 @@ import {
 } from "./types";
 
 export const addressToBytes = (address: string): Uint8Array => {
-    
-    
     try {
         const [type, ...words] = bech32.decode(address).words;
         return utils.concat([
@@ -75,26 +73,20 @@ export const resolveBitcoinNetworkConfig = (
     return networkConfig;
 };
 
-
 export const ripemd160 = (...msg: Uint8Array[]): Uint8Array => {
     assertType<Uint8Array[]>("Uint8Array[]", { msg });
     return new Uint8Array(createRipemd160(utils.concat(msg)));
 };
-
 
 export const hash160 = (...msg: Uint8Array[]): Uint8Array => {
     assertType<Uint8Array[]>("Uint8Array[]", { msg });
     return ripemd160(utils.sha256(utils.concat(msg)));
 };
 
-
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return utils.fromHex(txHash).reverse();
 };
 
-
 export const txHashFromBytes = (bytes: Uint8Array): string => {
-    
-    
     return utils.toHex(new Uint8Array(bytes).reverse());
 };

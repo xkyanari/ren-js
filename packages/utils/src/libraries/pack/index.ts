@@ -4,7 +4,6 @@ import * as unmarshal from "./unmarshal";
 
 export * from "./types";
 
-
 export const pack = {
     isPackStructType,
     isPackListType,

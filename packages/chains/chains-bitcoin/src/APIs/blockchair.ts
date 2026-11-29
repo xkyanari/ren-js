@@ -7,10 +7,6 @@ export enum BlockchairNetwork {
     BITCOIN_CASH = "bitcoin-cash",
     DOGECOIN = "dogecoin",
     ZCASH = "zcash",
-    
-    
-    
-    
 
     BITCOIN_TESTNET = "bitcoin/testnet",
 }
@@ -97,22 +93,12 @@ export class Blockchair implements BitcoinAPI {
         const url = `${this.endpoint()}/dashboards/address/${address}?limit=${limit},0`;
         const response = await utils.GET<AddressResponse>(url);
 
-        
-        
-        
-        
-        
-        
-        
-        
-
         const txHashes = response.data[address].transactions;
 
         let txDetails: {
             [txHash: string]: TransactionResponse["data"][""];
         } = {};
 
-        
         for (let i = 0; i < Math.ceil(txHashes.length / 10); i++) {
             const txUrl = `${this.endpoint()}/dashboards/transactions/${txHashes
                 .slice(i * 10, (i + 1) * 10)
@@ -166,13 +152,13 @@ interface BlockchairError {
 }
 
 interface BlockchairContext {
-    code: number; 
-    source: string; 
-    time: number; 
-    limit: string; 
-    offset: string; 
-    results: number; 
-    state: number; 
+    code: number;
+    source: string;
+    time: number;
+    limit: string;
+    offset: string;
+    results: number;
+    state: number;
     cache: {
         live: boolean;
         duration: number;
@@ -189,34 +175,32 @@ interface BlockchairContext {
     };
 }
 
-
-
 interface AddressResponse {
     data: {
         [addr: string]: {
             address: {
                 type: "pubkey";
-                script_hex: string; 
-                balance: number; 
-                balance_usd: number; 
-                received: number; 
-                received_usd: number; 
-                spent: number; 
-                spent_usd: number; 
-                output_count: number; 
-                unspent_output_count: number; 
-                first_seen_receiving: string; 
-                last_seen_receiving: string; 
+                script_hex: string;
+                balance: number;
+                balance_usd: number;
+                received: number;
+                received_usd: number;
+                spent: number;
+                spent_usd: number;
+                output_count: number;
+                unspent_output_count: number;
+                first_seen_receiving: string;
+                last_seen_receiving: string;
                 first_seen_spending: null;
                 last_seen_spending: null;
                 transaction_count: null;
             };
             transactions: string[];
             utxo: Array<{
-                block_id: number; 
-                transaction_hash: string; 
-                index: number; 
-                value: number; 
+                block_id: number;
+                transaction_hash: string;
+                index: number;
+                value: number;
             }>;
         };
     };
@@ -224,62 +208,62 @@ interface AddressResponse {
 }
 
 interface InputOrOutput {
-    block_id: number; 
-    transaction_id: number; 
-    index: number; 
-    transaction_hash: string; 
-    date: string; 
-    time: string; 
-    value: number; 
-    value_usd: number; 
-    recipient: string; 
-    type: string; 
-    script_hex: string; 
-    is_from_coinbase: boolean; 
-    is_spendable: boolean; 
-    is_spent: boolean; 
-    spending_block_id: number; 
-    spending_transaction_id: number; 
-    spending_index: number; 
-    spending_transaction_hash: string; 
-    spending_date: string; 
-    spending_time: string; 
-    spending_value_usd: number; 
-    spending_sequence: number; 
-    spending_signature_hex: string; 
-    spending_witness: string; 
-    lifespan: number; 
-    cdd: number; 
+    block_id: number;
+    transaction_id: number;
+    index: number;
+    transaction_hash: string;
+    date: string;
+    time: string;
+    value: number;
+    value_usd: number;
+    recipient: string;
+    type: string;
+    script_hex: string;
+    is_from_coinbase: boolean;
+    is_spendable: boolean;
+    is_spent: boolean;
+    spending_block_id: number;
+    spending_transaction_id: number;
+    spending_index: number;
+    spending_transaction_hash: string;
+    spending_date: string;
+    spending_time: string;
+    spending_value_usd: number;
+    spending_sequence: number;
+    spending_signature_hex: string;
+    spending_witness: string;
+    lifespan: number;
+    cdd: number;
 }
 
 interface TransactionResponse {
     data: {
         [utxo: string]: {
             transaction: {
-                block_id: number; 
-                id: number; 
-                hash: string; 
-                date: string; 
-                time: string; 
-                size: number; 
-                weight: number; 
-                version: number; 
-                lock_time: number; 
-                is_coinbase: boolean; 
-                has_witness: boolean; 
-                input_count: number; 
-                output_count: number; 
-                input_total: number; 
-                input_total_usd: number; 
-                output_total: number; 
-                output_total_usd: number; 
-                fee: number; 
-                fee_usd: number; 
-                fee_per_kb: number; 
-                fee_per_kb_usd: number; 
-                fee_per_kwu: number; 
-                fee_per_kwu_usd: number; 
-                cdd_total: number; 
+                block_id: number;
+                id: number;
+                hash: string;
+                date: string;
+                time: string;
+                size: number;
+                weight: number;
+                version: number;
+                lock_time: number;
+                is_coinbase: boolean;
+                has_witness: boolean;
+                input_count: number;
+                output_count: number;
+                input_total: number;
+                input_total_usd: number;
+                output_total: number;
+                output_total_usd: number;
+                fee: number;
+                fee_usd: number;
+                fee_per_kb: number;
+                fee_per_kb_usd: number;
+                fee_per_kwu: number;
+                fee_per_kwu_usd: number;
+                cdd_total: number;
                 is_rbf: boolean;
             };
             inputs: InputOrOutput[];

@@ -11,60 +11,50 @@ import {
     TypedPackValue,
 } from "./types";
 
-
-
-
 export const encodePackType = (type: PackTypeDefinition): number => {
-    
     switch (type) {
         case "nil":
             return 0;
 
-        
         case PackPrimitive.Bool:
             return 1;
-        
+
         case PackPrimitive.U8:
             return 2;
-        
+
         case PackPrimitive.U16:
             return 3;
-        
+
         case PackPrimitive.U32:
             return 4;
-        
+
         case PackPrimitive.U64:
             return 5;
-        
+
         case PackPrimitive.U128:
             return 6;
-        
+
         case PackPrimitive.U256:
             return 7;
 
-        
         case PackPrimitive.Str:
             return 10;
-        
+
         case PackPrimitive.Bytes:
             return 11;
-        
+
         case PackPrimitive.Bytes32:
             return 12;
-        
+
         case PackPrimitive.Bytes65:
             return 13;
     }
 
-    
     if (typeof type === "object" && Object.keys(type).length === 1) {
         switch (Object.keys(type)[0]) {
-            
-            
             case "struct":
                 return 20;
-            
-            
+
             case "list":
                 return 21;
         }
@@ -72,7 +62,6 @@ export const encodePackType = (type: PackTypeDefinition): number => {
 
     throw new Error(`Unknown type ${String(type)}.`);
 };
-
 
 export const encodeUint = (
     value: BigNumber | string | number,
@@ -110,10 +99,8 @@ export const encodeU256 = encodeU(256);
 export const withLength = (value: Uint8Array): Uint8Array =>
     utils.concat([encodeU32(value.length), value]);
 
-
 export const encodeString = (value: string): Uint8Array =>
     withLength(utils.fromUTF8String(value));
-
 
 export const encodePackStructType = (type: PackStructType): Uint8Array => {
     const length = encodeU32(type.struct.length);
@@ -139,13 +126,11 @@ export const encodePackStructType = (type: PackStructType): Uint8Array => {
     ]);
 };
 
-
 export const encodePackListType = (type: PackListType): Uint8Array =>
     utils.concat([
         new Uint8Array([encodePackType(type)]),
         encodePackTypeDefinition(type.list),
     ]);
-
 
 export const encodePackTypeDefinition = (
     type: PackTypeDefinition,
@@ -160,19 +145,15 @@ export const encodePackTypeDefinition = (
     throw new Error(`Unable to encode type ${String(type)}.`);
 };
 
-
-
-
 export const encodePackPrimitive = (
     type: PackPrimitive,
-    
+
     value: any,
 ): Uint8Array => {
     switch (type) {
-        
         case PackPrimitive.Bool:
             return encodeU8(value ? 1 : 0);
-        
+
         case PackPrimitive.U8:
             return encodeU8(value);
         case PackPrimitive.U16:
@@ -185,28 +166,23 @@ export const encodePackPrimitive = (
             return encodeU128(value);
         case PackPrimitive.U256:
             return encodeU256(value);
-        
+
         case PackPrimitive.Str: {
             return encodeString(value);
         }
-        
+
         case PackPrimitive.Bytes: {
             return withLength(
-                value instanceof Uint8Array
-                    ? value
-                    : 
-                      utils.fromBase64(value),
+                value instanceof Uint8Array ? value : utils.fromBase64(value),
             );
         }
         case PackPrimitive.Bytes32:
         case PackPrimitive.Bytes65:
             return value instanceof Uint8Array
                 ? value
-                : 
-                  utils.fromBase64(value);
+                : utils.fromBase64(value);
     }
 };
-
 
 export const encodePackStruct = (
     type: PackStructType,
@@ -243,7 +219,6 @@ export const encodePackStruct = (
         }),
     );
 
-
 export const encodeListStruct = (
     type: PackListType,
     value: unknown[],
@@ -265,10 +240,9 @@ export const encodeListStruct = (
     );
 };
 
-
 export const encodePackValue = (
     type: PackTypeDefinition,
-    
+
     value: any,
 ): Uint8Array => {
     if (isPackStructType(type)) {
@@ -285,7 +259,6 @@ export const encodePackValue = (
         }`,
     );
 };
-
 
 export const encodeTypedPackValue = ({ t, v }: TypedPackValue): Uint8Array => {
     try {

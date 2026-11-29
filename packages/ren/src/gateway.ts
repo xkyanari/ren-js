@@ -26,41 +26,29 @@ import { estimateTransactionFee, GatewayFees } from "./utils/fees";
 import { getInputAndOutputTypes } from "./utils/inputAndOutputTypes";
 import { TransactionEmitter } from "./utils/transactionEmitter";
 
-
 export class Gateway<
-    
     FromPayload extends { chain: string; txConfig?: any } = any,
-    
     ToPayload extends { chain: string; txConfig?: any } = any,
 > {
-    
     public readonly params: GatewayParams<FromPayload, ToPayload>;
 
-    
     public readonly fromChain: Chain;
 
-    
     public readonly toChain: Chain;
 
-    
     public readonly provider: RenVMProvider;
 
-    
     public readonly config: typeof defaultRenJSConfig & RenJSConfig;
 
-    
     public gatewayAddress: string | undefined;
 
-    
     public inSetup: { [key: string]: TxSubmitter | TxWaiter } = {};
 
-    
     public in:
         | TxSubmitter<ChainTransactionProgress, FromPayload["txConfig"]>
         | TxWaiter
         | undefined;
 
-    
     public transactions: OrderedMap<
         string,
         GatewayTransaction<ToPayload> | Promise<GatewayTransaction<ToPayload>>
@@ -69,61 +57,54 @@ export class Gateway<
         GatewayTransaction<ToPayload> | Promise<GatewayTransaction<ToPayload>>
     >();
 
-    
     public eventEmitter: TransactionEmitter<ToPayload> =
         new TransactionEmitter<ToPayload>(() =>
             this.transactions
-                
-                
 
-                
                 .filter((tx) => (tx as any).then === undefined)
                 .map((tx) => tx as GatewayTransaction<ToPayload>)
                 .valueSeq()
                 .toArray(),
         );
 
-    
-    
-
     private _selector: string | undefined;
-    
+
     public get selector(): string {
         return this._defaultGetter("_selector") || this._selector;
     }
 
     private _gHash: Uint8Array | undefined;
-    
+
     public get gHash(): Uint8Array {
         return this._defaultGetter("_gHash") || this._gHash;
     }
 
     private _pHash: Uint8Array | undefined;
-    
+
     public get pHash(): Uint8Array {
         return this._defaultGetter("_pHash") || this._pHash;
     }
 
     private _fees: GatewayFees | undefined;
-    
+
     public get fees(): GatewayFees {
         return this._defaultGetter("_fees") || this._fees;
     }
 
     private _inputType: InputType | undefined;
-    
+
     public get inputType(): InputType {
         return this._defaultGetter("_inputType") || this._inputType;
     }
 
     private _outputType: OutputType | undefined;
-    
+
     public get outputType(): OutputType {
         return this._defaultGetter("_outputType") || this._outputType;
     }
 
     private _inConfirmationTarget: number | undefined;
-    
+
     public get inConfirmationTarget(): number {
         return (
             this._defaultGetter("_inConfirmationTarget") ||
@@ -131,7 +112,6 @@ export class Gateway<
         );
     }
 
-    
     public constructor(
         renVM: RenVMProvider,
         fromChain: Chain,
@@ -150,7 +130,6 @@ export class Gateway<
         };
 
         {
-            
             this.config.logger.debug(
                 "gateway created:",
                 String(renVM.endpointOrProvider),
@@ -162,7 +141,6 @@ export class Gateway<
         }
     }
 
-    
     public initialize = async (): Promise<Gateway<FromPayload, ToPayload>> => {
         const { to, asset, from } = this.params;
 
@@ -243,9 +221,6 @@ export class Gateway<
 
         this._fees = fees;
 
-        
-        
-        
         if (!(await this.provider.selectorWhitelisted(selector))) {
             throw new Error(
                 `Unable to bridge ${asset} from ${from.chain} to ${to.chain}: Selector ${selector} not whitelisted.`,
@@ -258,8 +233,6 @@ export class Gateway<
 
         this.params.shard = shard;
         this._inConfirmationTarget = confirmationTarget;
-
-        
 
         const sHash = generateSHash(
             `${this.params.asset}/to${this.params.to.chain}`,
@@ -284,7 +257,6 @@ export class Gateway<
                     );
                 }
 
-                
                 const nonce =
                     typeof this.params.nonce === "string"
                         ? utils.fromBase64(this.params.nonce)
@@ -341,8 +313,6 @@ export class Gateway<
                     gHash: gHash,
                 };
 
-                
-                
                 void utils
                     .POST(
                         "https://validate-mint.herokuapp.com/",
@@ -351,12 +321,9 @@ export class Gateway<
                             gatewayDetails,
                         }),
                     )
-                    .catch(() => {
-                        
-                    });
+                    .catch(() => {});
 
                 try {
-                    
                     await utils.tryNTimes(async () => {
                         await this.provider.submitGateway(
                             gatewayAddress,
@@ -383,17 +350,14 @@ export class Gateway<
                 );
             }
 
-            
             this._watchForDeposits().catch(this.config.logger.error);
         }
 
         if (isContractChain(this.fromChain)) {
             const processInput = (input: InputChainTransaction) => {
-                
                 this.processDeposit(input).catch(this.config.logger.error);
             };
 
-            
             const removeInput = () => {};
 
             let inSetup;
@@ -443,18 +407,15 @@ export class Gateway<
             | GatewayTransaction<ToPayload>
             | Promise<GatewayTransaction<ToPayload>>,
     ) => {
-        
         await utils.sleep(0);
         this.transactions = this.transactions.set(identifier, tx);
     };
 
     private removeTransaction = async (identifier: string) => {
-        
         await utils.sleep(0);
         this.transactions = this.transactions.remove(identifier);
     };
 
-    
     public processDeposit = async (
         inputTx: InputChainTransaction,
     ): Promise<GatewayTransaction<ToPayload>> => {
@@ -463,8 +424,6 @@ export class Gateway<
         )}`;
         const existingTransaction = this.transactions.get(depositIdentifier);
 
-        
-        
         if (!existingTransaction) {
             const createGatewayTransaction = async () => {
                 if (!utils.isDefined(this.inConfirmationTarget)) {
@@ -473,18 +432,10 @@ export class Gateway<
                     );
                 }
 
-                
-                
-                
                 const nonce = utils.toURLBase64(
-                    
-                    
                     inputTx.nonce
                         ? utils.fromBase64(inputTx.nonce)
-                        : 
-                        
-                        
-                        typeof this.params.nonce === "string"
+                        : typeof this.params.nonce === "string"
                         ? utils.fromBase64(this.params.nonce)
                         : utils.toNBytes(this.params.nonce || 0, 32),
                 );
@@ -498,13 +449,9 @@ export class Gateway<
                     nonce,
                 };
 
-                
-                
                 let inTx = this.in;
                 if (
-                    
                     !inTx ||
-                    
                     (inTx.progress.transaction &&
                         (inTx.progress.transaction.txHash !== inputTx.txHash ||
                             inTx.progress.transaction.txindex !==
@@ -529,7 +476,7 @@ export class Gateway<
                 await transaction.initialize();
 
                 this.eventEmitter.emit("transaction", transaction);
-                
+
                 this.config.logger.debug("new deposit:", inputTx);
 
                 return transaction;
@@ -554,11 +501,10 @@ export class Gateway<
                 throw error;
             }
         }
-        
+
         return (await existingTransaction) as GatewayTransaction<ToPayload>;
     };
 
-    
     public on<Event extends "transaction">(
         event: Event,
         callback: Event extends "transaction"
@@ -569,8 +515,6 @@ export class Gateway<
         return this;
     }
 
-    
-
     private _defaultGetter = (name: string) => {
         if (this[name] === undefined) {
             throw new Error(
@@ -580,7 +524,6 @@ export class Gateway<
         return this[name];
     };
 
-    
     private _watchForDeposits = async (): Promise<void> => {
         if (
             !this.gatewayAddress ||
@@ -595,10 +538,8 @@ export class Gateway<
                 const listenerCancelled = () =>
                     this.eventEmitter.listenerCount("transaction") === 0;
 
-                
                 const onDeposit = (deposit: InputChainTransaction): void => {
                     try {
-                        
                         this.processDeposit(deposit).catch(
                             this.config.logger.error,
                         );
@@ -607,11 +548,8 @@ export class Gateway<
                     }
                 };
 
-                
                 const cancelDeposit = () => {};
 
-                
-                
                 if (listenerCancelled()) {
                     await utils.sleep(1 * utils.sleep.SECONDS);
                     continue;
@@ -625,7 +563,6 @@ export class Gateway<
                     cancelDeposit,
                     listenerCancelled,
                 );
-                
             } catch (error: unknown) {
                 this.config.logger.error(utils.extractError(error));
             }

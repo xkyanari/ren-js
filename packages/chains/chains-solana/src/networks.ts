@@ -19,7 +19,7 @@ export interface SolNetworkConfig {
     addresses: {
         GatewayRegistry: string;
     };
-    
+
     genesisHash: string;
 }
 
@@ -41,7 +41,7 @@ export const resolveNetwork = (
     if (isSolNetworkConfig(networkInput)) {
         return networkInput;
     }
-    
+
     throw new Error(
         `Unrecognized solana network configuration (${String(networkInput)}).`,
     );
