@@ -36,16 +36,13 @@ import {
     EVMNetworkInput,
 } from "./types";
 
-
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return utils.fromHex(txHash);
 };
 
-
 export const txHashFromBytes = (bytes: Uint8Array): string => {
     return utils.Ox(bytes);
 };
-
 
 export const txHashToChainTransaction = (
     chain: string,
@@ -144,7 +141,6 @@ export const mapTransferLogToInputChainTransaction = (
     };
 };
 
-
 export const findInputByNonce = async (
     chain: string,
     inputType: InputType,
@@ -242,8 +238,6 @@ export const findMintBySigHash = async (
     const gatewayInstance = getMintGatewayInstance(provider, gatewayAddress);
     const logMintABI = findABIMethod(MintGatewayABI, "LogMint");
 
-    
-    
     try {
         const mintEvents = await getPastLogs<LogMintEvent>(
             provider,
@@ -259,8 +253,6 @@ export const findMintBySigHash = async (
             return mintEvents[0].log.transactionHash;
         }
     } catch (error) {
-        
-        
         if (!sigHash) {
             throw error;
         } else {
@@ -269,9 +261,6 @@ export const findMintBySigHash = async (
     }
 
     if (sigHash) {
-        
-        
-        
         const status = await gatewayInstance.status(utils.Ox(sigHash));
         if (status) {
             return "";
@@ -293,8 +282,6 @@ export const findReleaseBySigHash = async (
     const gatewayInstance = getLockGatewayInstance(provider, gatewayAddress);
     const logLockABI = findABIMethod(LockGatewayABI, "LogRelease");
 
-    
-    
     try {
         const newReleaseEvents = await getPastLogs<LogBurnEvent>(
             provider,
@@ -311,8 +298,6 @@ export const findReleaseBySigHash = async (
             return newReleaseEvents[0].log.transactionHash;
         }
     } catch (error) {
-        
-        
         if (!sigHash) {
             throw error;
         } else {
@@ -321,9 +306,6 @@ export const findReleaseBySigHash = async (
     }
 
     if (sigHash) {
-        
-        
-        
         const status = await gatewayInstance.status(utils.Ox(sigHash));
         if (status) {
             return "";
@@ -350,13 +332,12 @@ export const filterLogs = <T extends TypedEvent>(
         .map((log) => ({
             event: {
                 ...logDecoder.parseLog(log),
-                
+
                 transactionHash: log.transactionHash,
             } as unknown as T,
             log,
         }));
 };
-
 
 export const getPastLogs = async <T extends TypedEvent>(
     provider: Provider,
@@ -383,93 +364,6 @@ export const getPastLogs = async <T extends TypedEvent>(
 
     return filterLogs<T>(events, eventABI);
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 export const validateAddress = (address: string): boolean => {
     if (/^.+\.eth$/.exec(address)) {
@@ -520,7 +414,6 @@ export const rawEncode = (
     return utils.fromHex(
         defaultAbiCoder.encode(
             types.map((type) => {
-                
                 if (typeof type === "object" && !type.components) {
                     const match = tupleRegEx.exec(type.type || "");
                     if (match) {
@@ -581,7 +474,6 @@ export const resolveEVMNetworkConfig = (
     return networkConfig;
 };
 
-
 export const resolveRpcEndpoints = (
     urls: string[],
     variables?: {
@@ -594,8 +486,7 @@ export const resolveRpcEndpoints = (
         ...urls.filter((url) => url.includes("${")),
         ...urls.filter((url) => !url.includes("${")),
     ]
-        
-        
+
         .map((url) =>
             Object.keys(variables || {}).reduce(
                 (urlAcc, variableKey) =>
@@ -608,8 +499,7 @@ export const resolveRpcEndpoints = (
                 url,
             ),
         )
-        
-        
+
         .filter(
             (url) =>
                 url.match(/^[^(${)]*$/) &&
@@ -617,7 +507,6 @@ export const resolveRpcEndpoints = (
                     typeof protocol === "string" ? "^" + protocol : protocol,
                 ),
         );
-
 
 export const checkProviderNetwork = async (
     provider: Provider,
@@ -642,7 +531,6 @@ export const checkProviderNetwork = async (
         expectedNetworkLabel: network.config.chainName,
     };
 };
-
 
 export const getEVMProvider = (
     networkConfig: EVMNetworkConfig,

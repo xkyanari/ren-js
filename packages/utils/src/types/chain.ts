@@ -1,5 +1,3 @@
-
-
 import BigNumber from "bignumber.js";
 
 import { TxSubmitter, TxWaiter } from "../txSubmitter";
@@ -17,20 +15,17 @@ export enum OutputType {
     Release = "release",
 }
 
-
-
 export type NumericString = string;
 
 export interface ChainTransaction {
-    
     chain: string;
-    
+
     txid: UrlBase64String;
-    
+
     txindex: NumericString;
-    
+
     txHash: string;
-    
+
     explorerLink: string;
 }
 
@@ -40,34 +35,25 @@ export interface InputChainTransaction extends ChainTransaction {
     toRecipient?: string;
     toChain?: string;
 
-    nonce?: string; 
-    toPayload?: string; 
+    nonce?: string;
+    toPayload?: string;
 }
-
-
 
 export interface ChainCommon {
     chain: string;
 
-    
     network: {
-        
         nativeAsset?: {
             name: string;
             symbol: string;
             decimals: number;
         };
 
-        
         averageConfirmationTime?: number;
     };
 
-    
-    
-    
     assets: { [asset: string]: string };
 
-    
     provider?: any;
     withProvider?: (...providers: any[]) => SyncOrPromise<this>;
     checkProviderNetwork?: () => SyncOrPromise<{
@@ -77,7 +63,6 @@ export interface ChainCommon {
         expectedNetworkLabel: string;
     }>;
 
-    
     signer?: any;
     withSigner?: (...signers: any[]) => SyncOrPromise<this>;
     checkSignerNetwork?: () => SyncOrPromise<{
@@ -88,27 +73,21 @@ export interface ChainCommon {
     }>;
     switchSignerNetwork?: () => SyncOrPromise<void>;
 
-    
     assetDecimals: (asset: string) => SyncOrPromise<number>;
 
-    
     transactionConfidence: (
         transaction: ChainTransaction,
     ) => SyncOrPromise<BigNumber>;
 
-    
     getBalance(asset: string, address: string): SyncOrPromise<BigNumber>;
 
-    
     validateAddress(address: string): boolean;
 
-    
     validateTransaction(
         transaction: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),
     ): boolean;
 
-    
     addressExplorerLink: (address: string) => string | undefined;
 
     addressToBytes: (address: string) => Uint8Array;
@@ -116,17 +95,10 @@ export interface ChainCommon {
     txHashToBytes: (txHash: string) => Uint8Array;
     txHashFromBytes: (bytes: Uint8Array) => string;
 
-    
     transactionExplorerLink: (
         transaction: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),
     ) => string | undefined;
-
-    
-    
-    
-    
-    
 
     populateChainTransaction: (
         partialTx: Partial<ChainTransaction> &
@@ -138,13 +110,10 @@ export interface DepositChain<
     FromPayload extends { chain: string; txConfig?: any } = any,
     ToPayload extends { chain: string; txConfig?: any } = any,
 > extends ChainCommon {
-    
     isLockAsset: (asset: string) => SyncOrPromise<boolean>;
 
-    
     isDepositAsset: (asset: string) => SyncOrPromise<boolean>;
 
-    
     createGatewayAddress: (
         asset: string,
         fromPayload: FromPayload,
@@ -152,7 +121,6 @@ export interface DepositChain<
         gHash: Uint8Array,
     ) => SyncOrPromise<string>;
 
-    
     watchForDeposits?: (
         asset: string,
         fromPayload: FromPayload,
@@ -162,7 +130,6 @@ export interface DepositChain<
         listenerCancelled: () => boolean,
     ) => Promise<void>;
 
-    
     getOutputPayload: (
         asset: string,
         inputType: InputType,
@@ -185,19 +152,14 @@ export interface ContractChain<
     FromContractCall extends { chain: string; txConfig?: any } = any,
     ToContractCall extends { chain: string; txConfig?: any } = FromContractCall,
 > extends ChainCommon {
-    
     isLockAsset: (asset: string) => SyncOrPromise<boolean>;
 
-    
     isMintAsset: (asset: string) => SyncOrPromise<boolean>;
 
-    
     getMintAsset: (asset: string) => SyncOrPromise<string>;
     getMintGateway: (asset: string) => SyncOrPromise<string>;
     getLockAsset: (asset: string) => SyncOrPromise<string>;
     getLockGateway: (asset: string) => SyncOrPromise<string>;
-
-    
 
     getInSetup?: (
         asset: string,
@@ -235,9 +197,6 @@ export interface ContractChain<
         [key: string]: TxSubmitter | TxWaiter;
     }>;
 
-    
-
-    
     getInputTx: (
         inputType: InputType,
         outputType: OutputType,
@@ -259,7 +218,6 @@ export interface ContractChain<
         removeInput: (input: InputChainTransaction) => void,
     ) => SyncOrPromise<TxSubmitter | TxWaiter>;
 
-    
     getOutputTx: (
         inputType: InputType,
         outputType: OutputType,
@@ -270,8 +228,6 @@ export interface ContractChain<
             pHash: Uint8Array;
             nHash: Uint8Array;
 
-            
-            
             amount?: BigNumber;
             sigHash?: Uint8Array;
             signature?: Uint8Array;
@@ -296,9 +252,7 @@ export interface ContractChain<
 
 export const isContractChain = (chain: any): chain is ContractChain =>
     (chain as ContractChain).getInputTx !== undefined &&
-    
     (chain as ContractChain).getOutputTx !== undefined;
-
 
 export type Chain<
     FromPayload extends { chain: string; txConfig?: any } = any,

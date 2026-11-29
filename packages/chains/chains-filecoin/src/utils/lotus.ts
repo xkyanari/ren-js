@@ -10,7 +10,7 @@ export const getHeight = async (client: FilecoinClient): Promise<number> => {
 export const fetchDeposits = async (
     client: FilecoinClient,
     address: string,
-    
+
     addressPrefix: string,
     fromHeight: number,
     latestHeight: number,
@@ -55,7 +55,6 @@ export const fetchMessage = async (
         height ? { Height: height } : client.request("ChainHead"),
     ]);
 
-    
     details.To = details.To.replace(/^f/, addressPrefix);
     details.From = details.From.replace(/^f/, addressPrefix);
 
@@ -71,35 +70,35 @@ export const fetchMessage = async (
 };
 
 export interface ChainMessage {
-    Version: number; 
-    To: string; 
-    From: string; 
-    Nonce: number; 
-    Value: string; 
-    GasLimit: number; 
-    GasFeeCap: string; 
-    GasPremium: string; 
-    Method: number; 
-    Params: string | null; 
+    Version: number;
+    To: string;
+    From: string;
+    Nonce: number;
+    Value: string;
+    GasLimit: number;
+    GasFeeCap: string;
+    GasPremium: string;
+    Method: number;
+    Params: string | null;
     CID: {
-        "/": string; 
+        "/": string;
     };
 }
 
 export interface StateMsg {
     Message: {
-        "/": string; 
+        "/": string;
     };
     Receipt: {
-        ExitCode: number; 
-        Return: null; 
-        GasUsed: number; 
+        ExitCode: number;
+        Return: null;
+        GasUsed: number;
     };
-    ReturnDec: null; 
+    ReturnDec: null;
     TipSet: [
         {
-            "/": string; 
+            "/": string;
         },
     ];
-    Height: number; 
+    Height: number;
 }

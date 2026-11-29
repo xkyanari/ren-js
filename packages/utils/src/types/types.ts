@@ -2,23 +2,16 @@ export type UrlBase64String = string;
 export type HexString = string;
 
 export enum TxStatus {
-    
-    
     TxStatusNil = "nil",
-    
-    
+
     TxStatusConfirming = "confirming",
-    
-    
+
     TxStatusPending = "pending",
-    
-    
+
     TxStatusExecuting = "executing",
-    
-    
+
     TxStatusReverted = "reverted",
-    
-    
+
     TxStatusDone = "done",
 }
 

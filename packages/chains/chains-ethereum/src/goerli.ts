@@ -5,7 +5,6 @@ import { EthereumTestnet, goerliConfigMap } from "./ethereum";
 import { resolveEVMNetworkConfig } from "./utils/generic";
 
 export class Goerli extends EthereumBaseChain {
-    
     public static chain = "Goerli" as const;
     public static configMap = goerliConfigMap;
     public static assets = {
@@ -16,7 +15,6 @@ export class Goerli extends EthereumBaseChain {
             USDC: "USDC_Goerli" as const,
             USDT: "USDT_Goerli" as const,
 
-            
             ETH: "gETH" as const,
             ETH_Goerli: "gETH" as const,
             REN_Goerli: "REN_Goerli" as const,

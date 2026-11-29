@@ -27,10 +27,8 @@ const DigiByteMainnet: BitcoinNetworkConfig = {
     p2shPrefix: new Uint8Array([0x3f]),
     providers: [
         new Blockbook("https://digiexplorer.info/api"),
-        new Blockbook("https://insight.digibyte.host/api"), 
+        new Blockbook("https://insight.digibyte.host/api"),
     ],
-    
-    
 };
 
 const DigiByteTestnet: BitcoinNetworkConfig = {
@@ -51,8 +49,6 @@ const DigiByteTestnet: BitcoinNetworkConfig = {
     providers: [
         new Blockbook("https://testnetexplorer.digibyteservers.io/api"),
     ],
-    
-    
 };
 
 export class DigiByte extends BitcoinBaseChain {

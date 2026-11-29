@@ -12,18 +12,18 @@ export enum BlockchainNetwork {
 }
 
 interface BlockchainTransaction {
-    txid: string; 
-    size: number; 
-    version: number; 
-    locktime: number; 
-    fee: number; 
+    txid: string;
+    size: number;
+    version: number;
+    locktime: number;
+    fee: number;
     inputs: [
         {
-            coinbase: boolean; 
-            txid: string; 
-            output: number; 
-            sigscript: string; 
-            sequence: number; 
+            coinbase: boolean;
+            txid: string;
+            output: number;
+            sigscript: string;
+            sequence: number;
             pkscript: null;
             value: null;
             address: null;
@@ -32,29 +32,29 @@ interface BlockchainTransaction {
     ];
     outputs: [
         {
-            address: string; 
-            pkscript: string; 
-            value: number; 
-            spent: boolean; 
+            address: string;
+            pkscript: string;
+            value: number;
+            spent: boolean;
             spender: null;
         },
         {
             address: null;
-            pkscript: string; 
-            value: number; 
-            spent: boolean; 
+            pkscript: string;
+            value: number;
+            spent: boolean;
             spender: null;
         },
     ];
     block: {
-        height?: number; 
-        position?: number; 
+        height?: number;
+        position?: number;
         mempool?: number;
     };
-    deleted: boolean; 
-    time: number; 
-    rbf: boolean; 
-    weight: number; 
+    deleted: boolean;
+    time: number;
+    rbf: boolean;
+    weight: number;
 }
 
 export class Blockchain implements BitcoinAPI {
@@ -116,7 +116,6 @@ export class Blockchain implements BitcoinAPI {
                 const output = tx.outputs[i];
                 if (
                     output.address === address &&
-                    
                     (!onlyUnspent || output.spent === false)
                 ) {
                     received.push({
@@ -131,14 +130,7 @@ export class Blockchain implements BitcoinAPI {
             }
         }
 
-        return (
-            received
-                
-                
-                
-                
-                .sort(sortUTXOs)
-        );
+        return received.sort(sortUTXOs);
     };
 
     public broadcastTransaction = async (txHex: string): Promise<string> => {
@@ -152,7 +144,7 @@ export class Blockchain implements BitcoinAPI {
         const response = await utils.POST<string | { error: string }>(
             url,
             qs.stringify({ tx: txHex }),
-            
+
             {
                 headers: {
                     "content-type": "application/x-www-form-urlencoded",
@@ -163,7 +155,6 @@ export class Blockchain implements BitcoinAPI {
             throw new Error(response.error);
         }
 
-        
         return String(response);
     };
 }

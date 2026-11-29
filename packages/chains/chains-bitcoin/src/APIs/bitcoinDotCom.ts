@@ -124,55 +124,55 @@ interface BlockchairError {
 }
 
 type FetchUTXOSResponse = Array<{
-    address: string; 
-    txid: string; 
-    vout: number; 
-    scriptPubKey: string; 
-    amount: number; 
-    satoshis: number; 
-    height: number; 
-    confirmations: number; 
+    address: string;
+    txid: string;
+    vout: number;
+    scriptPubKey: string;
+    amount: number;
+    satoshis: number;
+    height: number;
+    confirmations: number;
 }>;
 
 type FetchTXResponse = {
-    txid: string; 
-    version: number; 
-    locktime: number; 
+    txid: string;
+    version: number;
+    locktime: number;
     vin: Array<{
-        txid: string; 
-        vout: number; 
-        sequence: number; 
-        n: number; 
+        txid: string;
+        vout: number;
+        sequence: number;
+        n: number;
         scriptSig: {
-            hex: string; 
-            asm: string; 
+            hex: string;
+            asm: string;
         };
-        addr: string; 
-        valueSat: number; 
-        value: number; 
-        doubleSpentTxID: null; 
+        addr: string;
+        valueSat: number;
+        value: number;
+        doubleSpentTxID: null;
     }>;
     vout: Array<{
-        value: string; 
-        n: number; 
+        value: string;
+        n: number;
         scriptPubKey: {
-            hex: string; 
-            asm: string; 
-            addresses: number; 
-            type: string; 
+            hex: string;
+            asm: string;
+            addresses: number;
+            type: string;
         };
-        spentTxId: string; 
-        spentIndex: number; 
-        spentHeight: number; 
+        spentTxId: string;
+        spentIndex: number;
+        spentHeight: number;
     }>;
-    blockhash: string; 
-    blockheight: number; 
-    confirmations: number; 
-    time: number; 
-    blocktime: number; 
-    firstSeenTime: number; 
-    valueOut: number; 
-    size: number; 
-    valueIn: number; 
-    fees: number; 
+    blockhash: string;
+    blockheight: number;
+    confirmations: number;
+    time: number;
+    blocktime: number;
+    firstSeenTime: number;
+    valueOut: number;
+    size: number;
+    valueIn: number;
+    fees: number;
 };

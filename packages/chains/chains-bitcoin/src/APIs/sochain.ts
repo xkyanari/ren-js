@@ -93,7 +93,7 @@ export class SoChain implements BitcoinAPI {
             response.data.txs.map((utxo) => ({
                 txid: utxo.txid,
                 amount: utxo.value.toString(),
-                
+
                 txindex: utxo.output_no.toString(),
                 height:
                     utxo.confirmations && utxo.confirmations > 0
@@ -109,7 +109,7 @@ export class SoChain implements BitcoinAPI {
             status: "success";
             data: {
                 network: string;
-                txid: string; 
+                txid: string;
             };
         }>(`https://sochain.com/api/v2/send_tx/${this.network}`, {
             tx_hex: txHex,
@@ -119,39 +119,39 @@ export class SoChain implements BitcoinAPI {
 }
 
 export interface SoChainUTXO {
-    txid: string; 
-    value: number; 
+    txid: string;
+    value: number;
     script_asm: string;
-    script_hex: string; 
+    script_hex: string;
     output_no: number;
     confirmations: number;
     time: number;
 }
 
 export interface SoChainTX {
-    network: string; 
-    txid: string; 
+    network: string;
+    txid: string;
     blockhash: string | null;
-    confirmations: number; 
-    time: number; 
+    confirmations: number;
+    time: number;
     inputs: Array<{
-        input_no: number; 
-        value: string; 
-        address: string; 
+        input_no: number;
+        value: string;
+        address: string;
         type: "pubkeyhash";
-        script: string; 
+        script: string;
         witness: null;
         from_output: {
-            txid: string; 
-            output_no: number; 
+            txid: string;
+            output_no: number;
         };
     }>;
     outputs: Array<{
         output_no: 0;
-        value: string; 
-        address: string; 
+        value: string;
+        address: string;
         type: "pubkeyhash";
-        script: string; 
+        script: string;
     }>;
     tx_hex: string;
     size: number;

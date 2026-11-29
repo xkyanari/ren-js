@@ -3,11 +3,7 @@ import BigNumber from "bignumber.js";
 import { utils } from "./internal";
 import { pack, TypedPackValue } from "./libraries/pack";
 
-
-
-
 export const generatePHash = utils.keccak256;
-
 
 export const generateSHash = (selector: string): Uint8Array => {
     utils.assertType<string>("string", { selector });
@@ -18,7 +14,6 @@ export const generateSHash = (selector: string): Uint8Array => {
     );
     return utils.keccak256(toSelector);
 };
-
 
 export const generateGHash = (
     pHash: Uint8Array,
@@ -31,7 +26,6 @@ export const generateGHash = (
     return utils.keccak256(pHash, sHash, to, nonce);
 };
 
-
 export const generateNHash = (
     nonce: Uint8Array,
     txid: Uint8Array,
@@ -42,7 +36,6 @@ export const generateNHash = (
 
     return utils.keccak256(nonce, txid, utils.toNBytes(txindex, 4));
 };
-
 
 export const generateSighash = (
     pHash: Uint8Array,
@@ -82,7 +75,6 @@ export const generateSighash = (
 
     return utils.keccak256(encoded);
 };
-
 
 export const generateTransactionHash = (
     version: string,

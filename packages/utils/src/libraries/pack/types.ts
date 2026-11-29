@@ -1,5 +1,3 @@
-
-
 import BigNumber from "bignumber.js";
 
 export enum PackPrimitive {
@@ -37,8 +35,6 @@ export type PackTypeDefinition =
     | PackStructType
     | PackListType
     | PackNilType;
-
-
 
 export type MarshalledPackArray<T> = T[];
 export type MarshalledPackStruct<T extends object> = T;

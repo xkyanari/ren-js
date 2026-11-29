@@ -56,9 +56,7 @@ const configMap: EthereumBaseChain["configMap"] = {
     },
 };
 
-
 export class Avalanche extends EthereumBaseChain {
-    
     public static chain = "Avalanche" as const;
     public static configMap = configMap;
     public static assets = {

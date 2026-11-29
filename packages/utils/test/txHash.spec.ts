@@ -27,11 +27,6 @@ describe("txHash", () => {
             },
         };
 
-        
-        
-
-        
-
         expect(
             Ox(generateTransactionHash("0", "BTC/fromEthereum", packValue)),
         ).to.equal(expected);

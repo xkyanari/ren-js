@@ -1,5 +1,4 @@
 export const hasOwnProperty = <T>(
-    
     object: any,
     property: keyof T,
 ): object is T => Object.prototype.hasOwnProperty.call(object, property);
@@ -8,7 +7,6 @@ export const invalidError = (errorMessage: string): boolean =>
     errorMessage === "" ||
     errorMessage === "null" ||
     errorMessage === "undefined";
-
 
 export const extractError = (error: unknown): string => {
     if (error && typeof error === "object") {
@@ -57,8 +55,6 @@ export const extractError = (error: unknown): string => {
             return String(error);
         }
         return JSON.stringify(error);
-    } catch (innerError) {
-        
-    }
+    } catch (innerError) {}
     return String(error);
 };

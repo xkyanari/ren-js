@@ -1,6 +1,3 @@
-
-
-
 import {
     BaseContract,
     BigNumber,

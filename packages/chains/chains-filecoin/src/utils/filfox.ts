@@ -11,7 +11,7 @@ export class Filfox {
 
     public fetchDeposits = async (
         address: string,
-        
+
         page = 0,
         size = 100,
     ): Promise<{ deposits: FilTransaction[]; totalCount: number }> => {
@@ -54,19 +54,14 @@ export class Filfox {
                 .map(
                     (message): FilTransaction => ({
                         cid: message.cid,
-                        
+
                         amount: message.value,
                         params: message.params,
                         confirmations: height - message.height,
                         nonce: message.nonce,
                     }),
                 ),
-            
-            
-            
-            
-            
-            
+
             totalCount,
         };
     };
@@ -86,7 +81,7 @@ export class Filfox {
 
         return {
             cid: message.cid,
-            
+
             amount: message.value,
             params: message.params,
             confirmations: message.confirmations,
@@ -130,7 +125,7 @@ interface FilscanMessage {
     decodedParams: "6f5a35513344574163497644656a6333317a52545750636b764d59753839616f6d504a72515659394a5a67";
     decodedReturnValue: "";
     size: 121;
-    error: string; 
+    error: string;
     baseFee: "4992497173";
     fee: {
         baseFeeBurn: "2741220437784764";
@@ -170,17 +165,17 @@ interface FilscanMessage {
 }
 
 interface FilscanAddressMessages extends FilscanSuccess {
-    totalCount: number; 
+    totalCount: number;
     messages: Array<{
-        cid: string; 
-        height: number; 
-        timestamp: number; 
-        from: string; 
-        to: string; 
-        nonce: number; 
-        value: string; 
-        method: string; 
-        params: string; 
+        cid: string;
+        height: number;
+        timestamp: number;
+        from: string;
+        to: string;
+        nonce: number;
+        value: string;
+        method: string;
+        params: string;
         receipt: {
             exitCode: 0;
             return: "";
@@ -190,27 +185,27 @@ interface FilscanAddressMessages extends FilscanSuccess {
 }
 
 interface FilscanError {
-    statusCode: number; 
-    message: string; 
-    error: string; 
+    statusCode: number;
+    message: string;
+    error: string;
 }
 
 type FilscanHeight = Array<{
-    height: number; 
-    timestamp: number; 
-    messageCount: number; 
+    height: number;
+    timestamp: number;
+    messageCount: number;
     blocks: [
         {
-            cid: string; 
-            miner: string; 
+            cid: string;
+            miner: string;
             minerTag: {
-                name: string; 
-                signed: boolean; 
+                name: string;
+                signed: boolean;
             };
-            messageCount: number; 
-            winCount: number; 
-            reward: string; 
-            penalty: string; 
+            messageCount: number;
+            winCount: number;
+            reward: string;
+            penalty: string;
         },
     ];
 }>;

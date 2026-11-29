@@ -3,7 +3,6 @@ import BigNumber from "bignumber.js";
 import { utils } from "./internal";
 import { ChainTransaction } from "./types/chain";
 
-
 export const decodeRenVMSelector = (
     selector: string,
     assetChain: string,
@@ -13,9 +12,6 @@ export const decodeRenVMSelector = (
     to: string;
 } => {
     const regex =
-        
-        
-        
         /^([a-zA-Z_]+)\/(?:(?:(?:from([a-zA-Z]+?(?=_to)))\_(?:to([a-zA-Z]+))?)|(?:from([a-zA-Z]+))|(?:to([a-zA-Z]+)))$/;
     const match = regex.exec(selector);
     if (!match) {
@@ -34,11 +30,9 @@ export const EMPTY_SIGNATURE =
 export const isEmptySignature = (sig: Uint8Array): boolean =>
     utils.toURLBase64(sig) === EMPTY_SIGNATURE;
 
-
 export const normalizeSignature = (signature: Uint8Array): Uint8Array => {
     utils.assertType<Uint8Array>("Uint8Array", { signature });
 
-    
     if (isEmptySignature(signature)) {
         return signature;
     }
@@ -49,28 +43,21 @@ export const normalizeSignature = (signature: Uint8Array): Uint8Array => {
 
     let sBN = new BigNumber(utils.Ox(s), 16);
 
-    
     v = ((v || 0) % 27) + 27;
 
-    
     const secp256k1n = new BigNumber(
         "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141",
         16,
     );
 
-    
-    
-    
     if (sBN.gt(secp256k1n.div(2))) {
-        
         sBN = secp256k1n.minus(sBN);
-        
+
         v = v === 27 ? 28 : 27;
     }
 
     return utils.concat([r, utils.toNBytes(sBN, 32), new Uint8Array([v])]);
 };
-
 
 export const populateChainTransaction = ({
     partialTx,

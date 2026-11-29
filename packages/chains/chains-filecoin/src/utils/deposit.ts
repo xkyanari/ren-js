@@ -6,8 +6,8 @@ export enum FilNetwork {
 export interface FilTransaction {
     cid: string;
 
-    amount: string; 
-    params: string; 
+    amount: string;
+    params: string;
     confirmations: number;
     nonce: number;
 

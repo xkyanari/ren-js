@@ -1,5 +1,3 @@
-
-
 import {
     InputChainTransaction,
     InputType,
@@ -54,7 +52,7 @@ describe("Solana", () => {
                 provider: new Connection(renTestnet.endpoint),
                 signer: signerFromPrivateKey(testPK),
             });
-            
+
             const res = await solana.isMintAsset("BTC");
             expect(res).to.equal(true);
         });
@@ -84,7 +82,6 @@ describe("Solana", () => {
                 "BTC",
                 solana.BurnNonce(1),
                 () => {
-                    
                     return {} as any;
                 },
                 1,
@@ -96,41 +93,5 @@ describe("Solana", () => {
             );
             expect(tx.amount.toString()).to.equal("20000");
         });
-
-        
-        
-        
-        
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
     });
 });

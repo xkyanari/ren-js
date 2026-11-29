@@ -1,5 +1,3 @@
-
-
 import { join } from "path";
 
 import chai from "chai";

@@ -42,7 +42,6 @@ import { Wallet } from "./wallet";
 const ETHEREUM_ADDRESS_BYTES = 20;
 const SIGNATURE_OFFSETS_SERIALIZED_SIZE = 11;
 
-
 export const createInstructionWithEthAddress2 = (
     params: CreateSecp256k1InstructionWithEthAddressParams,
 ): TransactionInstruction => {
@@ -97,12 +96,10 @@ export const createInstructionWithEthAddress2 = (
     });
 };
 
-
 export const finalizeTransaction = async (
     provider: Connection,
     signature: TransactionSignature,
 ): Promise<void> => {
-    
     await Promise.race([
         provider.confirmTransaction(signature, "finalized"),
         20 * utils.sleep.SECONDS,
@@ -143,7 +140,6 @@ export const constructRenVMMsg = (
     }
 };
 
-
 export const signerFromMnemonic = (
     mnemonic: string,
     derivationPath = "m/44'/501'/0'/0'",
@@ -158,7 +154,6 @@ export const signerFromMnemonic = (
     const keypair: Keypair = Keypair.fromSeed(derivedSeed);
     return signerFromPrivateKey(keypair);
 };
-
 
 const isKeypair = (key: any): key is Keypair => {
     return key && (key as Keypair).publicKey && (key as Keypair).secretKey;
@@ -179,7 +174,7 @@ export const signerFromPrivateKey = (
 
     return {
         publicKey: keypair.publicKey,
-        
+
         signTransaction: async (x: Transaction): Promise<Transaction> => {
             const sig = tweetnacl.sign.detached(
                 x.serializeMessage(),
@@ -195,7 +190,6 @@ export const getGatewayRegistryState = async (
     provider: Connection,
     gatewayRegistry: string,
 ): Promise<GatewayRegistryState> => {
-    
     const gatewayRegistryPublicKey = new PublicKey(gatewayRegistry);
     const stateKey = await PublicKey.findProgramAddress(
         [utils.fromUTF8String(GatewayRegistryStateKey)],
@@ -208,7 +202,6 @@ export const getGatewayRegistryState = async (
         throw new Error("Failed to load program state");
     }
 
-    
     return GatewayRegistryLayout.decode(gatewayData.data);
 };
 
@@ -242,7 +235,6 @@ export const txHashToChainTransaction = (
     explorerLink,
 });
 
-
 export const getBurnPublicKey = async (
     provider: Connection,
     txHash: string,
@@ -260,7 +252,6 @@ export const getBurnPublicKey = async (
     ];
 };
 
-
 export const getNonceFromBurnId = async (
     provider: Connection,
     mintGateway: PublicKey,
@@ -274,7 +265,6 @@ export const getNonceFromBurnId = async (
         )
     )[0];
 
-    
     const encodedGatewayState = await provider.getAccountInfo(
         mintGatewayStateAddress,
     );
@@ -283,7 +273,6 @@ export const getNonceFromBurnId = async (
     }
     const gatewayState = GatewayLayout.decode(encodedGatewayState.data);
 
-    
     const maximum = new BigNumber(gatewayState.burn_count.toString())
         .plus(1)
         .toNumber();
@@ -299,7 +288,6 @@ export const getNonceFromBurnId = async (
     }
     throw new Error(`Burn with ID ${burnId.toBase58()} not found.`);
 };
-
 
 export const getBurnFromNonce = async (
     provider: Connection,
@@ -346,10 +334,8 @@ export const getBurnFromNonce = async (
         txHash = transactions.length > 0 ? transactions[0].signature : "";
     }
 
-    
     const burnAmount = utils.fromBytes(burnData.amount_section, "be");
 
-    
     const recipientLength = parseInt(burnData.recipient_len.toString());
 
     const truncatedRecipient = burnData.recipient.slice(0, recipientLength);
@@ -365,12 +351,11 @@ export const getBurnFromNonce = async (
         : "";
 
     return {
-        
         chain: chain,
         txid,
         txindex: "0",
         txHash,
-        
+
         asset,
         amount: burnAmount.toFixed(),
         nonce: utils.toURLBase64(
@@ -380,10 +365,9 @@ export const getBurnFromNonce = async (
 
         explorerLink:
             (transactionExplorerLink && transactionExplorerLink({ txHash })) ||
-            "", 
+            "",
     };
 };
-
 
 export const getBurnFromTxid = async (
     provider: Connection,
@@ -412,11 +396,9 @@ export const getBurnFromTxid = async (
     );
 };
 
-
 export const txHashToBytes = (txHash: string): Uint8Array => {
     return base58.decode(txHash);
 };
-
 
 export const txHashFromBytes = (bytes: Uint8Array): string => {
     return base58.encode(bytes);

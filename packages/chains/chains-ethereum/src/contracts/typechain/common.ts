@@ -1,6 +1,3 @@
-
-
-
 import type { Listener } from "@ethersproject/providers";
 import type { Event, EventFilter } from "ethers";
 

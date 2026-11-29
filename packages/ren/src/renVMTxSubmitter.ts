@@ -180,7 +180,6 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                 response?: RenVMTransactionWithStatus<Transaction>;
             }
         > => {
-            
             const retries = 4;
             let errorInner;
             for (let i = 0; i < retries; i++) {
@@ -193,9 +192,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                 try {
                     await this.provider.queryTx(this.tx.hash, 1);
                     break;
-                } catch (error: unknown) {
-                    
-                }
+                } catch (error: unknown) {}
                 if (i === retries - 1) {
                     throw errorInner;
                 }
@@ -209,13 +206,6 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
             } else {
                 return this.progress;
             }
-
-            
-            
-            
-            
-            
-            
         })()
             .then(promiEvent.resolve)
             .catch(promiEvent.reject);
@@ -279,9 +269,7 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                                 status: ChainTransactionStatus.Confirming,
                                 confirmations: 0,
                             });
-                        } catch (error: unknown) {
-                            
-                        }
+                        } catch (error: unknown) {}
                     }
                 } catch (error: unknown) {
                     if (
@@ -290,10 +278,8 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
                             String((error || {}).message),
                         )
                     ) {
-                        
                     } else {
                         console.error(error);
-                        
                     }
                 }
                 await utils.sleep(
@@ -311,7 +297,6 @@ export class RenVMTxSubmitter<Transaction extends RenVMTransaction>
         return promiEvent;
     };
 
-    
     private _handleDoneTransaction = async (
         tx: RenVMTransactionWithStatus<Transaction>,
     ) => {

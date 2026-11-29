@@ -3,9 +3,7 @@ import Axios, { AxiosRequestConfig } from "axios";
 import { extractError } from "./extractError";
 import { sleep } from "./sleep";
 
-
 export const DEFAULT_TIMEOUT = 30 * sleep.SECONDS;
-
 
 export const GET = async <T = unknown, D = any>(
     url: string,
@@ -22,7 +20,6 @@ export const GET = async <T = unknown, D = any>(
         throw new Error(extractError(error));
     }
 };
-
 
 export const POST = async <T = unknown, D = any>(
     url: string,

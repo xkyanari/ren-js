@@ -1,5 +1,3 @@
-
-
 import { join } from "path";
 
 import FilecoinClient from "@glif/filecoin-rpc-client";
@@ -71,31 +69,8 @@ describe("Filecoin", () => {
                 ),
             ),
         ).to.equal("0x01e5859a55c3a36bbbe49770738b3c29f41f1f26c3");
-
-        
-        
-        
-
-        
-        
-        
-
-        
-
-        
-        
-        
-
-        
-        
-        
-
-        
-        
-        
     });
 });
-
 
 describe.skip("Filecoin", () => {
     it("lotus", async () => {

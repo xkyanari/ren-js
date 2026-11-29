@@ -20,23 +20,17 @@ export { GatewayTransaction } from "./gatewayTransaction";
 export { GatewayFees } from "./utils/fees";
 export { RenVMTxSubmitter } from "./renVMTxSubmitter";
 
-
 export class RenJS {
-    
     public static Networks = RenNetwork;
 
-    
     public static defaultTransactionHandler = defaultTransactionHandler;
 
-    
     public readonly chains: { [chain: string]: Chain } = {};
 
-    
     public readonly provider: RenVMProvider;
 
     private readonly _config: RenJSConfig;
 
-    
     public constructor(
         providerOrNetwork:
             | RenNetwork
@@ -53,7 +47,6 @@ export class RenJS {
                 : providerOrNetwork;
     }
 
-    
     public withChains = <T extends Chain[]>(...chains: T): this => {
         for (const chain of chains) {
             this.chains[chain.chain] = chain;
@@ -62,7 +55,6 @@ export class RenJS {
     };
     public withChain = this.withChains;
 
-    
     public getChain = <T extends Chain>(name: string): T => {
         assertType<string>("string", { name });
         if (!this.chains[name]) {
@@ -76,16 +68,15 @@ export class RenJS {
         return this.chains[name] as T;
     };
 
-    
     public getFees = async ({
         asset,
         from,
         to,
     }: {
         asset: string;
-        
+
         from: string | { chain: string; txConfig?: any };
-        
+
         to: string | { chain: string; txConfig?: any };
     }): Promise<GatewayFees> => {
         const fromChain = this.getChain(
@@ -101,15 +92,11 @@ export class RenJS {
         );
     };
 
-    
     public readonly selectShard = async (asset: string): Promise<RenVMShard> =>
         this.provider.selectShard(asset);
 
-    
     public readonly gateway = async <
-        
         FromPayload extends { chain: string; txConfig?: any } = any,
-        
         ToPayload extends { chain: string; txConfig?: any } = any,
     >(
         params: GatewayParams<FromPayload, ToPayload>,
@@ -119,7 +106,7 @@ export class RenJS {
             this.provider,
             this.getChain(params.from.chain),
             this.getChain(params.to.chain),
-            
+
             {
                 ...params,
                 from: { ...params.from },
@@ -132,9 +119,7 @@ export class RenJS {
             },
         ).initialize();
 
-    
     public readonly gatewayTransaction = async <
-        
         ToPayload extends { chain: string; txConfig?: any } = {
             chain: string;
         },
@@ -146,7 +131,7 @@ export class RenJS {
             this.provider,
             this.getChain(params.fromTx.chain),
             this.getChain(params.to.chain),
-            
+
             {
                 ...params,
                 fromTx: { ...params.fromTx },

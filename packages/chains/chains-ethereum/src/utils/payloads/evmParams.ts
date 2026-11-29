@@ -4,12 +4,9 @@ import { PayableOverrides, PopulatedTransaction, Signer } from "ethers";
 import { EVMNetworkConfig } from "../types";
 
 export enum EVMParam {
-    
-
     EVM_INPUT_TYPE = "__EVM_INPUT_TYPE__",
     EVM_OUTPUT_TYPE = "__EVM_OUTPUT_TYPE__",
-    
-    
+
     EVM_TRANSACTION_TYPE = "__EVM_TRANSACTION_TYPE__",
 
     EVM_TOKEN_ADDRESS = "__EVM_TOKEN_ADDRESS__",
@@ -23,7 +20,6 @@ export enum EVMParam {
     EVM_ASSET = "__EVM_ASSET__",
     EVM_CHAIN = "__EVM_CHAIN__",
 
-    
     EVM_AMOUNT = "__EVM_AMOUNT__",
     EVM_NHASH = "__EVM_NHASH__",
     EVM_PHASH = "__EVM_PHASH__",
@@ -32,7 +28,6 @@ export enum EVMParam {
     EVM_SIGNATURE_S = "__EVM_SIGNATURE_S__",
     EVM_SIGNATURE_V = "__EVM_SIGNATURE_V__",
 
-    
     EVM_TO_CHAIN = "__EVM_TO_CHAIN__",
     EVM_TO_ADDRESS = "__EVM_TO_ADDRESS__",
     EVM_TO_ADDRESS_BYTES = "__EVM_TO_ADDRESS_BYTES__",
@@ -40,7 +35,6 @@ export enum EVMParam {
 }
 
 export type EVMParamValues = {
-    
     [EVMParam.EVM_INPUT_TYPE]: "lock" | "burn";
     [EVMParam.EVM_OUTPUT_TYPE]: "mint" | "release";
     [EVMParam.EVM_TRANSACTION_TYPE]:
@@ -58,8 +52,7 @@ export type EVMParamValues = {
     [EVMParam.EVM_ASSET]: string;
     [EVMParam.EVM_CHAIN]?: string;
 
-    
-    [EVMParam.EVM_AMOUNT]?: string; 
+    [EVMParam.EVM_AMOUNT]?: string;
     [EVMParam.EVM_NHASH]?: Uint8Array;
     [EVMParam.EVM_PHASH]?: Uint8Array;
     [EVMParam.EVM_SIGNATURE]?: Uint8Array;
@@ -67,32 +60,27 @@ export type EVMParamValues = {
     [EVMParam.EVM_SIGNATURE_S]?: Uint8Array;
     [EVMParam.EVM_SIGNATURE_V]?: number;
 
-    
     [EVMParam.EVM_TO_CHAIN]?: string;
     [EVMParam.EVM_TO_ADDRESS]?: string;
     [EVMParam.EVM_TO_ADDRESS_BYTES]?: Uint8Array;
     [EVMParam.EVM_TO_PAYLOAD]?: Uint8Array;
-    
+
     [EVMParam.EVM_GATEWAY_IS_DEPOSIT_ASSET]?: boolean;
     [EVMParam.EVM_GATEWAY_DEPOSIT_ADDRESS]?: string;
 };
 
-
 const isEVMParam = (value: any): value is EVMParam =>
     Object.values(EVMParam).indexOf(value) >= 0;
 
-
-
 export interface EVMPayloadInterface<Name extends string = string, T = any> {
-    
     chain: string;
-    
+
     txConfig?: PayableOverrides;
-    
+
     type: Name;
-    
+
     params: T;
-    
+
     setup?: {
         [name: string]: EVMPayloadInterface;
     };
@@ -100,7 +88,6 @@ export interface EVMPayloadInterface<Name extends string = string, T = any> {
     payloadConfig?: {
         detectPreviousDeposits?: boolean;
 
-        
         preserveAddressFormat?: boolean;
     };
 }
@@ -141,7 +128,6 @@ export interface PayloadHandler<
         payload: P;
         evmParams: EVMParamValues;
         overrides: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };
@@ -152,7 +138,6 @@ export interface PayloadHandler<
 export const replaceRenParam = async (
     value: unknown,
     evmParams: EVMParamValues,
-    
 ): Promise<any> => {
     let valueOrParam = isEVMParam(value) ? evmParams[value] : value;
     if (typeof valueOrParam === "function") {

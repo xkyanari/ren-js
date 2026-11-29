@@ -27,36 +27,22 @@ export * from "./ren_submitGateway";
 export * from "./ren_submitTx";
 
 export enum RPCMethod {
-    
-    
     SubmitGateway = "ren_submitGateway",
 
-    
-    
     SubmitTx = "ren_submitTx",
 
-    
-    
     QueryTx = "ren_queryTx",
 
-    
-    
     QueryTxs = "ren_queryTxs",
 
-    
     QueryBlock = "ren_queryBlock",
 
-    
     QueryBlocks = "ren_queryBlocks",
 
-    
     QueryConfig = "ren_queryConfig",
 
-    
     QueryBlockState = "ren_queryBlockState",
 }
-
-
 
 export type RPCParams = {
     [RPCMethod.SubmitTx]: ParamsSubmitTx;
@@ -79,8 +65,6 @@ export type RPCResponses = {
     [RPCMethod.QueryConfig]: ResponseQueryConfig;
     [RPCMethod.QueryBlockState]: ResponseQueryBlockState;
 };
-
-
 
 (): RPCParams[RPCMethod] | void => {};
 (): RPCResponses[RPCMethod] | void => {};

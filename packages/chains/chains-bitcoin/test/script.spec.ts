@@ -1,6 +1,5 @@
 import { describe, it } from "mocha";
 
-
 import { RenNetwork, utils } from "@renproject/utils";
 
 import { Bitcoin, BitcoinCash, Dogecoin, Zcash } from "../src";

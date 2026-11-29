@@ -29,11 +29,9 @@ const ZcashMainnet: BitcoinNetworkConfig = {
         new Blockbook("https://zecblockexplorer.com/api/"),
         new Blockchair(BlockchairNetwork.ZCASH),
         { api: new SoChain(SoChainNetwork.ZEC), priority: 15 },
-        { api: new Insight("https://explorer.z.cash/api/"), priority: 20 }, 
-        { api: new Insight("https://zechain.net/api/v1/"), priority: 20 }, 
+        { api: new Insight("https://explorer.z.cash/api/"), priority: 20 },
+        { api: new Insight("https://zechain.net/api/v1/"), priority: 20 },
     ],
-    
-    
 };
 
 const ZcashTestnet: BitcoinNetworkConfig = {
@@ -54,8 +52,6 @@ const ZcashTestnet: BitcoinNetworkConfig = {
         new Insight("https://explorer.testnet.z.cash/api/"),
         { api: new SoChain(SoChainNetwork.ZECTEST), priority: 15 },
     ],
-    
-    
 };
 
 export class Zcash extends BitcoinBaseChain {

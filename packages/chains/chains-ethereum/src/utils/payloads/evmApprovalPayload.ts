@@ -127,7 +127,6 @@ export const approvalPayloadHandler: PayloadHandler<EVMApprovalPayload> = {
         payload: EVMApprovalPayload;
         evmParams: EVMParamValues;
         overrides: {
-            
             overrides?: { [key: string]: any };
             txConfig?: PayableOverrides;
         };

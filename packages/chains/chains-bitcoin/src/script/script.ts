@@ -39,13 +39,10 @@ export class Script {
     };
 
     public toAddress = (prefix: Uint8Array | Uint8Array): Uint8Array => {
-        
         const hash = hash160(this.bytes());
 
-        
         const hashWithPrefix = utils.concat([prefix, hash]);
 
-        
         const hashWithChecksum = utils.concat([
             hashWithPrefix,
             checksum(hashWithPrefix),

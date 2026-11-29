@@ -1,4 +1,3 @@
-
 import { utils } from "@renproject/utils";
 import BigNumber from "bignumber.js";
 
@@ -22,15 +21,7 @@ export class Insight implements BitcoinAPI {
         confirmations: number = 0,
     ): Promise<UTXO[]> => {
         const url = `${this.url}/addr/${address}/utxo`;
-        const response = await utils.GET<FetchUTXOResult>(
-            url,
-            
-            
-            
-            
-            
-            
-        );
+        const response = await utils.GET<FetchUTXOResult>(url);
 
         const data: FetchUTXOResult =
             typeof response === "string" ? JSON.parse(response) : response;
@@ -61,9 +52,7 @@ export class Insight implements BitcoinAPI {
                                       .toFixed()
                                 : null,
                     }))
-                    
-                    
-                    
+
                     .map((utxo) =>
                         utils.isDefined(utxo.amount)
                             ? (utxo as UTXO)
@@ -75,15 +64,7 @@ export class Insight implements BitcoinAPI {
 
     public fetchTXs = async (address: string): Promise<UTXO[]> => {
         const url = `${this.url}/txs/?address=${address}`;
-        const response = await utils.GET<FetchTXsResult>(
-            url,
-            
-            
-            
-            
-            
-            
-        );
+        const response = await utils.GET<FetchTXsResult>(url);
 
         const data: FetchTXsResult =
             typeof response === "string" ? JSON.parse(response) : response;
@@ -159,43 +140,43 @@ export interface Vin {
 }
 
 export interface ScriptPubKey {
-    hex: string; 
-    asm: string; 
-    addresses: string[]; 
-    type: string; 
+    hex: string;
+    asm: string;
+    addresses: string[];
+    type: string;
 }
 
 export interface Vout {
-    value: string; 
-    n: number; 
+    value: string;
+    n: number;
     scriptPubKey: ScriptPubKey;
-    spentTxId: string; 
-    spentIndex: number; 
-    spentHeight: number; 
+    spentTxId: string;
+    spentIndex: number;
+    spentHeight: number;
 }
 
 export interface TxResponse {
-    txid: string; 
-    version: number; 
-    locktime: number; 
+    txid: string;
+    version: number;
+    locktime: number;
     vin: Vin[];
     vout: Vout[];
-    vjoinsplit: unknown[]; 
-    blockhash: string; 
-    blockheight: number; 
-    confirmations: number; 
-    time: number; 
-    blocktime: number; 
-    valueOut: number; 
-    size: number; 
-    valueIn: number; 
-    fees: number; 
-    fOverwintered: boolean; 
-    nVersionGroupId: number; 
-    nExpiryHeight: number; 
-    valueBalance: number; 
-    spendDescs: unknown[]; 
-    outputDescs: unknown[]; 
+    vjoinsplit: unknown[];
+    blockhash: string;
+    blockheight: number;
+    confirmations: number;
+    time: number;
+    blocktime: number;
+    valueOut: number;
+    size: number;
+    valueIn: number;
+    fees: number;
+    fOverwintered: boolean;
+    nVersionGroupId: number;
+    nExpiryHeight: number;
+    valueBalance: number;
+    spendDescs: unknown[];
+    outputDescs: unknown[];
 }
 
 export interface FetchTXsResult {

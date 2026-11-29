@@ -6,7 +6,6 @@ import {
 } from "@renproject/utils";
 import BigNumber from "bignumber.js";
 
-
 export interface ParamsQueryBlockState {
     contract: string;
 }

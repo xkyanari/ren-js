@@ -1,4 +1,3 @@
-
 import { RenNetwork } from "@renproject/utils";
 import { expect } from "chai";
 import { describe, it } from "mocha";
@@ -29,7 +28,6 @@ const testcases = [
         chain: DigiByte,
         addresses: {
             [RenNetwork.Mainnet]: [
-                
                 "dgb1q2whv60pvftk0h3kh286fatj005d4rfy9ehh7lt",
                 "DJifYjYjshDhA5aW82DveWFqVBiqwLCoLe",
                 "SiVWh3aZo9NYgrtqsPa7er2AezQAD8XswJ",
@@ -79,8 +77,6 @@ describe("Address validation", () => {
                         `Expected ${String(address)} to be valid.`,
                     );
 
-                    
-                    
                     expect(
                         chain.addressToBytes(
                             chain.addressFromBytes(

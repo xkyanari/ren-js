@@ -9,9 +9,7 @@ const generatePayload = (method: string, params?: unknown) => ({
 });
 
 export interface Provider<
-    
     Requests extends { [event: string]: any } = {},
-    
     Responses extends { [event: string]: any } = {},
 > {
     sendMessage<Method extends keyof Requests & string>(
@@ -22,18 +20,14 @@ export interface Provider<
     ): SyncOrPromise<Responses[Method]>;
 }
 
-
 export class JsonRpcProvider<
-    
     Requests extends { [event: string]: any } = {},
-    
     Responses extends { [event: string]: any } = {},
 > implements Provider<Requests, Responses>
 {
     public readonly endpointOrProvider: Provider<Requests, Responses> | string;
     public readonly logger: Logger;
 
-    
     public constructor(
         endpointOrProvider: Provider<Requests, Responses> | string,
         logger: Logger = defaultLogger,
@@ -71,9 +65,7 @@ export class JsonRpcProvider<
                     axios.post<JSONRPCResponse<Responses[Method]>>(
                         endpoint,
                         payload,
-                        
-                        
-                        
+
                         { timeout },
                     ),
                 retry,
@@ -100,14 +92,10 @@ export class JsonRpcProvider<
 
             return response.data.result;
         } catch (error: unknown) {
-            
             try {
                 this.logger.debug(endpoint, JSON.stringify(payload));
-            } catch (_errorInner: unknown) {
-                
-            }
+            } catch (_errorInner: unknown) {}
 
-            
             throw new Error(utils.extractError(error));
         }
     };
@@ -138,7 +126,7 @@ export type JSONRPCResponse<T> =
           jsonrpc: string;
           version: string;
           result: undefined;
-          
+
           error: any;
           id: number;
       };

@@ -126,7 +126,7 @@ interface TerraDevTx {
 
 interface MessagesResponse {
     totalCnt: number;
-    page: number; 
+    page: number;
     limit: number;
     txs: TerraDevTx[];
 }
@@ -175,7 +175,7 @@ const extractDepositsFromTx =
             memo: msg.tx.value.memo,
             confirmations: msg.height
                 ? chainHeight - parseInt(msg.height, 10)
-                : msg.height, 
+                : msg.height,
         }));
     };
 
@@ -201,12 +201,7 @@ export class TerraDev implements TerraAPI {
     public fetchDeposits = async (
         address: string,
         memo: string | undefined = undefined,
-        
     ): Promise<TerraTransaction[]> => {
-        
-        
-        
-        
         const url = `${this.apiUrl}/v1/txs?account=${address}&chainId=${this.chainId}`;
         const response = await utils.GET<MessagesResponse>(url);
 
@@ -221,10 +216,6 @@ export class TerraDev implements TerraAPI {
                       message.tx.value.memo === memo,
               );
 
-        
-        
-
-        
         const chainHeight =
             filteredTxs.length > 0 ? (await this.getHeight()).toNumber() : 0;
         return filteredTxs
@@ -245,7 +236,6 @@ export class TerraDev implements TerraAPI {
             return new BigNumber(0);
         }
 
-        
         const chainHeight = await this.getHeight();
 
         return chainHeight.minus(tx.height);

@@ -4,10 +4,7 @@ import { EventEmitterTyped } from "@renproject/utils";
 
 import { GatewayTransaction } from "../gatewayTransaction";
 
-
-
 export class TransactionEmitter<
-        
         ToPayload extends { chain: string; txConfig?: any } = any,
     >
     extends EventEmitter
@@ -30,7 +27,6 @@ export class TransactionEmitter<
             ? (deposit: GatewayTransaction<ToPayload>) => void
             : never,
     ): this => {
-        
         if (event === "transaction") {
             this.getTransactions().map(callback);
         }
@@ -39,7 +35,6 @@ export class TransactionEmitter<
         return this;
     };
 
-    
     public on = <Event extends "transaction">(
         event: Event,
         callback: (

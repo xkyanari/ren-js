@@ -89,7 +89,6 @@ describe("common utils", () => {
             expect(utils.toURLBase64(new Uint8Array([0xfb, 0xff]))).to.equal(
                 "-_8",
             );
-            
         });
     });
 
@@ -140,7 +139,7 @@ describe("common utils", () => {
     context("tryNTimes", () => {
         const mustBeCalledNTimes = (n: number, badError = false) => {
             let i = 0;
-            
+
             return async () => {
                 i += 1;
                 if (i < n) {
@@ -213,19 +212,16 @@ describe("common utils", () => {
                 await utils.tryNTimes(mustBeCalledNTimes(2), 2, timeout),
             ).to.equal(2);
             const t2 = Date.now();
-            
-            
+
             expect(t2 - t1).to.be.greaterThanOrEqual(timeout * 0.99);
         });
     });
 
     context("isDefined", () => {
         it("should correctly check if input is not null or undefined", () => {
-            
             expect(utils.isDefined(null)).to.equal(false);
             expect(utils.isDefined(undefined)).to.equal(false);
 
-            
             expect(utils.isDefined(true)).to.equal(true);
             expect(utils.isDefined(false)).to.equal(true);
             expect(utils.isDefined(0)).to.equal(true);

@@ -42,7 +42,6 @@ export interface FilecoinNetworkConfig {
     explorer: string;
     isTestnet?: boolean;
 
-    
     rpc: {
         apiAddress: string;
         token?: string;
@@ -244,7 +243,6 @@ export class Filecoin
         return `${explorer}/message/${hash}`;
     };
 
-    
     public isLockAsset = (asset: string): boolean => {
         return asset === this.network.nativeAsset.symbol;
     };
@@ -255,7 +253,6 @@ export class Filecoin
         }
     };
 
-    
     public assetDecimals = (asset: string): number => {
         this._assertAssetIsSupported(asset);
         return this.network.nativeAsset.decimals;
@@ -276,8 +273,6 @@ export class Filecoin
             );
         }
 
-        
-        
         if (fromPayload.type === "transaction") {
             const inputTx = fromPayload.params.tx;
             if ((inputTx as InputChainTransaction).amount === undefined) {
@@ -319,9 +314,6 @@ export class Filecoin
                 }
             }
         }
-
-        
-        
 
         let progress = 0;
 
@@ -393,9 +385,7 @@ export class Filecoin
                         await utils.sleep(10 * utils.sleep.SECONDS);
                     }
                     fetched = true;
-                } catch (error: unknown) {
-                    
-                }
+                } catch (error: unknown) {}
             }
 
             if (!fetched) {
@@ -433,7 +423,6 @@ export class Filecoin
         }
     };
 
-    
     public transactionConfidence = async (
         transaction: ChainTransaction,
     ): Promise<BigNumber> => {
@@ -461,20 +450,15 @@ export class Filecoin
         return asset === this.network.nativeAsset.symbol;
     };
 
-    public getBalance = (
-        asset: string,
-        address: string,
-        
-    ): BigNumber => {
+    public getBalance = (asset: string, address: string): BigNumber => {
         this._assertAssetIsSupported(asset);
         if (!this.validateAddress(address)) {
             throw new Error(`Invalid address ${address}.`);
         }
-        
+
         return new BigNumber(0);
     };
 
-    
     public createGatewayAddress = (
         asset: string,
         fromPayload: FilecoinInputPayload,
@@ -490,14 +474,10 @@ export class Filecoin
 
         const ec = new elliptic.ec("secp256k1");
 
-        
         const renVMPublicKey = ec.keyFromPublic(shardPublicKey);
 
-        
         const gHashKey = ec.keyFromPrivate(gHash);
 
-        
-        
         const derivedPublicKey = ec.keyFromPublic(
             renVMPublicKey
                 .getPublic()
@@ -523,7 +503,7 @@ export class Filecoin
         if (bytes.length === 21) {
             bytes = new Uint8Array(bytes.slice(1, 21));
         }
-        
+
         const protocol = 1;
 
         const addressObject = {
@@ -561,7 +541,6 @@ export class Filecoin
         this._assertAssetIsSupported(asset);
         const address = toPayload.params.address;
         if (!address) {
-            
             return undefined;
         }
         return {
@@ -585,11 +564,7 @@ export class Filecoin
         });
     };
 
-    
-
-    
     public Address = (address: string): FilecoinOutputPayload => {
-        
         assertType<string>("string", { address });
 
         if (!this.validateAddress(address)) {
@@ -608,14 +583,12 @@ export class Filecoin
         };
     };
 
-    
     public GatewayAddress = (): FilecoinInputPayload => {
         return {
             chain: this.chain,
         };
     };
 
-    
     public Transaction = (
         partialTx: Partial<ChainTransaction> &
             ({ txid: string } | { txHash: string }),
